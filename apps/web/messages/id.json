@@ -1,4 +1,26 @@
 {
+  "workspace": {
+    "signIn": "Masuk",
+    "continue": "Lanjutkan dengan ChatGPT",
+    "signOut": "Keluar",
+    "manage": "Kelola akun",
+    "saved": "Akun diperbarui.",
+    "error": "Periksa peran, ID pabrik, dan kode negara.",
+    "roleLabel": "Peran",
+    "factory": "ID pabrik (khusus pabrik)",
+    "countries": "Kode negara (khusus layanan pelanggan)",
+    "active": "Akun aktif",
+    "save": "Simpan",
+    "role": {
+      "customer": "Pelanggan",
+      "factory": "Pabrik",
+      "warehouse": "Gudang",
+      "finance": "Keuangan",
+      "cs": "Layanan pelanggan",
+      "cs_lead": "Kepala layanan pelanggan",
+      "admin": "Administrator"
+    }
+  },
   "meta": {
     "title": "Platform Pemilihan Bahan Gorden & Soft Furnishing",
     "description": "Kain gorden dan pelapis langsung dari pabrik, harga sudah termasuk pajak."
@@ -114,6 +136,7 @@
     "invalidQty": "Jumlah tidak valid"
   },
   "catalog": {
+    "unavailable": "Katalog untuk sementara tidak tersedia.",
     "moq": "Minimal pemesanan",
     "leadTime": "Waktu produksi",
     "days": "hari",
@@ -148,6 +171,7 @@
     "addRate": "Tambah kurs",
     "effectiveAt": "Berlaku pada",
     "errors": {
+    "service_unavailable": "Layanan autentikasi untuk sementara tidak tersedia.",
       "invalid_markup": "Tingkat markup tidak valid (harus ≥ 0)",
       "invalid_category": "Kategori tidak valid",
       "invalid_quote": "Mata uang tidak valid (hanya CNY/VND/IDR)",

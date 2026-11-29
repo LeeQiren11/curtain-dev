@@ -31,11 +31,8 @@ export async function findSitesAccount(
 ): Promise<SitesAccount | null> {
   if (!userId) return null;
   const row = await db.prepare(`
-    SELECT a.*, COALESCE((
-      SELECT group_concat(c.country_code)
-      FROM sites_cs_countries c WHERE c.user_id = a.user_id
-    ), '') AS countries
-    FROM sites_accounts a WHERE a.user_id = ?
+    SELECT user_id, email, role, factory_id, is_active, assigned_countries AS countries
+    FROM sites_accounts WHERE user_id = ?
   `).bind(userId).first<AccountRow>();
   if (!row || row.is_active !== 1 || !isRole(row.role)) return null;
   return {
@@ -43,7 +40,7 @@ export async function findSitesAccount(
     email: row.email,
     role: row.role,
     factoryId: row.factory_id,
-    countries: row.role === "cs" && row.countries ? row.countries.split(",") : [],
+    countries: row.role === "cs" && row.countries ? JSON.parse(row.countries) as string[] : [],
   };
 }
 
@@ -86,4 +83,20 @@ export function canReadFactoryDispatch(
 ): boolean {
   return account?.role === "admin"
     || (account?.role === "factory" && account.factoryId === factoryId);
+}
+
+export async function bootstrapAdminAccount(
+  db: AccountsDatabase,
+  identity: { id: string; email: string },
+  adminId: string,
+) {
+  if (!adminId || identity.id !== adminId) return null;
+  await db.prepare(`
+    INSERT INTO sites_accounts (user_id, email, role, changed_by)
+    SELECT ?, ?, 'admin', ?
+    WHERE NOT EXISTS (SELECT 1 FROM sites_accounts WHERE role = 'admin')
+    ON CONFLICT (user_id) DO UPDATE SET role = 'admin', changed_by = excluded.changed_by
+    WHERE sites_accounts.role = 'customer' AND sites_accounts.is_active = 1
+  `).bind(identity.id, identity.email, identity.id).run();
+  return findSitesAccount(db, identity.id);
 }

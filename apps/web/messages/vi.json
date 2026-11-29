@@ -1,4 +1,26 @@
 {
+  "workspace": {
+    "signIn": "Đăng nhập",
+    "continue": "Tiếp tục với ChatGPT",
+    "signOut": "Đăng xuất",
+    "manage": "Quản lý tài khoản",
+    "saved": "Đã cập nhật tài khoản.",
+    "error": "Kiểm tra vai trò, mã nhà máy và mã quốc gia.",
+    "roleLabel": "Vai trò",
+    "factory": "Mã nhà máy (chỉ nhà máy)",
+    "countries": "Mã quốc gia (chỉ chăm sóc khách hàng)",
+    "active": "Tài khoản hoạt động",
+    "save": "Lưu",
+    "role": {
+      "customer": "Khách hàng",
+      "factory": "Nhà máy",
+      "warehouse": "Kho",
+      "finance": "Tài chính",
+      "cs": "Chăm sóc khách hàng",
+      "cs_lead": "Trưởng nhóm chăm sóc khách hàng",
+      "admin": "Quản trị viên"
+    }
+  },
   "meta": {
     "title": "Nền tảng chọn vật liệu rèm & nội thất mềm",
     "description": "Vải rèm và nội thất mềm trực tiếp từ nhà máy, giá đã gồm thuế."
@@ -114,6 +136,7 @@
     "invalidQty": "Số lượng không hợp lệ"
   },
   "catalog": {
+    "unavailable": "Danh mục hiện tạm thời không khả dụng.",
     "moq": "Số lượng tối thiểu",
     "leadTime": "Thời gian giao hàng",
     "days": "ngày",
@@ -148,6 +171,7 @@
     "addRate": "Thêm tỷ giá",
     "effectiveAt": "Hiệu lực lúc",
     "errors": {
+    "service_unavailable": "Dịch vụ xác thực hiện tạm thời không khả dụng.",
       "invalid_markup": "Tỷ lệ tăng giá không hợp lệ (phải ≥ 0)",
       "invalid_category": "Danh mục không hợp lệ",
       "invalid_quote": "Đồng tiền không hợp lệ (chỉ CNY/VND/IDR)",

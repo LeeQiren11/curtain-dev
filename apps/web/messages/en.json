@@ -1,4 +1,26 @@
 {
+  "workspace": {
+    "signIn": "Sign in",
+    "continue": "Continue with ChatGPT",
+    "signOut": "Sign out",
+    "manage": "Manage accounts",
+    "saved": "Account updated.",
+    "error": "Check the role, factory ID and country codes.",
+    "roleLabel": "Role",
+    "factory": "Factory ID (factory only)",
+    "countries": "Country codes (customer service only)",
+    "active": "Account active",
+    "save": "Save",
+    "role": {
+      "customer": "Customer",
+      "factory": "Factory",
+      "warehouse": "Warehouse",
+      "finance": "Finance",
+      "cs": "Customer service",
+      "cs_lead": "Customer service lead",
+      "admin": "Administrator"
+    }
+  },
   "meta": {
     "title": "Curtain & Soft Furnishing Sourcing",
     "description": "Factory-direct curtain and upholstery fabrics, tax-included prices."
@@ -114,6 +136,7 @@
     "invalidQty": "Invalid quantity"
   },
   "catalog": {
+    "unavailable": "The catalog is temporarily unavailable.",
     "moq": "MOQ",
     "leadTime": "Lead time",
     "days": "days",
@@ -148,6 +171,7 @@
     "addRate": "Add rate",
     "effectiveAt": "Effective at",
     "errors": {
+    "service_unavailable": "Authentication is temporarily unavailable.",
       "invalid_markup": "Invalid markup rate (must be ≥ 0)",
       "invalid_category": "Invalid category",
       "invalid_quote": "Invalid quote (CNY/VND/IDR only)",

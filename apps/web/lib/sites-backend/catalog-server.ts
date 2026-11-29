@@ -1,12 +1,10 @@
 import "server-only";
 import { connection } from "next/server";
-import { createCatalog, type CatalogDatabase } from "./catalog";
+import { createCatalog } from "./catalog";
+import { sitesRuntime } from "./runtime";
 
 export async function getPublicCatalog() {
   await connection();
-  const context = (globalThis as Record<symbol, { env?: { DB?: CatalogDatabase } } | undefined>)[
-    Symbol.for("__cloudflare-context__")
-  ];
-  const db = context?.env?.DB;
+  const db = sitesRuntime()?.DB;
   return db ? createCatalog(db) : null;
 }

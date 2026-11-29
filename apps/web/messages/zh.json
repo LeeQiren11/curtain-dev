@@ -1,4 +1,26 @@
 {
+  "workspace": {
+    "signIn": "登录",
+    "continue": "使用 ChatGPT 继续",
+    "signOut": "退出登录",
+    "manage": "账号管理",
+    "saved": "账号已更新。",
+    "error": "请检查角色、工厂编号和国家代码。",
+    "roleLabel": "角色",
+    "factory": "工厂编号（仅工厂）",
+    "countries": "国家代码（仅客服）",
+    "active": "账号已启用",
+    "save": "保存",
+    "role": {
+      "customer": "客户",
+      "factory": "工厂",
+      "warehouse": "仓库",
+      "finance": "财务",
+      "cs": "客服",
+      "cs_lead": "客服主管",
+      "admin": "管理员"
+    }
+  },
   "meta": {
     "title": "窗帘软装共享选材平台",
     "description": "工厂直供窗帘与软装面料，含税价公开。"
@@ -114,6 +136,7 @@
     "invalidQty": "数量无效"
   },
   "catalog": {
+    "unavailable": "图册暂时无法访问。",
     "moq": "起订量",
     "leadTime": "交期",
     "days": "天",
@@ -148,6 +171,7 @@
     "addRate": "新增汇率",
     "effectiveAt": "生效时间",
     "errors": {
+    "service_unavailable": "登录服务暂时不可用。",
       "invalid_markup": "加价率无效（需 ≥ 0）",
       "invalid_category": "品类无效",
       "invalid_quote": "币种无效（仅 CNY/VND/IDR）",
