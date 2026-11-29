@@ -1,5 +1,10 @@
 {
   "workspace": {
+    "marketCountry": "销售国家代码",
+    "marketRate": "每美元对应本币",
+    "rateDate": "汇率日期",
+    "marketEnabled": "启用",
+    "bankLabel": "银行或账户简称",
     "signIn": "登录",
     "continue": "使用 ChatGPT 继续",
     "signOut": "退出登录",
@@ -26,6 +31,7 @@
     "description": "工厂直供窗帘与软装面料，含税价公开。"
   },
   "common": {
+    "reviewSaved": "审核已保存。",
     "taxIncluded": "含税",
     "referencePrice": "参考价",
     "loading": "加载中…",
@@ -111,6 +117,7 @@
     "sofa": "沙发布"
   },
   "cart": {
+    "noMarket": "当前市场暂未开放结算。",
     "title": "购物车",
     "empty": "购物车是空的",
     "browse": "去逛逛",
@@ -243,6 +250,11 @@
     "proofHint": "支持 JPG/PNG/WebP/PDF，不超过 10MB"
   },
   "subOrder": {
+    "carrier": "承运方",
+    "tracking": "物流单号",
+    "arrival": "预计到仓日期",
+    "weight": "毛重（克）",
+    "volume": "体积（立方厘米）",
     "status": {
       "dispatched": "待接单",
       "accepted": "已接单",

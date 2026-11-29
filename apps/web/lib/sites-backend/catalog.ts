@@ -76,6 +76,14 @@ export function createCatalog(db: CatalogDatabase) {
       const row = await db.prepare("SELECT * FROM sites_public_factories WHERE code = ?").bind(code).first<FactoryRow>();
       return row ? factory(row) : null;
     },
+    async listSkus(ids: string[]) {
+      if (!ids.length) return [];
+      const placeholders = ids.map(() => "?").join(",");
+      const { results } = await db.prepare(
+        `SELECT * FROM sites_public_skus WHERE id IN (${placeholders})`,
+      ).bind(...ids).all<SkuRow>();
+      return results.map(sku);
+    },
     async getSku(id: string) {
       const row = await db.prepare("SELECT * FROM sites_public_skus WHERE id = ?").bind(id).first<SkuRow>();
       return row ? sku(row) : null;

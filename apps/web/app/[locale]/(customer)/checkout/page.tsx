@@ -1,3 +1,7 @@
+import { connection } from "next/server";
+import { redirect } from "@/lib/i18n/navigation";
+import { currentSitesAccount } from "@/lib/sites-backend/identity";
+import { listCheckoutMarkets } from "@/lib/sites-backend/orders";
 import { setRequestLocale } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { requireArea } from "@/lib/auth/guard";
@@ -9,6 +13,16 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   const l = locale as Locale;
   setRequestLocale(locale);
+  await connection();
+  const sites = await currentSitesAccount();
+  if (sites.status === "anonymous") return redirect({ href: "/login", locale: l });
+  if (sites.status === "denied" || (sites.status === "signed-in" && sites.account.role !== "customer")) {
+    return redirect({ href: "/403", locale: l });
+  }
+  if (sites.status === "signed-in") {
+    return <CheckoutClient countries={await listCheckoutMarkets(sites.db)} requestId={crypto.randomUUID()} />;
+  }
+
   await requireArea(l, "customer", "/checkout");
 
   const db = await createClient();

@@ -3,7 +3,7 @@ import { consigneeSchema } from "./consignee";
 
 /** 购物车只提交 sku_id 和数量，绝不提交价格（6.2：不信任浏览器传来的任何价格）。 */
 export const cartItemSchema = z.object({
-  sku_id: z.string().uuid(),
+  sku_id: z.guid(),
   qty: z.number().positive().max(1_000_000),
 });
 

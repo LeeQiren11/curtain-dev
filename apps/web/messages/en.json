@@ -1,5 +1,10 @@
 {
   "workspace": {
+    "marketCountry": "Market country code",
+    "marketRate": "Local currency per USD",
+    "rateDate": "Rate date",
+    "marketEnabled": "Enabled",
+    "bankLabel": "Bank or account label",
     "signIn": "Sign in",
     "continue": "Continue with ChatGPT",
     "signOut": "Sign out",
@@ -26,6 +31,7 @@
     "description": "Factory-direct curtain and upholstery fabrics, tax-included prices."
   },
   "common": {
+    "reviewSaved": "Review saved.",
     "taxIncluded": "Tax included",
     "referencePrice": "Reference price",
     "loading": "Loading…",
@@ -111,6 +117,7 @@
     "sofa": "Upholstery"
   },
   "cart": {
+    "noMarket": "Checkout is temporarily unavailable in your market.",
     "title": "Cart",
     "empty": "Your cart is empty",
     "browse": "Browse products",
@@ -243,6 +250,11 @@
     "proofHint": "JPG/PNG/WebP/PDF, up to 10MB"
   },
   "subOrder": {
+    "carrier": "Carrier",
+    "tracking": "Tracking number",
+    "arrival": "Expected warehouse arrival",
+    "weight": "Gross weight (g)",
+    "volume": "Volume (cm³)",
     "status": {
       "dispatched": "New",
       "accepted": "Accepted",

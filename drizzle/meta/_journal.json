@@ -22,6 +22,34 @@
       "when": 1795989002000,
       "tag": "003_account_admin",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1795989003000,
+      "tag": "004_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1795989004000,
+      "tag": "005_payment_review",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1795989005000,
+      "tag": "006_dispatch",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1795989006000,
+      "tag": "007_market_admin",
+      "breakpoints": true
     }
   ]
 }

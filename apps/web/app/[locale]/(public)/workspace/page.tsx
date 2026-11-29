@@ -4,13 +4,16 @@ import { ROLES } from "@/lib/auth/roles";
 import { isLocale } from "@/lib/i18n/config";
 import { listManagedAccounts } from "@/lib/sites-backend/account-admin";
 import { currentSitesAccount, sitesSignOutPath } from "@/lib/sites-backend/identity";
+import { DispatchQueue } from "./DispatchQueue";
+import { MarketSettings } from "./MarketSettings";
+import { FinanceQueue } from "./FinanceQueue";
 import { saveRole } from "./actions";
 
 export const dynamic = "force-dynamic";
 
 export default async function WorkspacePage({ params, searchParams }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ saved?: string; error?: string }>;
+  searchParams: Promise<{ saved?: string; error?: string; review?: string; dispatch?: string; market?: string }>;
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -31,6 +34,13 @@ export default async function WorkspacePage({ params, searchParams }: {
       <h1 className="text-2xl font-medium">{t(`role.${account.role}`)}</h1>
       <p>{account.email}</p>
       <a className="underline" href={sitesSignOutPath(locale)} target="_top">{t("signOut")}</a>
+      {(account.role === "factory" || account.role === "warehouse") && (
+        <DispatchQueue db={db} actor={account.userId} role={account.role} locale={locale} feedback={feedback.dispatch} />
+      )}
+      {(account.role === "finance" || account.role === "admin") && (
+        <FinanceQueue db={db} actorId={account.userId} locale={locale} feedback={feedback.review} />
+      )}
+      {account.role === "admin" && <MarketSettings db={db} actor={account.userId} locale={locale} feedback={feedback.market} />}
       {account.role === "admin" && (
         <section className="space-y-4 border-t pt-6">
           <h2 className="text-lg font-medium">{t("manage")}</h2>

@@ -37,8 +37,26 @@ export function subscribeCart(onChange: () => void): () => void {
   };
 }
 
+const emptyCart: CartItem[] = [];
+let rawSnapshot: string | null | undefined;
+let snapshot = emptyCart;
+
+export function getEmptyCartSnapshot() {
+  return emptyCart;
+}
+
 export function getCartSnapshot(): CartItem[] {
-  return read();
+  if (typeof window === "undefined") return emptyCart;
+  try {
+    const raw = window.localStorage.getItem(KEY);
+    if (raw !== rawSnapshot) {
+      rawSnapshot = raw;
+      snapshot = raw ? read() : emptyCart;
+    }
+    return snapshot;
+  } catch {
+    return emptyCart;
+  }
 }
 
 export function getCart(): CartItem[] {

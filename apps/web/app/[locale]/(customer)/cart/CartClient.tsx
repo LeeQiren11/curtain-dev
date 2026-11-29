@@ -3,8 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/lib/i18n/navigation";
-import { createClient } from "@/lib/supabase/client";
-import { getCartSnapshot, removeFromCart, setQty, subscribeCart } from "@/lib/cart/storage";
+import { getCartSnapshot, getEmptyCartSnapshot, removeFromCart, setQty, subscribeCart } from "@/lib/cart/storage";
 import { asI18n, pick } from "@/lib/i18n/pick";
 import { PriceTag } from "@/components/ui/PriceTag";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -25,7 +24,7 @@ type Sku = {
 export function CartClient() {
   const t = useTranslations("cart");
   const locale = useLocale() as Locale;
-  const items = useSyncExternalStore(subscribeCart, getCartSnapshot, getCartSnapshot);
+  const items = useSyncExternalStore(subscribeCart, getCartSnapshot, getEmptyCartSnapshot);
   const [skus, setSkus] = useState<Record<string, Sku>>({});
 
   useEffect(() => {
@@ -33,14 +32,13 @@ export function CartClient() {
     let alive = true;
     (async () => {
       try {
-        const db = createClient();
-        const { data } = await db
-          .from("v_public_skus")
-          .select("id, sku_code, product_name, sell_price_usd, moq, unit, factory_code, images")
-          .in("id", items.map((x) => x.sku_id));
+        const params = new URLSearchParams();
+        for (const item of items) params.append("id", item.sku_id);
+        const response = await fetch(`/api/sites/catalog?${params}`);
+        const data: Sku[] = response.ok ? await response.json() : [];
         if (!alive) return;
         const map: Record<string, Sku> = {};
-        for (const s of (data ?? []) as Sku[]) map[s.id] = s;
+        for (const s of data) map[s.id] = s;
         setSkus(map);
       } catch {
         /* 查询失败则只显示本地购物车条目 */

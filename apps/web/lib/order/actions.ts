@@ -1,5 +1,8 @@
 "use server";
 
+import { currentSitesAccount } from "@/lib/sites-backend/identity";
+import { createSitesOrder } from "@/lib/sites-backend/orders";
+import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { createOrderSchema } from "@/lib/validation/order";
 import type { Locale } from "@/lib/i18n/config";
@@ -37,6 +40,17 @@ export async function checkoutAction(
 
   const parsed = createOrderSchema.safeParse({ cart, country, plan, consignee });
   if (!parsed.success) return { ok: false, error: "invalid_order" };
+
+  const sites = await currentSitesAccount();
+  if (sites.status !== "unavailable") {
+    if (sites.status !== "signed-in" || sites.account.role !== "customer") {
+      return { ok: false, error: "invalid_order" };
+    }
+    const requestId = z.guid().safeParse(formData.get("requestId"));
+    if (!requestId.success) return { ok: false, error: "invalid_order" };
+    const created = await createSitesOrder(sites.db, sites.account.userId, requestId.data, parsed.data);
+    return created ? { ok: true, orderId: created.id } : { ok: false, error: "invalid_order" };
+  }
 
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("fn_create_order", {

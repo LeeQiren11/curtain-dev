@@ -1,9 +1,9 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useSyncExternalStore } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link, useRouter } from "@/lib/i18n/navigation";
-import { getCart, clearCart, type CartItem } from "@/lib/cart/storage";
+import { getCartSnapshot, getEmptyCartSnapshot, subscribeCart, clearCart } from "@/lib/cart/storage";
 import { checkoutAction, type CheckoutActionResult } from "@/lib/order/actions";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -15,12 +15,12 @@ type Country = { code: string; currency: string };
 const initial: CheckoutActionResult = { ok: false, error: "cart_empty" };
 
 // 结算客户端 — 任务 T09：从 localStorage 读购物车，提交 sku_id+qty（不含价格）给 fn_create_order
-export function CheckoutClient({ countries }: { countries: Country[] }) {
+export function CheckoutClient({ countries, requestId }: { countries: Country[]; requestId?: string }) {
   const t = useTranslations("cart");
   const tp = useTranslations("payment");
   const locale = useLocale() as Locale;
   const router = useRouter();
-  const [cart] = useState<CartItem[]>(() => getCart());
+  const cart = useSyncExternalStore(subscribeCart, getCartSnapshot, getEmptyCartSnapshot);
   const [state, formAction, pending] = useActionState(
     (_prev: CheckoutActionResult, fd: FormData) => checkoutAction(locale, _prev, fd),
     initial,
@@ -50,6 +50,7 @@ export function CheckoutClient({ countries }: { countries: Country[] }) {
       <h1 className="text-xl font-medium">{t("checkoutTitle")}</h1>
 
       <form action={formAction} className="flex flex-col gap-6">
+        {requestId && <input type="hidden" name="requestId" value={requestId} />}
         <input type="hidden" name="cart" value={JSON.stringify(cart)} />
 
         <section className="flex flex-col gap-4">
@@ -84,11 +85,12 @@ export function CheckoutClient({ countries }: { countries: Country[] }) {
           </div>
         </section>
 
+        {countries.length === 0 && <p role="status">{t("noMarket")}</p>}
         {!state.ok && state.error !== "cart_empty" && (
-          <p className="text-sm text-gray-700">{t("invalidQty")}: {state.error}</p>
+          <p className="text-sm text-gray-700">{t("invalidQty")}</p>
         )}
 
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" disabled={pending || countries.length === 0}>
           {t("submitOrder")}
         </Button>
       </form>

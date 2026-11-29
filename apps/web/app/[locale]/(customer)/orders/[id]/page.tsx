@@ -1,3 +1,7 @@
+import { connection } from "next/server";
+import { redirect } from "@/lib/i18n/navigation";
+import { currentSitesAccount } from "@/lib/sites-backend/identity";
+import { getCustomerOrder } from "@/lib/sites-backend/orders";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
@@ -7,10 +11,66 @@ import type { Locale } from "@/lib/i18n/config";
 import { PaymentSection } from "./PaymentSection";
 
 // 订单详情 — 任务 T10（付款与凭证）+ T15（追踪）。本页先实现付款部分，追踪在 T15 补。
-export default async function Page({ params }: { params: Promise<{ locale: string; id: string }> }) {
+export default async function Page({ params, searchParams }: {
+  params: Promise<{ locale: string; id: string }>;
+  searchParams: Promise<{ proof?: string }>;
+}) {
   const { locale, id } = await params;
   const l = locale as Locale;
   setRequestLocale(locale);
+  await connection();
+  const sites = await currentSitesAccount();
+  if (sites.status === "anonymous") return redirect({ href: "/login", locale: l });
+  if (sites.status === "denied" || (sites.status === "signed-in" && sites.account.role !== "customer")) {
+    return redirect({ href: "/403", locale: l });
+  }
+  if (sites.status === "signed-in") {
+    const detail = await getCustomerOrder(sites.db, sites.account.userId, id);
+    if (!detail) notFound();
+    const tp = await getTranslations("payment");
+    const error = (await searchParams).proof;
+    const te = await getTranslations("errors");
+    const uploadError = error === "upload_too_large" || error === "upload_type_not_allowed" ? error : "unknown_error";
+    const money = new Intl.NumberFormat(locale, { style: "currency", currency: detail.order.currency });
+    return (
+      <section className="space-y-5">
+        <h1 className="text-xl font-medium">{detail.order.id}</h1>
+        <p>{tp(`plan.${detail.order.plan}`)} · {money.format(detail.order.total_local)}</p>
+        {error && <p role="alert">{te(uploadError)}</p>}
+        <ul className="space-y-3">
+          {detail.payments.map((payment) => (
+            <li key={payment.id} className="space-y-1 border p-4">
+              <p>{tp(`kind.${payment.kind}`)} · {money.format(payment.due_amount)}</p>
+              <p>{tp(`state.${payment.state}`)}</p>
+              <p>{tp("referenceCode")} · {payment.id}</p>
+              {["pending", "partial", "rejected"].includes(payment.state) && (
+                detail.accounts.length ? (
+                  <form action="/api/sites/payment-proof" method="post" encType="multipart/form-data" className="grid gap-3 pt-3">
+                    <input type="hidden" name="locale" value={locale} />
+                    <input type="hidden" name="paymentId" value={payment.id} />
+                    <label className="grid gap-1">{tp("bankAccount")}
+                      <select name="accountId" required className="min-h-touch border px-2">
+                        {detail.accounts.map((account) => (
+                          <option key={account.id} value={account.id}>
+                            {account.label} · {account.account_name} · {account.account_no}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="grid gap-1">{tp("proofUpload")}
+                      <input name="file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required />
+                      <span className="text-sm">{tp("proofHint")}</span>
+                    </label>
+                    <button type="submit" className="min-h-touch w-fit bg-ink px-4 text-paper">{tp("submitProof")}</button>
+                  </form>
+                ) : <p>{tp("noAccount")}</p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  }
   await requireArea(l, "customer", "/orders");
   const t = await getTranslations("order");
   const tp = await getTranslations("payment");

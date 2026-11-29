@@ -1,5 +1,10 @@
 {
   "workspace": {
+    "marketCountry": "Mã quốc gia thị trường",
+    "marketRate": "Nội tệ trên mỗi USD",
+    "rateDate": "Ngày tỷ giá",
+    "marketEnabled": "Đang bật",
+    "bankLabel": "Tên ngân hàng hoặc nhãn tài khoản",
     "signIn": "Đăng nhập",
     "continue": "Tiếp tục với ChatGPT",
     "signOut": "Đăng xuất",
@@ -26,6 +31,7 @@
     "description": "Vải rèm và nội thất mềm trực tiếp từ nhà máy, giá đã gồm thuế."
   },
   "common": {
+    "reviewSaved": "Đã lưu kết quả kiểm tra.",
     "taxIncluded": "Đã gồm thuế",
     "referencePrice": "Giá tham khảo",
     "loading": "Đang tải…",
@@ -111,6 +117,7 @@
     "sofa": "Vải bọc sofa"
   },
   "cart": {
+    "noMarket": "Thanh toán tại thị trường của bạn hiện chưa khả dụng.",
     "title": "Giỏ hàng",
     "empty": "Giỏ hàng trống",
     "browse": "Xem sản phẩm",
@@ -243,6 +250,11 @@
     "proofHint": "JPG/PNG/WebP/PDF, tối đa 10MB"
   },
   "subOrder": {
+    "carrier": "Đơn vị vận chuyển",
+    "tracking": "Mã vận đơn",
+    "arrival": "Ngày dự kiến đến kho",
+    "weight": "Khối lượng cả bì (g)",
+    "volume": "Thể tích (cm³)",
     "status": {
       "dispatched": "Mới",
       "accepted": "Đã nhận",
