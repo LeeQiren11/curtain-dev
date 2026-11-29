@@ -40,7 +40,8 @@ jobs:
   database:
     # 在 Ubuntu 运行器上安装 PostgreSQL 16 与 pgTAP，从空库执行全部迁移与种子，再运行权限测试。
     # 与 supabase/scripts/verify-local.sh 相同；未使用 Supabase CLI，避免依赖 Docker 拉取镜像。
-    runs-on: ubuntu-latest
+    # 固定发行版：ubuntu-latest 升级后不再提供本项目要求的 PostgreSQL 16 包。
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
