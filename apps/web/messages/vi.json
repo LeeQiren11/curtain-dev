@@ -88,6 +88,23 @@
     "sheer": "Rèm voan",
     "sofa": "Vải bọc sofa"
   },
+  "catalog": {
+    "moq": "Số lượng tối thiểu",
+    "leadTime": "Thời gian giao hàng",
+    "days": "ngày",
+    "addToCart": "Thêm vào giỏ",
+    "sku": "SKU",
+    "width": "Khổ vải",
+    "weight": "Định lượng",
+    "unit": "Đơn vị",
+    "noProducts": "Chưa có sản phẩm",
+    "allCategories": "Tất cả danh mục",
+    "capacity": "Năng lực sản xuất",
+    "certifications": "Chứng nhận",
+    "products": "Sản phẩm",
+    "cm": "cm",
+    "gsm": "gsm"
+  },
   "country": {
     "selectTitle": "Bạn mua hàng từ quốc gia nào?",
     "VN": "Việt Nam",

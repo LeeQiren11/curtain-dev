@@ -88,6 +88,23 @@
     "sheer": "Vitrase",
     "sofa": "Kain sofa"
   },
+  "catalog": {
+    "moq": "Minimal pemesanan",
+    "leadTime": "Waktu produksi",
+    "days": "hari",
+    "addToCart": "Tambah ke keranjang",
+    "sku": "SKU",
+    "width": "Lebar",
+    "weight": "Berat",
+    "unit": "Satuan",
+    "noProducts": "Belum ada produk",
+    "allCategories": "Semua kategori",
+    "capacity": "Kapasitas",
+    "certifications": "Sertifikasi",
+    "products": "Produk",
+    "cm": "cm",
+    "gsm": "gsm"
+  },
   "country": {
     "selectTitle": "Anda membeli dari negara mana?",
     "VN": "Vietnam",

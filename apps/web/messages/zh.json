@@ -88,6 +88,23 @@
     "sheer": "纱帘",
     "sofa": "沙发布"
   },
+  "catalog": {
+    "moq": "起订量",
+    "leadTime": "交期",
+    "days": "天",
+    "addToCart": "加入购物车",
+    "sku": "规格",
+    "width": "幅宽",
+    "weight": "克重",
+    "unit": "单位",
+    "noProducts": "暂无产品",
+    "allCategories": "全部品类",
+    "capacity": "产能",
+    "certifications": "认证",
+    "products": "产品图册",
+    "cm": "厘米",
+    "gsm": "克/平方米"
+  },
   "country": {
     "selectTitle": "请选择您所在的国家",
     "VN": "越南",

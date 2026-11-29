@@ -88,6 +88,23 @@
     "sheer": "Sheer",
     "sofa": "Upholstery"
   },
+  "catalog": {
+    "moq": "MOQ",
+    "leadTime": "Lead time",
+    "days": "days",
+    "addToCart": "Add to cart",
+    "sku": "SKU",
+    "width": "Width",
+    "weight": "Weight",
+    "unit": "Unit",
+    "noProducts": "No products yet",
+    "allCategories": "All categories",
+    "capacity": "Capacity",
+    "certifications": "Certifications",
+    "products": "Products",
+    "cm": "cm",
+    "gsm": "gsm"
+  },
   "country": {
     "selectTitle": "Where are you buying from?",
     "VN": "Vietnam",
