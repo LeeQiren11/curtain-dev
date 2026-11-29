@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "@/lib/i18n/navigation";
+import { isSupabaseConfigured } from "@/lib/env.public";
 import { createClient } from "@/lib/supabase/server";
 import { isRole, ROLE_HOME } from "./roles";
 import type { Locale } from "@/lib/i18n/config";
@@ -31,6 +32,8 @@ export async function signInAction(
   const password = String(formData.get("password") ?? "");
   if (!email || !password) return { error: "invalid_credentials" };
 
+  if (!isSupabaseConfigured()) return { error: "service_unavailable" };
+
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) return { error: mapAuthError(error.message) };
@@ -56,6 +59,8 @@ export async function signUpAction(
   if (password.length < 8) return { error: "password_too_short" };
   if (!email) return { error: "invalid_email" };
 
+  if (!isSupabaseConfigured()) return { error: "service_unavailable" };
+
   const supabase = await createClient();
   // 注册时把 full_name / locale 写入 raw_user_meta_data，由 fn_handle_new_user 触发器建 profile（角色固定 customer）
   const { data, error } = await supabase.auth.signUp({
@@ -80,6 +85,8 @@ export async function resetPasswordAction(
 ): Promise<AuthActionResult> {
   const email = String(formData.get("email") ?? "").trim();
   if (!email) return { error: "invalid_email" };
+
+  if (!isSupabaseConfigured()) return { error: "service_unavailable" };
 
   const supabase = await createClient();
   // 找回密码：一律返回成功文案，不向未注册邮箱泄露是否存在该账号

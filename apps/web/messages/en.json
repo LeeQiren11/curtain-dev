@@ -114,6 +114,7 @@
     "invalidQty": "Invalid quantity"
   },
   "catalog": {
+    "unavailable": "The catalog is temporarily unavailable.",
     "moq": "MOQ",
     "leadTime": "Lead time",
     "days": "days",
@@ -148,6 +149,7 @@
     "addRate": "Add rate",
     "effectiveAt": "Effective at",
     "errors": {
+    "service_unavailable": "Authentication is temporarily unavailable.",
       "invalid_markup": "Invalid markup rate (must be ≥ 0)",
       "invalid_category": "Invalid category",
       "invalid_quote": "Invalid quote (CNY/VND/IDR only)",

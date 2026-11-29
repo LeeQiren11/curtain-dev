@@ -114,6 +114,7 @@
     "invalidQty": "数量无效"
   },
   "catalog": {
+    "unavailable": "图册暂时无法访问。",
     "moq": "起订量",
     "leadTime": "交期",
     "days": "天",
@@ -148,6 +149,7 @@
     "addRate": "新增汇率",
     "effectiveAt": "生效时间",
     "errors": {
+    "service_unavailable": "登录服务暂时不可用。",
       "invalid_markup": "加价率无效（需 ≥ 0）",
       "invalid_category": "品类无效",
       "invalid_quote": "币种无效（仅 CNY/VND/IDR）",

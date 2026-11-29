@@ -114,6 +114,7 @@
     "invalidQty": "Jumlah tidak valid"
   },
   "catalog": {
+    "unavailable": "Katalog untuk sementara tidak tersedia.",
     "moq": "Minimal pemesanan",
     "leadTime": "Waktu produksi",
     "days": "hari",
@@ -148,6 +149,7 @@
     "addRate": "Tambah kurs",
     "effectiveAt": "Berlaku pada",
     "errors": {
+    "service_unavailable": "Layanan autentikasi untuk sementara tidak tersedia.",
       "invalid_markup": "Tingkat markup tidak valid (harus ≥ 0)",
       "invalid_category": "Kategori tidak valid",
       "invalid_quote": "Mata uang tidak valid (hanya CNY/VND/IDR)",

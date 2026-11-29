@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
+import { isSupabaseConfigured } from "@/lib/env.public";
 import { createClient } from "@/lib/supabase/server";
 import { asI18n, pick } from "@/lib/i18n/pick";
 import { Card } from "@/components/ui/Card";
@@ -23,6 +24,8 @@ export default async function FactoriesPage({
   const t = await getTranslations("page");
   const tc = await getTranslations("category");
   const tcatalog = await getTranslations("catalog");
+
+  if (!isSupabaseConfigured()) return <EmptyState title={tcatalog("unavailable")} />;
 
   const db = await createClient();
   const [{ data: factories }, { data: skus }] = await Promise.all([
