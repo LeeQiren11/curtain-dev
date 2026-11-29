@@ -22,18 +22,22 @@ export async function ingestPoints(points: GpsPoint[]) {
   if (error) throw new Error(`gps_ingest_failed: ${error.message}`);
   const byCode = new Map((tags ?? []).map((t: { id: string; tag_code: string }) => [t.tag_code, t.id]));
 
-  const rows = points
-    .filter((p) => byCode.has(p.tagId))
-    .map((p) => ({
-      tag_id: byCode.get(p.tagId),
-      lat: p.lat,
-      lng: p.lng,
-      accuracy_m: p.accuracy_m ?? null,
-      battery_pct: p.battery_pct ?? null,
-      source: p.source,
-      recorded_at: p.recorded_at,
-      raw: p,
-    }));
+  const rows = points.flatMap((p) => {
+    const tag_id = byCode.get(p.tagId);
+    if (!tag_id) return [];
+    return [
+      {
+        tag_id,
+        lat: p.lat,
+        lng: p.lng,
+        accuracy_m: p.accuracy_m ?? null,
+        battery_pct: p.battery_pct ?? null,
+        source: p.source,
+        recorded_at: p.recorded_at,
+        raw: p,
+      },
+    ];
+  });
   if (rows.length === 0) return { inserted: 0 };
   const { error: e2 } = await db.from("tracking_points").upsert(rows, { onConflict: "tag_id,recorded_at", ignoreDuplicates: true });
   if (e2) throw new Error(`gps_ingest_failed: ${e2.message}`);
