@@ -1,6 +1,20 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Badge, Button, Card, EmptyState, Input, PriceTag, Select, Stepper, Table, Timeline } from "@/components/ui";
+import {
+  Badge,
+  Button,
+  Card,
+  EmptyState,
+  FloatingContact,
+  Input,
+  LanguageSwitcher,
+  Pagination,
+  PriceTag,
+  Select,
+  Stepper,
+  Table,
+  Timeline,
+} from "@/components/ui";
 import { CUSTOMS_NODES, progressTones } from "@/lib/status";
 import { UiPreviewInteractive } from "./UiPreviewInteractive";
 
@@ -77,6 +91,23 @@ export default async function UiPreview({ params }: { params: Promise<{ locale: 
             { key: "qty", header: "Qty", numeric: true, cell: (r) => r.qty },
           ]}
         />
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-base font-medium">{t("page.uiPreview")} · Pagination / LanguageSwitcher / FloatingContact</h2>
+        <Pagination page={2} total={5} hrefFor={(p) => `#page-${p}`} />
+        <div className="flex items-center gap-4">
+          <LanguageSwitcher />
+        </div>
+        <div className="relative h-16 w-full">
+          <FloatingContact
+            channels={[
+              { channel: "whatsapp", value: "https://wa.me/0000000000" },
+              { channel: "zalo", value: "https://zalo.me/0000000000" },
+              { channel: "wechat", value: "" },
+            ]}
+          />
+        </div>
       </section>
 
       <EmptyState title={t("common.empty")} />
