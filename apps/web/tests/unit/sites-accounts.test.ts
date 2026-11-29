@@ -19,7 +19,7 @@ const db = {
 
 beforeEach(() => {
   sqlite = new DatabaseSync(":memory:");
-  sqlite.exec(readFileSync(new URL("../../lib/sites-backend/001-accounts.sql", import.meta.url), "utf8"));
+  sqlite.exec(readFileSync(new URL("../../../../drizzle/001_accounts.sql", import.meta.url), "utf8"));
   const insert = sqlite.prepare("INSERT INTO sites_accounts (user_id, role, factory_id) VALUES (?, ?, ?)");
   for (const role of ROLES) insert.run(role, role, role === "factory" ? "factory-a" : null);
   sqlite.exec("INSERT INTO sites_cs_countries VALUES ('cs', 'VN');");

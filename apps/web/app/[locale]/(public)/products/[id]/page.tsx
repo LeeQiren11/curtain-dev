@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getPublicCatalog } from "@/lib/sites-backend/catalog-server";
 import { asI18n, pick } from "@/lib/i18n/pick";
 import { PriceTag } from "@/components/ui/PriceTag";
 import { ProductSkuPicker } from "./ProductSkuPicker";
 import { AddToCartButton } from "./AddToCartButton";
+import { EmptyState } from "@/components/ui/EmptyState";
 import type { Locale } from "@/lib/i18n/config";
 
 // 产品详情 — 任务 T07：图集、SKU 选择、含税价、起订量、交期、加入购物车（只读 v_public_skus）
@@ -17,18 +18,16 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const tcatalog = await getTranslations("catalog");
   const tc = await getTranslations("category");
 
-  const db = await createClient();
-  const { data: sku } = await db.from("v_public_skus").select("*").eq("id", id).maybeSingle();
+  const catalog = await getPublicCatalog();
+  if (!catalog) return <EmptyState title={tcatalog("unavailable")} />;
+
+  const sku = await catalog.getSku(id);
   if (!sku) notFound();
 
-  // 同产品的其他 SKU（供切换规格）
-  const { data: siblings } = await db
-    .from("v_public_skus")
-    .select("id, sku_code, color, width_cm, weight_gsm")
-    .eq("product_id", sku.product_id!);
+  const siblings = await catalog.productSkus(sku.product_id);
 
   const name = pick(asI18n(sku.product_name), l);
-  const category = sku.category as "curtain" | "sheer" | "sofa";
+  const category = sku.category;
 
   return (
     <div className="flex flex-col gap-8">

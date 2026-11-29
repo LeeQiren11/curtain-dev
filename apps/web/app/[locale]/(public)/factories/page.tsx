@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getPublicCatalog } from "@/lib/sites-backend/catalog-server";
 import { asI18n, pick } from "@/lib/i18n/pick";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -24,24 +24,11 @@ export default async function FactoriesPage({
   const tc = await getTranslations("category");
   const tcatalog = await getTranslations("catalog");
 
-  const db = await createClient();
-  const [{ data: factories }, { data: skus }] = await Promise.all([
-    db.from("v_public_factories").select("id, code, name, intro, cover_url").order("code"),
-    db.from("v_public_skus").select("factory_code, category"),
-  ]);
+  const catalog = await getPublicCatalog();
+  if (!catalog) return <EmptyState title={tcatalog("unavailable")} />;
 
-  // 构建 厂家 code → 品类集合 映射，用于品类筛选
-  const catsByFactory = new Map<string, Set<string>>();
-  for (const s of skus ?? []) {
-    if (!s.factory_code || !s.category) continue;
-    if (!catsByFactory.has(s.factory_code)) catsByFactory.set(s.factory_code, new Set());
-    catsByFactory.get(s.factory_code)!.add(s.category);
-  }
-
-  const filtered =
-    category && CATEGORIES.includes(category as (typeof CATEGORIES)[number])
-      ? (factories ?? []).filter((f) => f.code && catsByFactory.get(f.code)?.has(category))
-      : (factories ?? []);
+  const selectedCategory = CATEGORIES.find((value) => value === category);
+  const filtered = await catalog.listFactories(selectedCategory);
 
   return (
     <div className="flex flex-col gap-6">

@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getPublicCatalog } from "@/lib/sites-backend/catalog-server";
 import { asI18n, pick } from "@/lib/i18n/pick";
 import { Card } from "@/components/ui/Card";
 import { PriceTag } from "@/components/ui/PriceTag";
+import { EmptyState } from "@/components/ui/EmptyState";
 import type { Locale } from "@/lib/i18n/config";
 
 // 厂家主页 — 任务 T07：简介、产能、认证、产品图册；不显示联系方式（v_public_* 已保证不含）
@@ -14,15 +15,13 @@ export default async function FactoryPage({ params }: { params: Promise<{ locale
   setRequestLocale(locale);
   const tcatalog = await getTranslations("catalog");
 
-  const db = await createClient();
-  const { data: factory } = await db.from("v_public_factories").select("*").eq("code", code).maybeSingle();
+  const catalog = await getPublicCatalog();
+  if (!catalog) return <EmptyState title={tcatalog("unavailable")} />;
 
+  const factory = await catalog.getFactory(code);
   if (!factory) notFound();
 
-  const { data: skus } = await db
-    .from("v_public_skus")
-    .select("id, product_id, sku_code, images, sell_price_usd, category, product_name, unit")
-    .eq("factory_code", code);
+  const skus = await catalog.factorySkus(code);
 
   return (
     <div className="flex flex-col gap-8">

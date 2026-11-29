@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getPublicCatalog } from "@/lib/sites-backend/catalog-server";
 import { asI18n, pick } from "@/lib/i18n/pick";
 import { Card } from "@/components/ui/Card";
 import type { Locale } from "@/lib/i18n/config";
@@ -13,11 +13,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const t = await getTranslations("home");
   const tc = await getTranslations("category");
 
-  const db = await createClient();
-  const { data: factories } = await db
-    .from("v_public_factories")
-    .select("id, code, name, intro, cover_url")
-    .limit(8);
+  const catalog = await getPublicCatalog();
+  const factories = await catalog?.listFactories(undefined, 8);
 
   return (
     <div className="flex flex-col gap-12">

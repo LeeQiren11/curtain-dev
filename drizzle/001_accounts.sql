@@ -8,13 +8,13 @@ CREATE TABLE sites_accounts (
   CHECK ((role = 'factory' AND factory_id IS NOT NULL AND length(trim(factory_id)) > 0)
       OR (role <> 'factory' AND factory_id IS NULL))
 );
-
+--> statement-breakpoint
 CREATE TABLE sites_cs_countries (
   user_id TEXT NOT NULL REFERENCES sites_accounts(user_id) ON DELETE CASCADE,
   country_code TEXT NOT NULL CHECK (country_code GLOB '[A-Z][A-Z]'),
   PRIMARY KEY (user_id, country_code)
 );
-
+--> statement-breakpoint
 CREATE TABLE sites_role_audit (
   id INTEGER PRIMARY KEY,
   actor_id TEXT NOT NULL,
@@ -23,9 +23,9 @@ CREATE TABLE sites_role_audit (
   new_role TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
-
+--> statement-breakpoint
 CREATE TRIGGER sites_role_audit_no_update BEFORE UPDATE ON sites_role_audit
 BEGIN SELECT RAISE(ABORT, 'append_only'); END;
-
+--> statement-breakpoint
 CREATE TRIGGER sites_role_audit_no_delete BEFORE DELETE ON sites_role_audit
 BEGIN SELECT RAISE(ABORT, 'append_only'); END;
