@@ -105,6 +105,31 @@
     "cm": "厘米",
     "gsm": "克/平方米"
   },
+  "pricing": {
+    "title": "加价规则与汇率",
+    "markupRules": "加价规则",
+    "fxRates": "汇率表",
+    "scope": "规则范围",
+    "global": "全局",
+    "category": "品类",
+    "factory": "厂家",
+    "factoryCategory": "厂家 + 品类",
+    "markupRate": "加价率",
+    "factoryId": "厂家（留空为全局）",
+    "addRule": "新增 / 更新规则",
+    "delete": "删除",
+    "quote": "币种",
+    "rate": "汇率（1 USD = ）",
+    "addRate": "新增汇率",
+    "effectiveAt": "生效时间",
+    "errors": {
+      "invalid_markup": "加价率无效（需 ≥ 0）",
+      "invalid_category": "品类无效",
+      "invalid_quote": "币种无效（仅 CNY/VND/IDR）",
+      "invalid_rate": "汇率无效（需 > 0）",
+      "invalid_id": "无效的记录"
+    }
+  },
   "country": {
     "selectTitle": "请选择您所在的国家",
     "VN": "越南",

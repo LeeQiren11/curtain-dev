@@ -105,6 +105,31 @@
     "cm": "cm",
     "gsm": "gsm"
   },
+  "pricing": {
+    "title": "Quy tắc tăng giá & tỷ giá",
+    "markupRules": "Quy tắc tăng giá",
+    "fxRates": "Tỷ giá",
+    "scope": "Phạm vi",
+    "global": "Toàn cầu",
+    "category": "Danh mục",
+    "factory": "Nhà máy",
+    "factoryCategory": "Nhà máy + danh mục",
+    "markupRate": "Tỷ lệ tăng giá",
+    "factoryId": "Nhà máy (để trống = toàn cầu)",
+    "addRule": "Thêm / cập nhật quy tắc",
+    "delete": "Xóa",
+    "quote": "Đồng tiền",
+    "rate": "Tỷ giá (1 USD = )",
+    "addRate": "Thêm tỷ giá",
+    "effectiveAt": "Hiệu lực lúc",
+    "errors": {
+      "invalid_markup": "Tỷ lệ tăng giá không hợp lệ (phải ≥ 0)",
+      "invalid_category": "Danh mục không hợp lệ",
+      "invalid_quote": "Đồng tiền không hợp lệ (chỉ CNY/VND/IDR)",
+      "invalid_rate": "Tỷ giá không hợp lệ (phải > 0)",
+      "invalid_id": "Bản ghi không hợp lệ"
+    }
+  },
   "country": {
     "selectTitle": "Bạn mua hàng từ quốc gia nào?",
     "VN": "Việt Nam",

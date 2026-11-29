@@ -105,6 +105,31 @@
     "cm": "cm",
     "gsm": "gsm"
   },
+  "pricing": {
+    "title": "Markup rules & FX rates",
+    "markupRules": "Markup rules",
+    "fxRates": "FX rates",
+    "scope": "Scope",
+    "global": "Global",
+    "category": "Category",
+    "factory": "Factory",
+    "factoryCategory": "Factory + category",
+    "markupRate": "Markup rate",
+    "factoryId": "Factory (blank = global)",
+    "addRule": "Add / update rule",
+    "delete": "Delete",
+    "quote": "Quote",
+    "rate": "Rate (1 USD = )",
+    "addRate": "Add rate",
+    "effectiveAt": "Effective at",
+    "errors": {
+      "invalid_markup": "Invalid markup rate (must be ≥ 0)",
+      "invalid_category": "Invalid category",
+      "invalid_quote": "Invalid quote (CNY/VND/IDR only)",
+      "invalid_rate": "Invalid rate (must be > 0)",
+      "invalid_id": "Invalid record"
+    }
+  },
   "country": {
     "selectTitle": "Where are you buying from?",
     "VN": "Vietnam",

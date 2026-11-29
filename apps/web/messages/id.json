@@ -105,6 +105,31 @@
     "cm": "cm",
     "gsm": "gsm"
   },
+  "pricing": {
+    "title": "Aturan markup & kurs",
+    "markupRules": "Aturan markup",
+    "fxRates": "Kurs",
+    "scope": "Cakupan",
+    "global": "Global",
+    "category": "Kategori",
+    "factory": "Pabrik",
+    "factoryCategory": "Pabrik + kategori",
+    "markupRate": "Tingkat markup",
+    "factoryId": "Pabrik (kosong = global)",
+    "addRule": "Tambah / perbarui aturan",
+    "delete": "Hapus",
+    "quote": "Mata uang",
+    "rate": "Kurs (1 USD = )",
+    "addRate": "Tambah kurs",
+    "effectiveAt": "Berlaku pada",
+    "errors": {
+      "invalid_markup": "Tingkat markup tidak valid (harus ≥ 0)",
+      "invalid_category": "Kategori tidak valid",
+      "invalid_quote": "Mata uang tidak valid (hanya CNY/VND/IDR)",
+      "invalid_rate": "Kurs tidak valid (harus > 0)",
+      "invalid_id": "Catatan tidak valid"
+    }
+  },
   "country": {
     "selectTitle": "Anda membeli dari negara mana?",
     "VN": "Vietnam",

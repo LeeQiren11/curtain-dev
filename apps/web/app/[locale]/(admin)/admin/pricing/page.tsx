@@ -1,9 +1,110 @@
-import { setRequestLocale } from "next-intl/server";
-import { PagePlaceholder } from "@/components/layout/PagePlaceholder";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { createClient } from "@/lib/supabase/server";
+import { asI18n, pick } from "@/lib/i18n/pick";
+import type { Locale } from "@/lib/i18n/config";
+import { PricingForm } from "./PricingForm";
 
-// adminPricing — 任务 T08（见 docs/FRAMEWORK.md 任务→文件对照表）
-export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+// 加价规则与汇率管理 — 任务 T08（只读数据在此，写操作走 Server Action + PricingForm）
+export default async function PricingPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const l = locale as Locale;
   setRequestLocale(locale);
-  return <PagePlaceholder titleKey="adminPricing" task="T08" />;
+  const t = await getTranslations("pricing");
+  const tc = await getTranslations("category");
+
+  const db = await createClient();
+
+  // 加价规则（含厂家 code，用于展示「厂家」级规则）
+  const { data: rules } = await db
+    .from("pricing_rules")
+    .select("id, factory_id, category, markup_rate, factories(code, name)")
+    .order("created_at", { ascending: false });
+
+  // 汇率表（每个 quote 取最新一条 + 全部历史）
+  const { data: fx } = await db.from("fx_rates").select("id, quote, rate, effective_at").order("effective_at", { ascending: false }).limit(20);
+
+  // 厂家下拉选项（用于「厂家」级规则）
+  const { data: factories } = await db.from("factories").select("id, code, name").order("code");
+
+  return (
+    <div className="flex flex-col gap-8">
+      <h1 className="text-xl font-medium">{t("title")}</h1>
+
+      {/* 加价规则 */}
+      <section className="flex flex-col gap-4">
+        <h2 className="border-b border-ink pb-2 text-lg font-medium">{t("markupRules")}</h2>
+
+        <PricingForm factories={(factories ?? []).map((f) => ({ id: f.id, code: f.code ?? "", name: asI18n(f.name) }))} />
+
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-gray-100 text-left text-gray-700">
+                <th className="py-2 pr-4 font-normal">{t("scope")}</th>
+                <th className="py-2 pr-4 font-normal">{t("markupRate")}</th>
+                <th className="py-2 font-normal" />
+              </tr>
+            </thead>
+            <tbody>
+              {(rules ?? []).map((r) => {
+                const factory = r.factories;
+                let scope: string;
+                if (r.factory_id && r.category) scope = `${pick(asI18n(factory?.name), l) || factory?.code || r.factory_id} · ${tc(r.category as "curtain" | "sheer" | "sofa")}`;
+                else if (r.factory_id) scope = pick(asI18n(factory?.name), l) || factory?.code || r.factory_id;
+                else if (r.category) scope = tc(r.category as "curtain" | "sheer" | "sofa");
+                else scope = t("global");
+                return (
+                  <tr key={r.id} className="border-b border-gray-100">
+                    <td className="py-2 pr-4">{scope}</td>
+                    <td className="py-2 pr-4 tabular-nums">{(Number(r.markup_rate) * 100).toFixed(2)}%</td>
+                    <td className="py-2">
+                      <PricingForm id={r.id ?? ""} deleteOnly />
+                    </td>
+                  </tr>
+                );
+              })}
+              {(rules ?? []).length === 0 && (
+                <tr>
+                  <td className="py-2 text-gray-700" colSpan={3}>{t("markupRules")} —</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* 汇率表 */}
+      <section className="flex flex-col gap-4">
+        <h2 className="border-b border-ink pb-2 text-lg font-medium">{t("fxRates")}</h2>
+
+        <PricingForm factories={[]} fxOnly />
+
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-gray-100 text-left text-gray-700">
+                <th className="py-2 pr-4 font-normal">{t("quote")}</th>
+                <th className="py-2 pr-4 font-normal">{t("rate")}</th>
+                <th className="py-2 font-normal">{t("effectiveAt")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(fx ?? []).map((r) => (
+                <tr key={r.id} className="border-b border-gray-100">
+                  <td className="py-2 pr-4">{r.quote}</td>
+                  <td className="py-2 pr-4 tabular-nums">{Number(r.rate).toFixed(6)}</td>
+                  <td className="py-2 tabular-nums">{r.effective_at ? new Date(r.effective_at).toLocaleString() : "—"}</td>
+                </tr>
+              ))}
+              {(fx ?? []).length === 0 && (
+                <tr>
+                  <td className="py-2 text-gray-700" colSpan={3}>{t("fxRates")} —</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  );
 }
