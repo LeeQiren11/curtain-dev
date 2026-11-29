@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "title": "Nền tảng chọn vật liệu rèm & nội thất mềm",
+    "description": "Vải rèm và nội thất mềm trực tiếp từ nhà máy, giá đã gồm thuế."
+  },
+  "common": {
+    "taxIncluded": "Đã gồm thuế",
+    "referencePrice": "Giá tham khảo",
+    "loading": "Đang tải…",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "confirm": "Xác nhận",
+    "submit": "Gửi",
+    "back": "Quay lại",
+    "close": "Đóng",
+    "search": "Tìm kiếm",
+    "empty": "Chưa có nội dung",
+    "previous": "Trang trước",
+    "next": "Trang sau",
+    "pageOf": "Trang {page}/{total}",
+    "machineTranslated": "Bản dịch máy",
+    "placeholder": "Trang này sẽ được xây dựng ở nhiệm vụ {task}."
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "factories": "Nhà máy",
+    "cart": "Giỏ hàng",
+    "orders": "Đơn hàng của tôi",
+    "account": "Tài khoản",
+    "login": "Đăng nhập",
+    "logout": "Đăng xuất",
+    "language": "Ngôn ngữ",
+    "country": "Quốc gia",
+    "menu": "Menu"
+  },
+  "area": {
+    "factory": "Nhà máy",
+    "warehouse": "Kho",
+    "finance": "Tài chính",
+    "cs": "Chăm sóc khách hàng",
+    "admin": "Quản trị"
+  },
+  "page": {
+    "home": "Trang chủ",
+    "factories": "Danh sách nhà máy",
+    "factory": "Hồ sơ nhà máy",
+    "product": "Chi tiết sản phẩm",
+    "cart": "Giỏ hàng",
+    "checkout": "Đặt hàng",
+    "orders": "Đơn hàng của tôi",
+    "order": "Chi tiết đơn hàng",
+    "account": "Tài khoản",
+    "login": "Đăng nhập",
+    "register": "Đăng ký",
+    "forgotPassword": "Lấy lại mật khẩu",
+    "factoryDispatches": "Phiếu chuẩn bị hàng",
+    "factoryDispatch": "Chi tiết phiếu chuẩn bị hàng",
+    "factoryProducts": "Quản lý sản phẩm",
+    "factoryProfile": "Hồ sơ nhà máy",
+    "whInbound": "Chờ nhận hàng",
+    "whInboundItem": "Kiểm nhận hàng",
+    "whBatches": "Lô xuất hàng",
+    "whBatch": "Chi tiết lô",
+    "finPayments": "Thanh toán chờ duyệt",
+    "finOrders": "Đối soát đơn hàng",
+    "finSettlements": "Thanh toán nhà máy",
+    "finReports": "Báo cáo",
+    "csInbox": "Hộp thư",
+    "csQuotes": "Báo giá",
+    "csNewOrder": "Đặt hàng hộ khách",
+    "csSidebar": "Thanh bên nhân viên",
+    "adminFactories": "Quản lý nhà máy",
+    "adminProducts": "Duyệt sản phẩm & bản dịch",
+    "adminPricing": "Quy tắc tăng giá",
+    "adminCountries": "Quốc gia & ngôn ngữ",
+    "adminUsers": "Người dùng & vai trò",
+    "adminAudit": "Nhật ký kiểm toán",
+    "uiPreview": "Xem trước thành phần"
+  },
+  "home": {
+    "headline": "Vải trực tiếp từ các nhà máy đã xác minh",
+    "subline": "Xem catalogue nhà máy, giá đã gồm thuế, đặt hàng với tiền cọc.",
+    "browseFactories": "Xem nhà máy",
+    "categories": "Danh mục"
+  },
+  "category": {
+    "curtain": "Vải rèm",
+    "sheer": "Rèm voan",
+    "sofa": "Vải bọc sofa"
+  },
+  "country": {
+    "selectTitle": "Bạn mua hàng từ quốc gia nào?",
+    "VN": "Việt Nam",
+    "ID": "Indonesia",
+    "TH": "Thái Lan",
+    "MY": "Malaysia"
+  },
+  "order": {
+    "status": {
+      "pending_payment": "Chờ thanh toán",
+      "payment_review": "Đang xét duyệt thanh toán",
+      "confirmed": "Đơn hàng đã xác nhận",
+      "in_fulfillment": "Đang chuẩn bị hàng",
+      "shipped": "Đã gửi hàng",
+      "delivered": "Đã giao hàng",
+      "completed": "Hoàn tất",
+      "cancelled": "Đã hủy"
+    },
+    "state": {
+      "unpaid": "Chưa thanh toán",
+      "first_review": "Đã gửi thanh toán, chờ bộ phận tài chính xác minh",
+      "first_confirmed": "Đã xác nhận khoản thanh toán đầu, còn lại thanh toán sau",
+      "balance_review": "Đã gửi khoản còn lại, chờ bộ phận tài chính xác minh",
+      "fully_paid": "Đã thanh toán đủ, tài chính đã xác nhận"
+    },
+    "cancelReason": {
+      "customer": "Khách hàng đã hủy",
+      "admin": "Nền tảng đã hủy",
+      "payment_timeout": "Đã hủy: không gửi thanh toán đúng hạn"
+    }
+  },
+  "payment": {
+    "state": {
+      "pending": "Chờ gửi chứng từ thanh toán",
+      "submitted": "Đã gửi thanh toán, chờ bộ phận tài chính xác minh",
+      "partial": "Đã xác nhận một phần, vui lòng thanh toán phần chênh lệch",
+      "approved": "Đã xác nhận nhận tiền",
+      "rejected": "Bị từ chối, vui lòng gửi lại"
+    },
+    "plan": {
+      "full": "Thanh toán toàn bộ",
+      "deposit30": "Đặt cọc 30%",
+      "deposit50": "Đặt cọc 50%"
+    },
+    "kind": {
+      "full": "Thanh toán toàn bộ",
+      "deposit": "Tiền cọc",
+      "balance": "Khoản còn lại"
+    },
+    "referenceCode": "Mã tham chiếu (ghi vào nội dung chuyển khoản)"
+  },
+  "subOrder": {
+    "status": {
+      "dispatched": "Mới",
+      "accepted": "Đã nhận",
+      "in_production": "Đang sản xuất",
+      "shipped_to_warehouse": "Đã gửi tới kho",
+      "received": "Đã nhận hàng",
+      "qc_failed": "Kiểm tra không đạt",
+      "ready_for_batch": "Đã cho xuất",
+      "batched": "Đã ghép lô",
+      "closed": "Đã đóng"
+    },
+    "releaseReady": "Có thể xuất"
+  },
+  "batch": {
+    "status": {
+      "packing": "Đang đóng gói",
+      "gps_attached": "Đã gắn GPS",
+      "export_customs": "Thông quan xuất khẩu",
+      "in_transit": "Đang vận chuyển",
+      "dest_customs": "Thông quan nước đến",
+      "delivered": "Đã giao"
+    }
+  },
+  "parcel": {
+    "status": {
+      "packing": "Đang đóng gói",
+      "gps_attached": "Đã gắn GPS",
+      "delivered": "Đã giao"
+    }
+  },
+  "customs": {
+    "node": {
+      "pending_export": "Chờ khai báo xuất khẩu",
+      "exported": "Đã khai báo xuất khẩu",
+      "released": "Hải quan đã thông quan",
+      "dest_clearing": "Đang thông quan tại cảng đến",
+      "cleared": "Đã thông quan"
+    }
+  },
+  "gps": {
+    "notice": "Tín hiệu trong container đường biển yếu. Việc cập nhật vị trí phụ thuộc vào tín hiệu và tần suất báo cáo, nên hành trình có thể bị gián đoạn lâu — điều này không có nghĩa hàng hóa gặp sự cố.",
+    "tagStatus": {
+      "signal_abnormal": "Tín hiệu bất thường"
+    }
+  },
+  "contact": {
+    "open": "Liên hệ",
+    "webchat": "Trò chuyện trực tuyến",
+    "whatsapp": "WhatsApp",
+    "messenger": "Messenger",
+    "zalo": "Zalo",
+    "wechat": "WeChat",
+    "wechatScan": "Quét mã QR bằng WeChat"
+  },
+  "forbidden": {
+    "title": "Không có quyền truy cập",
+    "body": "Tài khoản của bạn không thể mở trang này.",
+    "home": "Về trang chủ"
+  },
+  "errors": {
+    "unknown_error": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "forbidden": "Bạn không có quyền thực hiện thao tác này.",
+    "refund_flow_required": "Đơn hàng đã thanh toán, không thể hủy trực tuyến. Vui lòng liên hệ chúng tôi.",
+    "needs_admin_approval": "Chênh lệch vượt ngưỡng, cần quản trị viên phê duyệt.",
+    "sku_cost_missing": "SKU này chưa có giá xuất xưởng.",
+    "fx_rate_missing": "Thiếu tỷ giá.",
+    "upload_too_large": "Tệp lớn hơn 10 MB.",
+    "upload_type_not_allowed": "Chỉ chấp nhận tệp JPG, PNG, WebP hoặc PDF.",
+    "proof_duplicate": "Chứng từ thanh toán này đã được sử dụng.",
+    "rate_limited": "Quá nhiều yêu cầu. Vui lòng đợi một chút."
+  }
+}

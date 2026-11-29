@@ -1,0 +1,43 @@
+# =====================================================================
+# 单台海外云服务器的 Web 侧部署（docs/DEPLOY.md「起步档」）：
+#   web         Next.js 应用（镜像来自 GHCR，由 .github/workflows/image.yml 构建）
+#   cron        定时任务：按 crontab 用 curl 调用 /api/cron/*（零额外费用）
+#   cloudflared Cloudflare Tunnel：不开放任何公网端口，HTTPS 由 Cloudflare 提供
+# Chatwoot 在 infra/chatwoot 中单独启动，两者通过外部网络 curtain-edge 互通。
+# 首次：docker network create curtain-edge
+# =====================================================================
+services:
+  web:
+    image: ${WEB_IMAGE:-ghcr.io/OWNER/curtain-web:latest}
+    restart: always
+    env_file: .env
+    environment:
+      - NODE_ENV=production
+    mem_limit: 768m
+    networks: [edge]
+
+  cron:
+    image: alpine:3.20
+    restart: always
+    env_file: .env
+    volumes:
+      - ./cron/crontab:/crontab.tpl:ro
+    # busybox crond 不会把容器环境变量传给任务，启动时把 CRON_SECRET 写入 crontab
+    command: ["sh", "-c", "apk add --no-cache curl >/dev/null && sed \"s|\\$$CRON_SECRET|$$CRON_SECRET|g\" /crontab.tpl > /etc/crontabs/root && crond -f -l 8"]
+    mem_limit: 64m
+    depends_on: [web]
+    networks: [edge]
+
+  cloudflared:
+    image: cloudflare/cloudflared:${CLOUDFLARED_VERSION:-2024.12.2}
+    restart: always
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    mem_limit: 128m
+    networks: [edge]
+
+networks:
+  edge:
+    name: curtain-edge
+    external: true

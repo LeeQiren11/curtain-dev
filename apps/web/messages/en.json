@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "title": "Curtain & Soft Furnishing Sourcing",
+    "description": "Factory-direct curtain and upholstery fabrics, tax-included prices."
+  },
+  "common": {
+    "taxIncluded": "Tax included",
+    "referencePrice": "Reference price",
+    "loading": "Loading…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "submit": "Submit",
+    "back": "Back",
+    "close": "Close",
+    "search": "Search",
+    "empty": "Nothing here yet",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {total}",
+    "machineTranslated": "Machine translated",
+    "placeholder": "This page will be built in task {task}."
+  },
+  "nav": {
+    "home": "Home",
+    "factories": "Factories",
+    "cart": "Cart",
+    "orders": "My orders",
+    "account": "Account",
+    "login": "Sign in",
+    "logout": "Sign out",
+    "language": "Language",
+    "country": "Country",
+    "menu": "Menu"
+  },
+  "area": {
+    "factory": "Factory",
+    "warehouse": "Warehouse",
+    "finance": "Finance",
+    "cs": "Customer service",
+    "admin": "Admin"
+  },
+  "page": {
+    "home": "Home",
+    "factories": "Factories",
+    "factory": "Factory profile",
+    "product": "Product",
+    "cart": "Cart",
+    "checkout": "Checkout",
+    "orders": "My orders",
+    "order": "Order details",
+    "account": "Account",
+    "login": "Sign in",
+    "register": "Create account",
+    "forgotPassword": "Reset password",
+    "factoryDispatches": "Dispatch orders",
+    "factoryDispatch": "Dispatch order details",
+    "factoryProducts": "Products",
+    "factoryProfile": "Factory profile",
+    "whInbound": "Inbound",
+    "whInboundItem": "Receiving inspection",
+    "whBatches": "Shipment batches",
+    "whBatch": "Batch details",
+    "finPayments": "Payments to review",
+    "finOrders": "Order reconciliation",
+    "finSettlements": "Factory settlements",
+    "finReports": "Reports",
+    "csInbox": "Inbox",
+    "csQuotes": "Quotes",
+    "csNewOrder": "Order for customer",
+    "csSidebar": "Agent sidebar",
+    "adminFactories": "Factories",
+    "adminProducts": "Product & translation review",
+    "adminPricing": "Markup rules",
+    "adminCountries": "Countries & languages",
+    "adminUsers": "Users & roles",
+    "adminAudit": "Audit log",
+    "uiPreview": "Component preview"
+  },
+  "home": {
+    "headline": "Fabrics straight from verified factories",
+    "subline": "Browse factory catalogs, see tax-included prices, order with a deposit.",
+    "browseFactories": "Browse factories",
+    "categories": "Categories"
+  },
+  "category": {
+    "curtain": "Curtain",
+    "sheer": "Sheer",
+    "sofa": "Upholstery"
+  },
+  "country": {
+    "selectTitle": "Where are you buying from?",
+    "VN": "Vietnam",
+    "ID": "Indonesia",
+    "TH": "Thailand",
+    "MY": "Malaysia"
+  },
+  "order": {
+    "status": {
+      "pending_payment": "Awaiting payment",
+      "payment_review": "Payment under review",
+      "confirmed": "Order confirmed",
+      "in_fulfillment": "In production",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "state": {
+      "unpaid": "Not paid yet",
+      "first_review": "Payment submitted, pending finance verification",
+      "first_confirmed": "First payment confirmed, balance due later",
+      "balance_review": "Balance payment submitted, pending finance verification",
+      "fully_paid": "Fully paid, confirmed by finance"
+    },
+    "cancelReason": {
+      "customer": "Cancelled by customer",
+      "admin": "Cancelled by platform",
+      "payment_timeout": "Cancelled: payment not submitted in time"
+    }
+  },
+  "payment": {
+    "state": {
+      "pending": "Awaiting payment proof",
+      "submitted": "Payment submitted, pending finance verification",
+      "partial": "Part of your payment has been confirmed; please pay the difference",
+      "approved": "Payment confirmed",
+      "rejected": "Rejected, please resubmit"
+    },
+    "plan": {
+      "full": "Full payment",
+      "deposit30": "30% deposit",
+      "deposit50": "50% deposit"
+    },
+    "kind": {
+      "full": "Full payment",
+      "deposit": "Deposit",
+      "balance": "Balance"
+    },
+    "referenceCode": "Payment reference (put it in the transfer note)"
+  },
+  "subOrder": {
+    "status": {
+      "dispatched": "New",
+      "accepted": "Accepted",
+      "in_production": "In production",
+      "shipped_to_warehouse": "Shipped to warehouse",
+      "received": "Received",
+      "qc_failed": "Inspection failed",
+      "ready_for_batch": "Released",
+      "batched": "In a batch",
+      "closed": "Closed"
+    },
+    "releaseReady": "Ready to release"
+  },
+  "batch": {
+    "status": {
+      "packing": "Packing",
+      "gps_attached": "GPS attached",
+      "export_customs": "Export customs",
+      "in_transit": "In transit",
+      "dest_customs": "Destination customs",
+      "delivered": "Delivered"
+    }
+  },
+  "parcel": {
+    "status": {
+      "packing": "Packing",
+      "gps_attached": "GPS attached",
+      "delivered": "Delivered"
+    }
+  },
+  "customs": {
+    "node": {
+      "pending_export": "Awaiting export declaration",
+      "exported": "Export declared",
+      "released": "Released by customs",
+      "dest_clearing": "Clearing at destination",
+      "cleared": "Cleared"
+    }
+  },
+  "gps": {
+    "notice": "Signal inside sea containers is weak. Updates depend on signal and reporting frequency, so gaps in the track are normal and do not mean a problem with your goods.",
+    "tagStatus": {
+      "signal_abnormal": "Signal abnormal"
+    }
+  },
+  "contact": {
+    "open": "Contact us",
+    "webchat": "Live chat",
+    "whatsapp": "WhatsApp",
+    "messenger": "Messenger",
+    "zalo": "Zalo",
+    "wechat": "WeChat",
+    "wechatScan": "Scan the QR code with WeChat"
+  },
+  "forbidden": {
+    "title": "No access",
+    "body": "Your account cannot open this page.",
+    "home": "Back to home"
+  },
+  "errors": {
+    "unknown_error": "Something went wrong. Please try again.",
+    "forbidden": "You don't have permission to do this.",
+    "refund_flow_required": "This order has been paid and cannot be cancelled online. Please contact us.",
+    "needs_admin_approval": "The amount difference exceeds the threshold and needs admin approval.",
+    "sku_cost_missing": "Factory price is missing for this SKU.",
+    "fx_rate_missing": "Exchange rate is missing.",
+    "upload_too_large": "File is larger than 10 MB.",
+    "upload_type_not_allowed": "Only JPG, PNG, WebP or PDF files are allowed.",
+    "proof_duplicate": "This payment proof has already been used.",
+    "rate_limited": "Too many requests. Please wait a moment."
+  }
+}

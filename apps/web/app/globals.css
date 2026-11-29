@@ -1,0 +1,48 @@
+@import "@fontsource-variable/inter";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 设计变量（10.2）——组件里只引用变量，不写死色值 */
+:root {
+  --ink: #0a0a0a;
+  --paper: #ffffff;
+  --gray-50: #f7f7f7;
+  --gray-100: #ededed;
+  --gray-300: #bdbdbd;
+  --gray-500: #7a7a7a;
+  --gray-700: #3d3d3d;
+  --line: 1px solid var(--gray-100);
+  --radius: 0px;
+  --dot-grid: radial-gradient(var(--gray-300) 1px, transparent 1px);
+  --dot-size: 24px 24px;
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6; /* 越南语不得小于 1.6（10.3） */
+  font-feature-settings: "cv11";
+}
+
+/* 价格、数量、金额使用等宽数字（10.3） */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 地图瓦片转灰（产品图片是唯一彩色来源，10.1） */
+.leaflet-container .grayscale {
+  filter: grayscale(1) contrast(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

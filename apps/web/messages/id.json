@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "title": "Platform Pemilihan Bahan Gorden & Soft Furnishing",
+    "description": "Kain gorden dan pelapis langsung dari pabrik, harga sudah termasuk pajak."
+  },
+  "common": {
+    "taxIncluded": "Termasuk pajak",
+    "referencePrice": "Harga referensi",
+    "loading": "Memuat…",
+    "save": "Simpan",
+    "cancel": "Batal",
+    "confirm": "Konfirmasi",
+    "submit": "Kirim",
+    "back": "Kembali",
+    "close": "Tutup",
+    "search": "Cari",
+    "empty": "Belum ada data",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "pageOf": "Halaman {page} dari {total}",
+    "machineTranslated": "Terjemahan mesin",
+    "placeholder": "Halaman ini akan dibuat pada tugas {task}."
+  },
+  "nav": {
+    "home": "Beranda",
+    "factories": "Pabrik",
+    "cart": "Keranjang",
+    "orders": "Pesanan saya",
+    "account": "Akun",
+    "login": "Masuk",
+    "logout": "Keluar",
+    "language": "Bahasa",
+    "country": "Negara",
+    "menu": "Menu"
+  },
+  "area": {
+    "factory": "Pabrik",
+    "warehouse": "Gudang",
+    "finance": "Keuangan",
+    "cs": "Layanan pelanggan",
+    "admin": "Admin"
+  },
+  "page": {
+    "home": "Beranda",
+    "factories": "Daftar pabrik",
+    "factory": "Profil pabrik",
+    "product": "Detail produk",
+    "cart": "Keranjang",
+    "checkout": "Checkout",
+    "orders": "Pesanan saya",
+    "order": "Detail pesanan",
+    "account": "Akun",
+    "login": "Masuk",
+    "register": "Daftar",
+    "forgotPassword": "Atur ulang kata sandi",
+    "factoryDispatches": "Pesanan produksi",
+    "factoryDispatch": "Detail pesanan produksi",
+    "factoryProducts": "Kelola produk",
+    "factoryProfile": "Profil pabrik",
+    "whInbound": "Barang masuk",
+    "whInboundItem": "Pemeriksaan penerimaan",
+    "whBatches": "Batch pengiriman",
+    "whBatch": "Detail batch",
+    "finPayments": "Pembayaran untuk ditinjau",
+    "finOrders": "Rekonsiliasi pesanan",
+    "finSettlements": "Penyelesaian pabrik",
+    "finReports": "Laporan",
+    "csInbox": "Kotak masuk",
+    "csQuotes": "Penawaran",
+    "csNewOrder": "Pesan untuk pelanggan",
+    "csSidebar": "Panel agen",
+    "adminFactories": "Kelola pabrik",
+    "adminProducts": "Tinjau produk & terjemahan",
+    "adminPricing": "Aturan markup",
+    "adminCountries": "Negara & bahasa",
+    "adminUsers": "Pengguna & peran",
+    "adminAudit": "Log audit",
+    "uiPreview": "Pratinjau komponen"
+  },
+  "home": {
+    "headline": "Kain langsung dari pabrik terverifikasi",
+    "subline": "Lihat katalog pabrik, harga termasuk pajak, pesan dengan uang muka.",
+    "browseFactories": "Lihat pabrik",
+    "categories": "Kategori"
+  },
+  "category": {
+    "curtain": "Kain gorden",
+    "sheer": "Vitrase",
+    "sofa": "Kain sofa"
+  },
+  "country": {
+    "selectTitle": "Anda membeli dari negara mana?",
+    "VN": "Vietnam",
+    "ID": "Indonesia",
+    "TH": "Thailand",
+    "MY": "Malaysia"
+  },
+  "order": {
+    "status": {
+      "pending_payment": "Menunggu pembayaran",
+      "payment_review": "Pembayaran sedang ditinjau",
+      "confirmed": "Pesanan dikonfirmasi",
+      "in_fulfillment": "Dalam produksi",
+      "shipped": "Dikirim",
+      "delivered": "Terkirim",
+      "completed": "Selesai",
+      "cancelled": "Dibatalkan"
+    },
+    "state": {
+      "unpaid": "Belum dibayar",
+      "first_review": "Pembayaran dikirim, menunggu verifikasi keuangan",
+      "first_confirmed": "Pembayaran pertama dikonfirmasi, sisa dibayar kemudian",
+      "balance_review": "Pelunasan dikirim, menunggu verifikasi keuangan",
+      "fully_paid": "Lunas, dikonfirmasi oleh keuangan"
+    },
+    "cancelReason": {
+      "customer": "Dibatalkan oleh pelanggan",
+      "admin": "Dibatalkan oleh platform",
+      "payment_timeout": "Dibatalkan: pembayaran tidak dikirim tepat waktu"
+    }
+  },
+  "payment": {
+    "state": {
+      "pending": "Menunggu bukti pembayaran",
+      "submitted": "Pembayaran dikirim, menunggu verifikasi keuangan",
+      "partial": "Sebagian dana telah dikonfirmasi, mohon bayar selisihnya",
+      "approved": "Pembayaran dikonfirmasi",
+      "rejected": "Ditolak, mohon kirim ulang"
+    },
+    "plan": {
+      "full": "Bayar penuh",
+      "deposit30": "Uang muka 30%",
+      "deposit50": "Uang muka 50%"
+    },
+    "kind": {
+      "full": "Pembayaran penuh",
+      "deposit": "Uang muka",
+      "balance": "Pelunasan"
+    },
+    "referenceCode": "Kode referensi (isi di berita transfer)"
+  },
+  "subOrder": {
+    "status": {
+      "dispatched": "Baru",
+      "accepted": "Diterima",
+      "in_production": "Dalam produksi",
+      "shipped_to_warehouse": "Dikirim ke gudang",
+      "received": "Diterima gudang",
+      "qc_failed": "Pemeriksaan gagal",
+      "ready_for_batch": "Siap dikirim",
+      "batched": "Masuk batch",
+      "closed": "Ditutup"
+    },
+    "releaseReady": "Siap dilepas"
+  },
+  "batch": {
+    "status": {
+      "packing": "Pengemasan",
+      "gps_attached": "GPS terpasang",
+      "export_customs": "Bea cukai ekspor",
+      "in_transit": "Dalam perjalanan",
+      "dest_customs": "Bea cukai tujuan",
+      "delivered": "Terkirim"
+    }
+  },
+  "parcel": {
+    "status": {
+      "packing": "Pengemasan",
+      "gps_attached": "GPS terpasang",
+      "delivered": "Terkirim"
+    }
+  },
+  "customs": {
+    "node": {
+      "pending_export": "Menunggu deklarasi ekspor",
+      "exported": "Ekspor dideklarasikan",
+      "released": "Dirilis bea cukai",
+      "dest_clearing": "Proses bea cukai tujuan",
+      "cleared": "Selesai bea cukai"
+    }
+  },
+  "gps": {
+    "notice": "Sinyal di dalam kontainer laut lemah. Pembaruan lokasi bergantung pada sinyal dan frekuensi laporan, jadi jeda panjang pada rute itu normal dan tidak berarti ada masalah dengan barang Anda.",
+    "tagStatus": {
+      "signal_abnormal": "Sinyal tidak normal"
+    }
+  },
+  "contact": {
+    "open": "Hubungi kami",
+    "webchat": "Chat langsung",
+    "whatsapp": "WhatsApp",
+    "messenger": "Messenger",
+    "zalo": "Zalo",
+    "wechat": "WeChat",
+    "wechatScan": "Pindai kode QR dengan WeChat"
+  },
+  "forbidden": {
+    "title": "Tidak ada akses",
+    "body": "Akun Anda tidak dapat membuka halaman ini.",
+    "home": "Kembali ke beranda"
+  },
+  "errors": {
+    "unknown_error": "Terjadi kesalahan. Silakan coba lagi.",
+    "forbidden": "Anda tidak memiliki izin untuk ini.",
+    "refund_flow_required": "Pesanan sudah dibayar dan tidak bisa dibatalkan online. Silakan hubungi kami.",
+    "needs_admin_approval": "Selisih melebihi batas, perlu persetujuan admin.",
+    "sku_cost_missing": "Harga pabrik untuk SKU ini belum ada.",
+    "fx_rate_missing": "Kurs belum tersedia.",
+    "upload_too_large": "Berkas lebih dari 10 MB.",
+    "upload_type_not_allowed": "Hanya berkas JPG, PNG, WebP, atau PDF.",
+    "proof_duplicate": "Bukti pembayaran ini sudah pernah digunakan.",
+    "rate_limited": "Terlalu banyak permintaan. Mohon tunggu sebentar."
+  }
+}

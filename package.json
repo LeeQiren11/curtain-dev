@@ -1,0 +1,20 @@
+{
+  "name": "curtain-platform",
+  "private": true,
+  "version": "0.1.0",
+  "description": "窗帘软装共享选材平台（手册 V1.1）",
+  "workspaces": ["apps/*"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "start": "npm run start -w apps/web",
+    "lint": "npm run lint -w apps/web",
+    "typecheck": "npm run typecheck -w apps/web",
+    "test": "npm run test -w apps/web",
+    "test:e2e": "npm run test:e2e -w apps/web",
+    "check:i18n": "npm run check:i18n -w apps/web",
+    "check:secrets": "npm run check:secrets -w apps/web",
+    "verify": "npm run check:i18n && npm run lint && npm run typecheck && npm run test && npm run build && npm run check:secrets"
+  }
+}

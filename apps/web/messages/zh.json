@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "title": "窗帘软装共享选材平台",
+    "description": "工厂直供窗帘与软装面料，含税价公开。"
+  },
+  "common": {
+    "taxIncluded": "含税",
+    "referencePrice": "参考价",
+    "loading": "加载中…",
+    "save": "保存",
+    "cancel": "取消",
+    "confirm": "确认",
+    "submit": "提交",
+    "back": "返回",
+    "close": "关闭",
+    "search": "搜索",
+    "empty": "暂无内容",
+    "previous": "上一页",
+    "next": "下一页",
+    "pageOf": "第 {page} / {total} 页",
+    "machineTranslated": "机器翻译",
+    "placeholder": "本页面将在任务 {task} 中实现。"
+  },
+  "nav": {
+    "home": "首页",
+    "factories": "厂家",
+    "cart": "购物车",
+    "orders": "我的订单",
+    "account": "账户",
+    "login": "登录",
+    "logout": "退出",
+    "language": "语言",
+    "country": "国家",
+    "menu": "菜单"
+  },
+  "area": {
+    "factory": "工厂端",
+    "warehouse": "仓库端",
+    "finance": "财务端",
+    "cs": "客服",
+    "admin": "运营后台"
+  },
+  "page": {
+    "home": "首页",
+    "factories": "厂家列表",
+    "factory": "厂家主页",
+    "product": "产品详情",
+    "cart": "购物车",
+    "checkout": "下单",
+    "orders": "我的订单",
+    "order": "订单详情",
+    "account": "账户",
+    "login": "登录",
+    "register": "注册",
+    "forgotPassword": "找回密码",
+    "factoryDispatches": "备货单",
+    "factoryDispatch": "备货单详情",
+    "factoryProducts": "产品管理",
+    "factoryProfile": "厂家资料",
+    "whInbound": "待收货",
+    "whInboundItem": "收货验收",
+    "whBatches": "出货批次",
+    "whBatch": "批次详情",
+    "finPayments": "待审核付款",
+    "finOrders": "订单对账",
+    "finSettlements": "工厂结算",
+    "finReports": "报表",
+    "csInbox": "会话与订单工作台",
+    "csQuotes": "报价单",
+    "csNewOrder": "代客下单",
+    "csSidebar": "客服侧栏",
+    "adminFactories": "厂家管理",
+    "adminProducts": "产品与翻译审核",
+    "adminPricing": "加价规则",
+    "adminCountries": "国家与语言",
+    "adminUsers": "用户与角色",
+    "adminAudit": "审计日志",
+    "uiPreview": "组件预览"
+  },
+  "home": {
+    "headline": "来自认证工厂的面料，一站选材",
+    "subline": "浏览厂家图册，查看含税价，支持定金下单。",
+    "browseFactories": "浏览厂家",
+    "categories": "品类"
+  },
+  "category": {
+    "curtain": "窗帘布",
+    "sheer": "纱帘",
+    "sofa": "沙发布"
+  },
+  "country": {
+    "selectTitle": "请选择您所在的国家",
+    "VN": "越南",
+    "ID": "印度尼西亚",
+    "TH": "泰国",
+    "MY": "马来西亚"
+  },
+  "order": {
+    "status": {
+      "pending_payment": "待付款",
+      "payment_review": "付款审核中",
+      "confirmed": "订单已生效",
+      "in_fulfillment": "备货中",
+      "shipped": "已发运",
+      "delivered": "已送达",
+      "completed": "已完成",
+      "cancelled": "已取消"
+    },
+    "state": {
+      "unpaid": "未付款",
+      "first_review": "已提交付款，待财务核实",
+      "first_confirmed": "首付款已确认，尾款待付",
+      "balance_review": "尾款已提交，待财务核实",
+      "fully_paid": "全部款项已确认到账"
+    },
+    "cancelReason": {
+      "customer": "客户取消",
+      "admin": "平台取消",
+      "payment_timeout": "超时未付款，已自动取消"
+    }
+  },
+  "payment": {
+    "state": {
+      "pending": "待提交付款凭证",
+      "submitted": "已提交付款，待财务核实",
+      "partial": "已确认部分款项，请补缴差额",
+      "approved": "已确认到账",
+      "rejected": "已驳回，请重新提交"
+    },
+    "plan": {
+      "full": "全款",
+      "deposit30": "定金 30%",
+      "deposit50": "定金 50%"
+    },
+    "kind": {
+      "full": "全款",
+      "deposit": "定金",
+      "balance": "尾款"
+    },
+    "referenceCode": "付款备注码（转账时请填入备注）"
+  },
+  "subOrder": {
+    "status": {
+      "dispatched": "待接单",
+      "accepted": "已接单",
+      "in_production": "生产中",
+      "shipped_to_warehouse": "已发往仓库",
+      "received": "已收货",
+      "qc_failed": "验收异常",
+      "ready_for_batch": "已放行",
+      "batched": "已拼货",
+      "closed": "已关闭"
+    },
+    "releaseReady": "可放行"
+  },
+  "batch": {
+    "status": {
+      "packing": "装箱中",
+      "gps_attached": "已贴 GPS",
+      "export_customs": "出口报关",
+      "in_transit": "国际运输中",
+      "dest_customs": "目的国清关",
+      "delivered": "已送达"
+    }
+  },
+  "parcel": {
+    "status": {
+      "packing": "装箱中",
+      "gps_attached": "已贴 GPS",
+      "delivered": "已送达"
+    }
+  },
+  "customs": {
+    "node": {
+      "pending_export": "待报关",
+      "exported": "已报关",
+      "released": "已放行",
+      "dest_clearing": "目的港清关中",
+      "cleared": "已清关"
+    }
+  },
+  "gps": {
+    "notice": "海运柜内信号弱，位置更新取决于信号和上报频率，轨迹可能出现较长间隔，这不代表货物异常。",
+    "tagStatus": {
+      "signal_abnormal": "信号异常"
+    }
+  },
+  "contact": {
+    "open": "联系我们",
+    "webchat": "网页聊天",
+    "whatsapp": "WhatsApp",
+    "messenger": "Messenger",
+    "zalo": "Zalo",
+    "wechat": "微信",
+    "wechatScan": "请用微信扫码添加"
+  },
+  "forbidden": {
+    "title": "无权访问",
+    "body": "您的账号无权打开此页面。",
+    "home": "返回首页"
+  },
+  "errors": {
+    "unknown_error": "操作失败，请重试。",
+    "forbidden": "没有权限执行此操作。",
+    "refund_flow_required": "订单已付款，无法在线取消，请联系客服。",
+    "needs_admin_approval": "差额超过阈值，需管理员二次确认。",
+    "sku_cost_missing": "该 SKU 缺少出厂价。",
+    "fx_rate_missing": "缺少汇率。",
+    "upload_too_large": "文件超过 10 MB。",
+    "upload_type_not_allowed": "仅支持 JPG、PNG、WebP 或 PDF。",
+    "proof_duplicate": "该付款凭证已被使用。",
+    "rate_limited": "请求过于频繁，请稍后再试。"
+  }
+}

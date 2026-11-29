@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /*/factory/
+Disallow: /*/warehouse/
+Disallow: /*/finance/
+Disallow: /*/cs/
+Disallow: /*/admin/
+Disallow: /api/

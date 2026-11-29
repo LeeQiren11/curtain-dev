@@ -1,0 +1,48 @@
+# 构建 Web 镜像并推送到 GitHub Container Registry（GHCR）。
+# 好处：小内存服务器不必自己编译（避免与 Chatwoot 抢内存），服务器只需 docker compose pull。
+# 触发：手动运行，或推送 v* 标签。
+# 需要在仓库 Settings → Secrets and variables → Actions 中设置（按环境区分 staging / production）：
+#   Variables：NEXT_PUBLIC_SUPABASE_URL、NEXT_PUBLIC_CHATWOOT_URL
+#   Secrets：  NEXT_PUBLIC_SUPABASE_ANON_KEY、NEXT_PUBLIC_CHATWOOT_WEBSITE_TOKEN
+# 服务端密钥不进入镜像构建，只在服务器 infra/server/.env 中配置。
+name: image
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: staging 或 production
+        required: true
+        default: staging
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment || 'production' }}
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/web/Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/curtain-web:${{ inputs.environment || 'production' }}
+            ghcr.io/${{ github.repository_owner }}/curtain-web:${{ github.sha }}
+          build-args: |
+            NEXT_PUBLIC_SUPABASE_URL=${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+            NEXT_PUBLIC_SUPABASE_ANON_KEY=${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+            NEXT_PUBLIC_CHATWOOT_URL=${{ vars.NEXT_PUBLIC_CHATWOOT_URL }}
+            NEXT_PUBLIC_CHATWOOT_WEBSITE_TOKEN=${{ secrets.NEXT_PUBLIC_CHATWOOT_WEBSITE_TOKEN }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

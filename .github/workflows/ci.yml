@@ -1,0 +1,55 @@
+# 每次推送与合并请求：文案一致性、lint、类型、单元测试、构建、构建产物密钥检查（16.4），
+# 以及数据库迁移与权限矩阵测试（手册 16.1、15.1 T03）。
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check:i18n
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key
+          # 同一占位值也放进构建环境：检查的是构建产物，样本必须存在于构建时才有检测意义
+          SUPABASE_SERVICE_ROLE_KEY: ci-placeholder-service-role-DO-NOT-USE-0000
+      # 样本值：若客户端代码误引用了服务端密钥，构建产物中会出现这段字符串，检查即失败。
+      # 这是占位值，不是真实密钥。
+      - run: npm run check:secrets
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ci-placeholder-service-role-DO-NOT-USE-0000
+
+  database:
+    # 在 Ubuntu 运行器上安装 PostgreSQL 16 与 pgTAP，从空库执行全部迁移与种子，再运行权限测试。
+    # 与 supabase/scripts/verify-local.sh 相同；未使用 Supabase CLI，避免依赖 Docker 拉取镜像。
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装 PostgreSQL 16 与 pgTAP
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q postgresql-16 postgresql-16-pgtap
+          sudo systemctl start postgresql
+      - name: 从空库执行迁移与权限测试
+        run: |
+          chmod -R a+rX supabase
+          sudo -u postgres bash supabase/scripts/verify-local.sh

@@ -1,0 +1,67 @@
+# =====================================================================
+# Chatwoot 自建（12.1、14.2）。基于官方 docker-compose.production 精简：
+#   - 不映射任何公网端口，由 infra/server 的 cloudflared 经 curtain-edge 网络转发到 rails:3000
+#   - 为 2 核 4G 机器限制各容器内存，并降低 Puma / Sidekiq 并发
+# 首次初始化数据库：docker compose run --rm rails bundle exec rails db:chatwoot_prepare
+# 版本：CHATWOOT_VERSION 请固定为 GitHub Releases 上的某个稳定版本号，不要用 latest。
+# =====================================================================
+x-base: &base
+  image: chatwoot/chatwoot:${CHATWOOT_VERSION:?请在 .env 中设置 CHATWOOT_VERSION}
+  env_file: .env
+  volumes:
+    - storage_data:/app/storage
+  networks: [default, edge]
+
+services:
+  rails:
+    <<: *base
+    depends_on: [postgres, redis]
+    environment:
+      - NODE_ENV=production
+      - RAILS_ENV=production
+      - INSTALLATION_ENV=docker
+    entrypoint: docker/entrypoints/rails.sh
+    command: ["bundle", "exec", "rails", "s", "-p", "3000", "-b", "0.0.0.0"]
+    restart: always
+    mem_limit: 1200m
+
+  sidekiq:
+    <<: *base
+    depends_on: [postgres, redis]
+    environment:
+      - NODE_ENV=production
+      - RAILS_ENV=production
+      - INSTALLATION_ENV=docker
+    command: ["bundle", "exec", "sidekiq", "-C", "config/sidekiq.yml"]
+    restart: always
+    mem_limit: 900m
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: always
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=chatwoot
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?请在 .env 中设置 POSTGRES_PASSWORD}
+    mem_limit: 512m
+
+  redis:
+    image: redis:7-alpine
+    restart: always
+    command: ["sh", "-c", "redis-server --requirepass \"$$REDIS_PASSWORD\" --maxmemory 128mb --maxmemory-policy allkeys-lru"]
+    env_file: .env
+    volumes:
+      - redis_data:/data
+    mem_limit: 192m
+
+volumes:
+  storage_data:
+  postgres_data:
+  redis_data:
+
+networks:
+  edge:
+    name: curtain-edge
+    external: true

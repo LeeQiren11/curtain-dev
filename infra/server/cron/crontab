@@ -1,0 +1,4 @@
+# 定时任务（9.4、13.3）。CRON_SECRET 来自 infra/server/.env。
+# 时间为 UTC。日志输出到容器标准输出：docker compose logs cron
+*/30 * * * * curl -fsS -m 55 -H "Authorization: Bearer $CRON_SECRET" http://web:3000/api/cron/payment-reminders > /proc/1/fd/1 2>&1
+*/30 * * * * curl -fsS -m 55 -H "Authorization: Bearer $CRON_SECRET" http://web:3000/api/cron/gps-sync > /proc/1/fd/1 2>&1
