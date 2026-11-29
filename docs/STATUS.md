@@ -104,7 +104,11 @@
 - 仓库不再经sub_order_items底表读取成本；批准视图仅暴露id/sub_order_id/sku_id/qty，显式限制warehouse/admin。未新增表、字段、角色、状态或函数名。
 - 在限定的既有dev项目、TLS根证书验证下进行回滚事务演练；没有持久应用0011，也没有写入迁移历史。最终修复前新测试：11通过、71失败；演练0011后原288条及新增82条全部通过（370/370）。包括既有030仓库验收/放行/拼货/GPS/报关流程。
 - 新测试覆盖4种停用角色对18个业务RPC的早期角色拒绝、仓库成本隔离、视图读取及字段白名单、内部/cron函数执行权限保持。内部和定时RPC不向客户端开放，不把不可调用的内部函数算成业务接口。
-- 未完成：逐角色逐表字段矩阵的完整证据整理、新视图对其他角色的完整正反向矩阵、正式dev迁移及完整工具链验收。未运行supabase test db或verify-local.sh，不能将回滚演练冒充它们；任务6 CI权限问题未提前修复。后续任务未开始，不部署，不触碰prod。
+- 后续增加051视图访问矩阵：customer/factory/finance/cs/cs_lead经仓库视图读不到行；warehouse/admin可读安全数量；warehouse底表为空且视图不存在成本列；factory保留本厂成本，finance/admin保留底表权限；停用warehouse与anon均拒绝。新增17条通过。
+- 最新回滚演练：原288 + 050新增82 + 051新增17 = 387/387通过；比较迁移前后所有public函数OID、执行授权、security definer、search_path均保持不变。既有迁移/测试未修改。
+- 静态字段矩阵复核（不是实际角色登录验收）：成本sku_costs和sub_order_items对customer/warehouse/cs/cs_lead拒绝，本厂factory及finance/admin允许；pricing_rules仅finance/admin；orders/order_items对客户本人、finance/admin及按国家/已确认或本人代下单的客服开放，factory/warehouse拒绝；payments对本人客户（尾款受状态限制）和finance/admin开放，factory/warehouse/cs/cs_lead拒绝；factory_private仅finance/admin；sub_order_links仅finance/admin，warehouse只经既有拼货视图取得标签信息。证据：0006:119–222、0010:53–90及0011受限策略。
+- 字段排查仍发现需要界定的范围：公开v_public_skus对anon/authenticated均可读售价（0002:103–113），与“工厂仓库看不到售价”绝对表述的适用范围须确认；客户轨迹底表仍可读battery_pct/raw（0004:58–68、0010:113–120），修复安全投影需要另行批准名称；管理员对客服业务表存在未配置读策略的缺口（0006:271–313）。这些不在已批准的15函数NULL与备货成本修复内，本次未扩展权限、未新建其他视图。
+- 未完成：逐角色逐表字段矩阵的完整动态证据、正式dev迁移及完整工具链验收。未运行supabase test db或verify-local.sh，不能将回滚演练冒充它们；任务6 CI权限问题未提前修复。后续任务未开始，不部署，不触碰prod。
 
 ## 后续任务门槛（本提示指定顺序）
 
