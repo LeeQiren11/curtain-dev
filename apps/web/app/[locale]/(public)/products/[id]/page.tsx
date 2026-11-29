@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { asI18n, pick } from "@/lib/i18n/pick";
 import { PriceTag } from "@/components/ui/PriceTag";
 import { ProductSkuPicker } from "./ProductSkuPicker";
+import { AddToCartButton } from "./AddToCartButton";
 import type { Locale } from "@/lib/i18n/config";
 
 // 产品详情 — 任务 T07：图集、SKU 选择、含税价、起订量、交期、加入购物车（只读 v_public_skus）
@@ -102,12 +103,8 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
             />
           )}
 
-          {/* 加入购物车：T07 占位，实际逻辑 T09 接 */}
-          <div className="mt-2 flex items-center gap-4">
-            <span className="min-h-touch inline-flex flex-1 items-center justify-center bg-ink px-6 text-sm text-paper">
-              {tcatalog("addToCart")}
-            </span>
-          </div>
+          {/* 加入购物车（T09）：写入 localStorage，价格由数据库在结算时计算 */}
+          <AddToCartButton skuId={sku.id ?? ""} moq={sku.moq ?? 1} />
         </div>
       </div>
     </div>
