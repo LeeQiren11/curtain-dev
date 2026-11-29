@@ -204,7 +204,19 @@
       "deposit": "Uang muka",
       "balance": "Pelunasan"
     },
-    "referenceCode": "Kode referensi (isi di berita transfer)"
+    "referenceCode": "Kode referensi (isi di berita transfer)",
+    "bankAccount": "Rekening pembayaran",
+    "proofUpload": "Unggah bukti pembayaran",
+    "paidAmount": "Jumlah dibayar",
+    "paidAt": "Waktu pembayaran",
+    "submitProof": "Kirim bukti",
+    "note": "Catatan",
+    "accountName": "Nama rekening",
+    "accountNo": "Nomor rekening",
+    "amountLocal": "Tagihan (mata uang lokal)",
+    "amountUsd": "Tagihan (USD)",
+    "noAccount": "Belum ada rekening pembayaran",
+    "proofHint": "JPG/PNG/WebP/PDF, maks 10MB"
   },
   "subOrder": {
     "status": {

@@ -1,12 +1,81 @@
-import { setRequestLocale } from "next-intl/server";
-import { PagePlaceholder } from "@/components/layout/PagePlaceholder";
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { createClient } from "@/lib/supabase/server";
 import { requireArea } from "@/lib/auth/guard";
+import { asI18n } from "@/lib/i18n/pick";
 import type { Locale } from "@/lib/i18n/config";
+import { PaymentSection } from "./PaymentSection";
 
-// order — 任务 T15（见 docs/FRAMEWORK.md 任务→文件对照表）
+// 订单详情 — 任务 T10（付款与凭证）+ T15（追踪）。本页先实现付款部分，追踪在 T15 补。
 export default async function Page({ params }: { params: Promise<{ locale: string; id: string }> }) {
-  const { locale } = await params;
+  const { locale, id } = await params;
+  const l = locale as Locale;
   setRequestLocale(locale);
-  await requireArea(locale as Locale, "customer", "/orders");
-  return <PagePlaceholder titleKey="order" task="T15" />;
+  await requireArea(l, "customer", "/orders");
+  const t = await getTranslations("order");
+  const tp = await getTranslations("payment");
+
+  const db = await createClient();
+  const { data: order } = await db
+    .from("orders")
+    .select("id, order_no, total_usd, plan, status, payment_state, country_code, display_currency, fx_usd_to_local, created_at")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (!order) notFound();
+
+  // 付款单（属于该订单，balance 只在定金确认后可见）
+  const { data: payments } = await db
+    .from("payments")
+    .select("id, kind, amount_usd, amount_local, currency, reference_code, status, paid_amount, paid_at, proof_url, submit_note, reject_reason")
+    .eq("order_id", id)
+    .order("created_at");
+
+  // 收款账户（按订单国家，启用中）
+  const { data: accounts } = await db
+    .from("payment_accounts")
+    .select("id, type, label, account_name, account_no, currency, details")
+    .eq("country_code", order.country_code)
+    .eq("is_active", true);
+
+  // 余额单只在定金（首付款）确认后才展示给客户
+  const showBalance = order.payment_state !== "unpaid" && order.payment_state !== "first_review";
+  const visiblePayments = (payments ?? []).filter((p) => p.kind !== "balance" || showBalance);
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-1">
+        <h1 className="text-xl font-medium">{order.order_no}</h1>
+        <p className="text-sm text-gray-700">
+          {t(`status.${order.status}`)} · {tp(`plan.${order.plan}`)} · {order.display_currency}
+        </p>
+        <p className="text-sm tabular-nums">{tp(`state.${order.payment_state}`)}</p>
+      </div>
+
+      <PaymentSection
+        payments={visiblePayments.map((p) => ({
+          id: p.id ?? "",
+          kind: p.kind ?? "full",
+          amount_usd: p.amount_usd ?? 0,
+          amount_local: p.amount_local ?? 0,
+          currency: p.currency ?? "",
+          reference_code: p.reference_code ?? "",
+          status: p.status ?? "pending",
+          paid_amount: p.paid_amount,
+          paid_at: p.paid_at,
+          proof_url: p.proof_url,
+          submit_note: p.submit_note,
+          reject_reason: p.reject_reason,
+        }))}
+        accounts={(accounts ?? []).map((a) => ({
+          id: a.id,
+          type: a.type ?? "bank",
+          label: asI18n(a.label),
+          account_name: a.account_name,
+          account_no: a.account_no,
+          currency: a.currency ?? "",
+        }))}
+      />
+    </div>
+  );
 }

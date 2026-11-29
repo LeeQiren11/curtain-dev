@@ -204,7 +204,19 @@
       "deposit": "定金",
       "balance": "尾款"
     },
-    "referenceCode": "付款备注码（转账时请填入备注）"
+    "referenceCode": "付款备注码（转账时请填入备注）",
+    "bankAccount": "收款账户",
+    "proofUpload": "上传付款凭证",
+    "paidAmount": "付款金额",
+    "paidAt": "付款时间",
+    "submitProof": "提交凭证",
+    "note": "备注",
+    "accountName": "户名",
+    "accountNo": "账号",
+    "amountLocal": "应付（本币）",
+    "amountUsd": "应付（USD）",
+    "noAccount": "暂无可用的收款账户",
+    "proofHint": "支持 JPG/PNG/WebP/PDF，不超过 10MB"
   },
   "subOrder": {
     "status": {

@@ -204,7 +204,19 @@
       "deposit": "Deposit",
       "balance": "Balance"
     },
-    "referenceCode": "Payment reference (put it in the transfer note)"
+    "referenceCode": "Payment reference (put it in the transfer note)",
+    "bankAccount": "Payment account",
+    "proofUpload": "Upload payment proof",
+    "paidAmount": "Amount paid",
+    "paidAt": "Payment time",
+    "submitProof": "Submit proof",
+    "note": "Note",
+    "accountName": "Account name",
+    "accountNo": "Account number",
+    "amountLocal": "Amount due (local)",
+    "amountUsd": "Amount due (USD)",
+    "noAccount": "No payment account available",
+    "proofHint": "JPG/PNG/WebP/PDF, up to 10MB"
   },
   "subOrder": {
     "status": {

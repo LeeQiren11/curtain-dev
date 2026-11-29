@@ -204,7 +204,19 @@
       "deposit": "Tiền cọc",
       "balance": "Khoản còn lại"
     },
-    "referenceCode": "Mã tham chiếu (ghi vào nội dung chuyển khoản)"
+    "referenceCode": "Mã tham chiếu (ghi vào nội dung chuyển khoản)",
+    "bankAccount": "Tài khoản nhận tiền",
+    "proofUpload": "Tải lên chứng từ",
+    "paidAmount": "Số tiền đã trả",
+    "paidAt": "Thời gian thanh toán",
+    "submitProof": "Gửi chứng từ",
+    "note": "Ghi chú",
+    "accountName": "Chủ tài khoản",
+    "accountNo": "Số tài khoản",
+    "amountLocal": "Cần thanh toán (nội tệ)",
+    "amountUsd": "Cần thanh toán (USD)",
+    "noAccount": "Chưa có tài khoản nhận tiền",
+    "proofHint": "JPG/PNG/WebP/PDF, tối đa 10MB"
   },
   "subOrder": {
     "status": {
