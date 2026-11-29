@@ -14,6 +14,17 @@ function chatwootOrigin(): string {
   }
 }
 
+function serverActionOrigins(): string[] {
+  const raw = process.env.APP_BASE_URL;
+  if (!raw) return [];
+  try {
+    const url = new URL(raw);
+    return url.protocol === "https:" ? [url.host] : [];
+  } catch {
+    return [];
+  }
+}
+
 /**
  * 低成本部署要点（见 docs/DEPLOY.md）：
  * - output: "standalone"：同一份产物既能放 Vercel，也能打成 Docker 镜像放到一台云服务器。
@@ -26,6 +37,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   images: { unoptimized: true },
+  experimental: { serverActions: { allowedOrigins: serverActionOrigins() } },
   async headers() {
     return [
       {
