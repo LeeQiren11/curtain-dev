@@ -1,3 +1,4 @@
+import { isVelunoStaging } from "@/lib/sites-backend/staging";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound, redirect } from "next/navigation";
 import { ROLES } from "@/lib/auth/roles";
@@ -42,6 +43,7 @@ export default async function WorkspacePage({ params, searchParams }: {
         <p className="break-all text-sm">{(await getTranslations("catalogAdmin"))("accountId")} · {account.userId}</p>
       )}
       <a className="underline" href={sitesSignOutPath(locale)} target="_top">{t("signOut")}</a>
+      {account.role === "admin" && isVelunoStaging() && <Link className="block underline" href="/workspace/role-preview">{(await getTranslations("rolePreview"))("title")}</Link>}
       {account.role === "customer" && <Link className="block underline" href="/orders">{pages("orders")}</Link>}
       {account.role === "admin" && <Link className="block underline" href="/admin/products">{pages("adminProducts")}</Link>}
       {["customer","cs","cs_lead","admin"].includes(account.role) && <Link className="block underline" href="/quotes">{quotes("title")}</Link>}
