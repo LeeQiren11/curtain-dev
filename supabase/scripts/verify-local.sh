@@ -13,6 +13,31 @@ DB="${VERIFY_DB:-curtain_verify}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PSQL=(psql -X -q -v ON_ERROR_STOP=1 -U "${PGUSER:-postgres}" -d "$DB")
 
+# ---- CI 自愈（A12）----------------------------------------------------------
+# 现象：GitHub Actions 中以 postgres 用户运行本脚本时，
+#   psql: error: /home/runner/work/.../supabase/scripts/supabase-stub.sql: Permission denied
+# 根因（run 46476409083 实证）：/home/runner 对 postgres 不可穿越，因此任何 **绝对路径**
+# 都会失败（连 ls 都不行）。而脚本本身能被 bash 打开，是因为 CI 用相对路径调用
+# `bash supabase/scripts/verify-local.sh`，进程 cwd 已在仓库内，解析相对路径不必穿越 /home/runner。
+#
+# 对策：若绝对路径不可读，就用 **相对路径** 把 supabase 目录复制到临时目录，
+# 再从临时目录的绝对路径重新执行——/tmp 对任何用户可穿越。
+# 只改变执行位置，不改变迁移、种子与任何断言；本地可读时不触发。
+if [ -z "${VERIFY_RELOCATED:-}" ] && [ ! -r "$ROOT/scripts/supabase-stub.sql" ]; then
+  RELOC="$(mktemp -d)"
+  if [ -d "./supabase" ] && cp -R "./supabase" "$RELOC/repo" 2>"$RELOC/cp.err"; then
+    chmod -R a+rX "$RELOC"
+    export VERIFY_RELOCATED=1
+    exec bash "$RELOC/repo/scripts/verify-local.sh" "$@"
+  fi
+  echo "✗ 无法读取仓库文件，且用相对路径复制也失败"
+  echo "  用户=$(id -un) cwd=$(pwd) ROOT=$ROOT"
+  ls -ld ./supabase 2>&1 | sed 's/^/  /'
+  sed 's/^/  cp: /' "$RELOC/cp.err" 2>/dev/null | head -10
+  echo "  请确认：在仓库根目录执行，且 supabase/ 可读"
+  exit 1
+fi
+
 echo "== 重建数据库 $DB"
 psql -X -q -U "${PGUSER:-postgres}" -d postgres -c "drop database if exists $DB;" -c "create database $DB;"
 
