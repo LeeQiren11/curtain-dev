@@ -1,0 +1,64 @@
+name: Veluno Medusa staging
+
+on:
+  push:
+    branches: [deploy/veluno-medusa-staging]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: veluno-medusa-staging
+  cancel-in-progress: false
+
+jobs:
+  deploy-backend:
+    runs-on: ubuntu-24.04
+    if: github.ref == 'refs/heads/deploy/veluno-medusa-staging'
+    environment: veluno-medusa-staging
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      WRANGLER_SEND_METRICS: "false"
+      WRANGLER_CONFIG: wrangler.medusa-staging.jsonc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.22.3"
+      - name: Check out the pinned Medusa source and overlay staging deployment files
+        run: |
+          git clone --no-checkout https://github.com/medusajs/b2b-starter.git "$RUNNER_TEMP/medusa"
+          git -C "$RUNNER_TEMP/medusa" checkout --detach 165774d8bba36e96a93a45ba56a95c44647de861
+          cp -R infra/veluno-medusa-staging/. "$RUNNER_TEMP/medusa/"
+      - name: Check settings and build the image locally
+        working-directory: ${{ runner.temp }}/medusa
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID" && test -n "$CLOUDFLARE_API_TOKEN" || {
+            echo "::error::Configure Cloudflare access in the staging environment."
+            exit 1
+          }
+          docker version
+          npx --yes wrangler@4.169.1 deploy --dry-run --config "$WRANGLER_CONFIG"
+      - name: Verify the database secret and initialize application secrets
+        working-directory: ${{ runner.temp }}/medusa
+        run: |
+          names="$(npx --yes wrangler@4.169.1 secret list --config "$WRANGLER_CONFIG")"
+          changes="$(node --input-type=module - "$names" <<'JS'
+          import { randomBytes } from "node:crypto";
+          const names = new Set(JSON.parse(process.argv[2]).map(({ name }) => name));
+          if (!names.has("DATABASE_URL")) {
+            console.error("DATABASE_URL must already exist as an encrypted Worker secret.");
+            process.exit(1);
+          }
+          const keys = ["JWT_SECRET", "COOKIE_SECRET"].filter((key) => !names.has(key));
+          process.stdout.write(JSON.stringify(Object.fromEntries(keys.map((key) => [key, randomBytes(32).toString("hex")]))));
+          JS
+          )"
+          if [ "$changes" != '{}' ]; then
+            printf '%s' "$changes" | npx --yes wrangler@4.169.1 secret bulk --config "$WRANGLER_CONFIG"
+          fi
+      - name: Deploy the staging Worker and container image
+        working-directory: ${{ runner.temp }}/medusa
+        run: npx --yes wrangler@4.169.1 deploy --config "$WRANGLER_CONFIG"
