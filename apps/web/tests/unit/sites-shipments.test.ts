@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import { getWarehouseShipmentBatch, listCustomerShipmentMilestones, listWarehouseShipmentBatches } from "@/lib/sites-backend/shipment-tracking";
+import { getWarehouseShipmentBatch, listCustomerCustomsEvents, listCustomerMockTrackWindows, listCustomerShipmentMilestones, listWarehouseShipmentBatches } from "@/lib/sites-backend/shipment-tracking";
 import { addShipmentDispatch, advanceShipmentBatch, attachShipmentGps, createShipmentBatch,
   listEligibleDispatches, recordShipmentCustoms } from "@/lib/sites-backend/shipment-operations";
 import { expect, it } from "vitest";
@@ -57,16 +57,17 @@ it("requires paid and released dispatches, valid GPS and sequential shipment mil
     expect(await listEligibleDispatches(catalogDb, "staff", second!.id)).toEqual([]);
     expect(await addShipmentDispatch(catalogDb, "buyer", second!.id, "d", "B2-P")).toBeNull();
     await expect(addShipmentDispatch(catalogDb, "staff", second!.id, "d", "B2-P")).rejects.toThrow("dispatch_not_ready");
-    expect(await attachShipmentGps(catalogDb, "buyer", "b", "P", "GPS-1")).toBeNull();
+    expect(await attachShipmentGps(catalogDb, "buyer", "b", "P", "MOCK-1")).toBeNull();
     const milestones = (actor: string) => listCustomerShipmentMilestones(catalogDb, actor, "o");
     const change = (status: string) => db.prepare("UPDATE sites_shipment_batches SET status=? WHERE id='b'").run(status);
     expect(() => change("in_transit")).toThrow("shipment_transition_denied");
     expect(() => change("gps_attached")).toThrow("shipment_transition_denied");
-    expect(await attachShipmentGps(catalogDb, "staff", "b", "P", "GPS-1")).toEqual({ id: "p" });
+    expect(await attachShipmentGps(catalogDb, "staff", "b", "P", "MOCK-1")).toEqual({ id: "p" });
     expect(await advanceShipmentBatch(catalogDb, "staff", "b", "packing")).toEqual({ id: "b" });
     expect(await advanceShipmentBatch(catalogDb, "staff", "b", "packing")).toBeNull();
     change("export_customs");
     expect(await milestones("buyer")).toEqual([]);
+    expect(await listCustomerMockTrackWindows(catalogDb, "buyer", "o")).toEqual([]);
     expect(() => change("in_transit")).toThrow("customs_transition_denied");
     const record = (node: string) => db.prepare(
       "INSERT INTO sites_customs_events(batch_id,node,actor_id) VALUES ('b',?,'staff')"
@@ -82,9 +83,18 @@ it("requires paid and released dispatches, valid GPS and sequential shipment mil
     for (const node of ["dest_clearing", "cleared"]) record(node);
     change("delivered");
     const warehouseBatch = await getWarehouseShipmentBatch(catalogDb, "staff", "b");
-    expect(warehouseBatch?.parcels).toEqual([{ label_no: "P", gps_tag: "GPS-1" }]);
+    expect(warehouseBatch?.parcels).toEqual([{ label_no: "P", gps_tag: "MOCK-1" }]);
     expect(warehouseBatch?.events.map((event) => event.status))
       .toEqual(["gps_attached", "export_customs", "in_transit", "dest_customs", "delivered"]);
+    const trackWindows = await listCustomerMockTrackWindows(catalogDb, "buyer", "o");
+    expect(trackWindows).toHaveLength(1);
+    expect(Object.keys(trackWindows[0] ?? {}).sort()).toEqual(
+      ["batch_no", "delivered_at", "departed_at", "dest_country", "label_no"],
+    );
+    expect(await listCustomerMockTrackWindows(catalogDb, "other", "o")).toEqual([]);
+    expect(await listCustomerCustomsEvents(catalogDb, "other", "o")).toEqual([]);
+    expect((await listCustomerCustomsEvents(catalogDb, "buyer", "o")).map(({ node }) => node))
+      .toEqual(["pending_export", "exported", "released", "dest_clearing", "cleared"]);
     const visible = await milestones("buyer");
     expect(visible.map((event) => event.status)).toEqual(["export_customs","in_transit","dest_customs","delivered"]);
     expect(Object.keys(visible[0] ?? {}).sort()).toEqual(["batch_no","created_at","label_no","status"]);
@@ -92,6 +102,7 @@ it("requires paid and released dispatches, valid GPS and sequential shipment mil
     expect(await milestones("staff")).toEqual([]);
     db.exec("UPDATE sites_accounts SET is_active=0, changed_by='staff' WHERE user_id='buyer'");
     expect(await milestones("buyer")).toEqual([]);
+    expect(await listCustomerMockTrackWindows(catalogDb, "buyer", "o")).toEqual([]);
     expect(db.prepare("SELECT count(*) AS n FROM sites_shipment_events").get()).toMatchObject({n:5});
     expect(() => db.exec("DELETE FROM sites_shipment_events")).toThrow("append_only");
     expect(() => db.exec("UPDATE sites_shipment_parcels SET gps_tag='GPS-2' WHERE id='p'")).toThrow("shipment_parcel_locked");

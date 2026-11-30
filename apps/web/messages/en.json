@@ -269,6 +269,8 @@
     "releaseReady": "Ready to release"
   },
   "batch": {
+    "customsHistory": "Customs history",
+    "mockTrack": "Simulated GPS track",
     "number": "Batch number",
     "destination": "Destination country",
     "transport": "Transport mode",

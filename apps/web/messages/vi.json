@@ -269,6 +269,8 @@
     "releaseReady": "Có thể xuất"
   },
   "batch": {
+    "customsHistory": "Lịch sử thông quan",
+    "mockTrack": "Hành trình GPS mô phỏng",
     "number": "Mã lô",
     "destination": "Quốc gia đến",
     "transport": "Phương thức vận chuyển",

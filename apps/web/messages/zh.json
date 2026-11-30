@@ -269,6 +269,8 @@
     "releaseReady": "可放行"
   },
   "batch": {
+    "customsHistory": "报关与清关记录",
+    "mockTrack": "模拟 GPS 轨迹",
     "number": "批次编号",
     "destination": "目的国家",
     "transport": "运输方式",

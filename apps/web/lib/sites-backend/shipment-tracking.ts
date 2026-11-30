@@ -7,15 +7,9 @@ export async function listCustomerShipmentMilestones(
 ) {
   const { results } = await db.prepare(`
     SELECT b.batch_no, p.label_no, e.status, e.created_at
-    FROM sites_orders o
-    JOIN sites_accounts a ON a.user_id = o.customer_id
-    JOIN sites_dispatches d ON d.order_id = o.id
-    JOIN sites_shipment_parcels p ON p.dispatch_id = d.id
-    JOIN sites_shipment_batches b ON b.id = p.batch_id
+    ${customerVisibleShipment}
     JOIN sites_shipment_events e ON e.batch_id = b.id
-    WHERE o.id = ? AND o.customer_id = ? AND a.role = 'customer' AND a.is_active = 1
-      AND p.gps_tag IS NOT NULL
-      AND b.status IN ('in_transit','dest_customs','delivered')
+    WHERE ${customerShipmentScope}
       AND e.status IN ('export_customs','in_transit','dest_customs','delivered')
     ORDER BY b.batch_no, p.label_no, e.id
   `).bind(orderId, customerId).all<{
@@ -81,4 +75,43 @@ export async function getWarehouseShipmentBatch(db: CatalogDatabase, actorId: st
     `).bind(id, actorId).all<{ node: string; created_at: string }>(),
   ]);
   return { batch, parcels: parcels.results, events: events.results, customs: customs.results };
+}
+
+const customerVisibleShipment = `
+  FROM sites_orders o
+  JOIN sites_accounts a ON a.user_id = o.customer_id
+  JOIN sites_dispatches d ON d.order_id = o.id
+  JOIN sites_shipment_parcels p ON p.dispatch_id = d.id
+  JOIN sites_shipment_batches b ON b.id = p.batch_id
+`;
+const customerShipmentScope = `
+  o.id = ? AND o.customer_id = ? AND a.role = 'customer' AND a.is_active = 1
+  AND p.gps_tag IS NOT NULL AND b.status IN ('in_transit','dest_customs','delivered')
+`;
+
+export async function listCustomerCustomsEvents(db: CatalogDatabase, customerId: string, orderId: string) {
+  const { results } = await db.prepare(`
+    SELECT DISTINCT b.batch_no, c.node, c.created_at
+    ${customerVisibleShipment}
+    JOIN sites_customs_events c ON c.batch_id = b.id
+    WHERE ${customerShipmentScope}
+    ORDER BY c.created_at, b.batch_no, CASE c.node WHEN 'pending_export' THEN 1
+      WHEN 'exported' THEN 2 WHEN 'released' THEN 3 WHEN 'dest_clearing' THEN 4 ELSE 5 END
+  `).bind(orderId, customerId).all<{ batch_no: string; node: string; created_at: string }>();
+  return results;
+}
+
+export async function listCustomerMockTrackWindows(db: CatalogDatabase, customerId: string, orderId: string) {
+  const { results } = await db.prepare(`
+    SELECT b.batch_no, p.label_no, b.dest_country, departed.created_at AS departed_at,
+      delivered.created_at AS delivered_at
+    ${customerVisibleShipment}
+    JOIN sites_shipment_events departed ON departed.batch_id = b.id AND departed.status = 'in_transit'
+    LEFT JOIN sites_shipment_events delivered ON delivered.batch_id = b.id AND delivered.status = 'delivered'
+    WHERE ${customerShipmentScope} AND substr(p.gps_tag, 1, 5) = 'MOCK-'
+    ORDER BY b.batch_no, p.label_no
+  `).bind(orderId, customerId).all<{
+    batch_no: string; label_no: string; dest_country: string; departed_at: string; delivered_at: string | null;
+  }>();
+  return results;
 }

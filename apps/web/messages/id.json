@@ -269,6 +269,8 @@
     "releaseReady": "Siap dilepas"
   },
   "batch": {
+    "customsHistory": "Riwayat kepabeanan",
+    "mockTrack": "Jejak GPS simulasi",
     "number": "Nomor batch",
     "destination": "Negara tujuan",
     "transport": "Moda angkutan",
