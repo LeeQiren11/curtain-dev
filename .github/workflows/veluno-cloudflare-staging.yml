@@ -41,7 +41,7 @@ jobs:
           }
           docker version
           npx --yes wrangler@4.169.1 deploy --dry-run --config "$WRANGLER_CONFIG"
-      - name: Verify the database secret and initialize application secrets
+      - name: Deploy and verify staging with the protected health endpoint
         working-directory: ${{ runner.temp }}/medusa
         run: |
           names="$(npx --yes wrangler@4.169.1 secret list --config "$WRANGLER_CONFIG")"
@@ -53,12 +53,22 @@ jobs:
             process.exit(1);
           }
           const keys = ["JWT_SECRET", "COOKIE_SECRET"].filter((key) => !names.has(key));
+          keys.push("STAGING_SMOKE_KEY");
           process.stdout.write(JSON.stringify(Object.fromEntries(keys.map((key) => [key, randomBytes(32).toString("hex")]))));
           JS
           )"
-          if [ "$changes" != '{}' ]; then
-            printf '%s' "$changes" | npx --yes wrangler@4.169.1 secret bulk --config "$WRANGLER_CONFIG"
-          fi
-      - name: Deploy the staging Worker and container image
-        working-directory: ${{ runner.temp }}/medusa
-        run: npx --yes wrangler@4.169.1 deploy --config "$WRANGLER_CONFIG"
+          smoke_key="$(node -e 'process.stdout.write(JSON.parse(require("fs").readFileSync(0, "utf8")).STAGING_SMOKE_KEY)' <<< "$changes")"
+          printf '%s' "$changes" | npx --yes wrangler@4.169.1 secret bulk --config "$WRANGLER_CONFIG"
+          unset changes
+          npx --yes wrangler@4.169.1 deploy --config "$WRANGLER_CONFIG"
+          origin="https://veluno-medusa-staging.stargarden-zhang.workers.dev"
+          for path in /health /app /store/products; do
+            code="$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' "$origin$path")"
+            test "$code" = 404 || { echo "::error::Unexpected anonymous access ($code) at $path"; exit 1; }
+          done
+          result="$(curl -fsS --retry 3 --retry-delay 5 --max-time 110 --config - "$origin/health" <<EOF_CURL
+          header = "X-Veluno-Staging-Key: $smoke_key"
+          EOF_CURL
+          )"
+          node -e 'if (JSON.parse(process.argv[1]).ok !== true) process.exit(1)' "$result"
+          echo "Neon migrations and authenticated Medusa health check passed."

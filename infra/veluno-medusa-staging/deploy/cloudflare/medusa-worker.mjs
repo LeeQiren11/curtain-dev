@@ -16,7 +16,7 @@ export class MedusaBackend extends DurableObject {
     }
     await container.setInactivityTimeout(120_000);
     const endpoint = container.getTcpPort(port);
-    for (let attempt = 0; attempt < 40; attempt += 1) {
+    for (let attempt = 0; attempt < 180; attempt += 1) {
       try {
         const response = await endpoint.fetch("http://localhost/health");
         const ready = response.ok;
@@ -47,7 +47,22 @@ export class MedusaBackend extends DurableObject {
 }
 
 export default {
-  fetch(request, env) {
-    return env.MEDUSA_BACKEND.getByName("staging").fetch(request);
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (request.method !== "GET" || url.pathname !== "/health" || !env.STAGING_SMOKE_KEY) {
+      return new Response(null, { status: 404 });
+    }
+
+    const encoder = new TextEncoder();
+    const [supplied, expected] = await Promise.all([
+      crypto.subtle.digest("SHA-256", encoder.encode(request.headers.get("X-Veluno-Staging-Key") ?? "")),
+      crypto.subtle.digest("SHA-256", encoder.encode(env.STAGING_SMOKE_KEY)),
+    ]);
+    if (!crypto.subtle.timingSafeEqual(supplied, expected)) return new Response(null, { status: 404 });
+
+    const health = await env.MEDUSA_BACKEND.getByName("staging").fetch(new Request(url.toString()));
+    const ok = health.ok;
+    await health.body?.cancel();
+    return Response.json({ ok }, { status: ok ? 200 : 503, headers: { "Cache-Control": "no-store" } });
   },
 };
