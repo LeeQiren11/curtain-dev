@@ -24,7 +24,9 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const sku = await catalog.getSku(id);
   if (!sku) notFound();
 
-  const siblings = await catalog.productSkus(sku.product_id);
+  const [siblings, catalogKey, adminText] = await Promise.all([
+    catalog.productSkus(sku.product_id), catalog.getProductCatalogKey(sku.product_id), getTranslations("catalogAdmin"),
+  ]);
 
   const name = pick(asI18n(sku.product_name), l);
   const category = sku.category;
@@ -61,6 +63,8 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
             <h1 className="text-xl font-medium">{name}</h1>
             <p className="text-sm text-gray-700">{tc(category)}</p>
           </div>
+
+          {catalogKey && <a className="underline" href={`/api/sites/catalog-media/${catalogKey}`}>{adminText("pdf")}</a>}
 
           <PriceTag usd={sku.sell_price_usd ?? 0} unit={sku.unit ?? undefined} />
 

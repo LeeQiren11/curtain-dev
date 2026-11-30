@@ -1,6 +1,6 @@
 import { asI18n } from "@/lib/i18n/pick";
 
-type CatalogStatement = {
+export type CatalogStatement = {
   bind(...values: (number | string)[]): CatalogStatement;
   first<T>(): Promise<T | null>;
   all<T>(): Promise<{ results: T[] }>;
@@ -93,6 +93,12 @@ export function createCatalog(db: CatalogDatabase) {
         "SELECT * FROM sites_public_skus WHERE factory_code = ? ORDER BY sku_code, id",
       ).bind(code).all<SkuRow>();
       return results.map(sku);
+    },
+    async getProductCatalogKey(id: string) {
+      const row = await db.prepare(`SELECT p.catalog_key FROM sites_products p
+        WHERE p.id=? AND EXISTS (SELECT 1 FROM sites_public_skus s WHERE s.product_id=p.id)`)
+        .bind(id).first<{ catalog_key: string | null }>();
+      return row?.catalog_key ?? null;
     },
     async productSkus(id: string) {
       const { results } = await db.prepare(

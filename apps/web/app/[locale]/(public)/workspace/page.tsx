@@ -36,8 +36,12 @@ export default async function WorkspacePage({ params, searchParams }: {
     <section className="mx-auto max-w-4xl space-y-6 py-8">
       <h1 className="text-2xl font-medium">{t(`role.${account.role}`)}</h1>
       <p>{account.email}</p>
+      {process.env.APP_BASE_URL?.includes("veluno-staging.") && (
+        <p className="break-all text-sm">{(await getTranslations("catalogAdmin"))("accountId")} · {account.userId}</p>
+      )}
       <a className="underline" href={sitesSignOutPath(locale)} target="_top">{t("signOut")}</a>
       {account.role === "customer" && <Link className="block underline" href="/orders">{pages("orders")}</Link>}
+      {account.role === "admin" && <Link className="block underline" href="/admin/products">{pages("adminProducts")}</Link>}
       {warehouseAccess && <Link className="block underline" href="/warehouse/batches">{pages("whBatches")}</Link>}
       {(account.role === "factory" || account.role === "warehouse") && (
         <DispatchQueue db={db} actor={account.userId} role={account.role} locale={locale} feedback={feedback.dispatch} />
