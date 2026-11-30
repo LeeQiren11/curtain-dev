@@ -26,20 +26,22 @@ export default async function Page({ params, searchParams }: {
       <label key={lang}>{t("name", { lang })}<input className={input} name={lang} defaultValue={values[lang]} required={lang === "en"} maxLength={128} /></label>
     ));
   }
-  function skuForm(row?: AdminSku) {
+  function skuForm(row?: AdminSku, productId = "") {
     return (
       <form action={action} className="grid gap-3 tablet:grid-cols-2">
         <input type="hidden" name="operation" value="sku" />
         <input type="hidden" name="sku" value={row?.id ?? ""} />
+        <input type="hidden" name="productId" value={productId} />
+        {!productId && <>
         {names(row)}
         <label>{t("factory")}<select className={input} name="factory" defaultValue={row?.factory_id} required>
           {factories.map((factory) => <option key={factory.id} value={factory.id}>{factory.code}</option>)}
         </select></label>
-        <label>{t("code")}<input className={input} name="code" defaultValue={row?.sku_code} required maxLength={128} /></label>
         <label>{t("category")}<select className={input} name="category" defaultValue={row?.category}>
           {["curtain","sheer","sofa"].map((key) => <option key={key} value={key}>{category(key)}</option>)}
         </select></label>
-        <label>{t("cents")}<input className={input} name="price" type="number" min="0.01" step="0.01" defaultValue={row ? row.sell_price_cents / 100 : undefined} required /></label>
+        </>}
+        <label>{t("code")}<input className={input} name="code" defaultValue={row?.sku_code} required maxLength={128} /></label>
         <label>{t("moq")}<input className={input} name="moq" type="number" min="1" defaultValue={row?.moq ?? 1} required /></label>
         <label>{t("unit")}<select className={input} name="unit" defaultValue={row?.unit}>
           {["meter","piece","roll"].map((unit) => <option key={unit} value={unit}>{t(unit)}</option>)}
@@ -101,6 +103,9 @@ export default async function Page({ params, searchParams }: {
           </div>
           {row.catalog_key && <a className="underline" href={`/api/sites/catalog-media/${row.catalog_key}`}>{t("pdf")}</a>}
           {row.published === 1 && <Link className="block underline" href={`/products/${row.id}`}>{t("view")}</Link>}
+          {ordered.find((sku) => sku.product_id === row.product_id)?.id === row.id && (
+            <details className="space-y-3"><summary>{t("addSku")}</summary>{skuForm(undefined, row.product_id)}</details>
+          )}
           <details className="space-y-3">
             <summary>{t("editProduct")}</summary>
             {skuForm(row)}

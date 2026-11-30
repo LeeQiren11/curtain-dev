@@ -3,9 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
 import { getPublicCatalog } from "@/lib/sites-backend/catalog-server";
 import { asI18n, pick } from "@/lib/i18n/pick";
-import { PriceTag } from "@/components/ui/PriceTag";
 import { ProductSkuPicker } from "./ProductSkuPicker";
-import { AddToCartButton } from "./AddToCartButton";
 import { EmptyState } from "@/components/ui/EmptyState";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -17,6 +15,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   setRequestLocale(locale);
   const tcatalog = await getTranslations("catalog");
   const tc = await getTranslations("category");
+  const quotes = await getTranslations("quotesSites");
 
   const catalog = await getPublicCatalog();
   if (!catalog) return <EmptyState title={tcatalog("unavailable")} />;
@@ -64,9 +63,10 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
             <p className="text-sm text-gray-700">{tc(category)}</p>
           </div>
 
+          <Link href={{ pathname: "/quotes", query: { sku: sku.id } }} className="w-fit bg-ink px-4 py-2 text-paper">{quotes("request")}</Link>
+          <p className="text-sm">{quotes("policy")}</p>
           {catalogKey && <a className="underline" href={`/api/sites/catalog-media/${catalogKey}`}>{adminText("pdf")}</a>}
 
-          <PriceTag usd={sku.sell_price_usd ?? 0} unit={sku.unit ?? undefined} />
 
           <dl className="grid grid-cols-2 gap-x-4 gap-y-2 border-y border-gray-100 py-4 text-sm">
             <dt className="text-gray-700">{tcatalog("moq")}</dt>
@@ -107,7 +107,6 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
           )}
 
           {/* 加入购物车（T09）：写入 localStorage，价格由数据库在结算时计算 */}
-          <AddToCartButton skuId={sku.id ?? ""} moq={sku.moq ?? 1} />
         </div>
       </div>
     </div>

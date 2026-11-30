@@ -1,5 +1,23 @@
 {
+  "quotesSites": {
+    "title": "询价与报价单",
+    "signIn": "登录后询价",
+    "saved": "已保存",
+    "invalid": "请检查填写内容后重试。",
+    "market": "市场",
+    "indonesia": "印度尼西亚",
+    "vietnam": "越南",
+    "quantity": "数量",
+    "note": "需求说明",
+    "request": "向客服询价",
+    "pending": "等待客服报价",
+    "amount": "合计（{currency}）",
+    "terms": "报价条款",
+    "send": "发送报价单",
+    "policy": "价格以客服发送的报价单为准。"
+  },
   "catalogAdmin": {
+    "addSku": "为此产品添加 SKU",
     "imageUpload": "商品图片（JPG、PNG 或 WebP）",
     "pdfUpload": "产品册（PDF）",
     "uploadAfterSave": "先保存商品草稿，保存后下方会出现上传入口。",

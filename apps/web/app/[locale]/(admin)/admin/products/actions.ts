@@ -8,10 +8,11 @@ import { currentSitesAccount } from "@/lib/sites-backend/identity";
 const text = z.string().trim().min(1).max(128);
 const namesSchema = z.object({ en: text, zh: z.string().trim().max(128), vi: z.string().trim().max(128), id: z.string().trim().max(128) });
 const skuSchema = z.object({
-  sku: z.string().max(128), factory: text, code: text, category: z.enum(["curtain", "sheer", "sofa"]),
-  price: z.string().regex(/^\d{1,8}(?:\.\d{1,2})?$/).transform((value) => Math.round(Number(value) * 100)).pipe(z.number().int().min(1).max(9_000_000_000)), moq: z.coerce.number().int().min(1).max(1_000_000),
+  sku: z.string().max(128), productId: z.string().max(128), code: text,
+  moq: z.coerce.number().int().min(1).max(1_000_000),
   unit: z.enum(["meter", "piece", "roll"]), published: z.enum(["0", "1"]),
 });
+const productSchema = z.object({ factory: text, category: z.enum(["curtain", "sheer", "sofa"]) });
 
 export async function saveCatalogProduct(locale: string, data: FormData): Promise<void> {
   if (!isLocale(locale)) return;
@@ -28,10 +29,13 @@ export async function saveCatalogProduct(locale: string, data: FormData): Promis
       saved = !!await db.prepare(`INSERT INTO sites_factories(id,code,name,published)
         SELECT ?,?,?,1 WHERE ${ADMIN_CATALOG} RETURNING id`)
         .bind(crypto.randomUUID(), code, JSON.stringify(names.data), account.userId).first();
-    } else if (names.success && form.operation === "sku") {
+    } else if (form.operation === "sku") {
       const input = skuSchema.parse(form);
+      const parent = input.productId ? null : productSchema.parse(form);
+      if (!input.productId && !names.success) throw new Error("missing_product_name");
       skuId = await saveAdminSku(db, account.userId, {
-        ...input, cents: input.price, id: input.sku, names: JSON.stringify(names.data), published: Number(input.published),
+        ...input, cents: 0, id: input.sku, factory: parent?.factory ?? "", category: parent?.category ?? "",
+        names: JSON.stringify(names.data ?? {}), published: Number(input.published),
       });
       saved = !!skuId;
     }

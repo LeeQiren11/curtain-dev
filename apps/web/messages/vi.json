@@ -1,5 +1,23 @@
 {
+  "quotesSites": {
+    "title": "Yêu cầu và báo giá",
+    "signIn": "Đăng nhập để yêu cầu báo giá",
+    "saved": "Đã lưu",
+    "invalid": "Vui lòng kiểm tra thông tin và thử lại.",
+    "market": "Thị trường",
+    "indonesia": "Indonesia",
+    "vietnam": "Việt Nam",
+    "quantity": "Số lượng",
+    "note": "Yêu cầu",
+    "request": "Yêu cầu báo giá",
+    "pending": "Đang chờ bộ phận hỗ trợ",
+    "amount": "Tổng cộng ({currency})",
+    "terms": "Điều khoản báo giá",
+    "send": "Gửi báo giá",
+    "policy": "Giá theo báo giá của bộ phận hỗ trợ."
+  },
   "catalogAdmin": {
+    "addSku": "Thêm SKU cho sản phẩm này",
     "imageUpload": "Ảnh sản phẩm (JPG, PNG hoặc WebP)",
     "pdfUpload": "Danh mục (PDF)",
     "uploadAfterSave": "Lưu sản phẩm trước để hiện mục tải tệp lên bên dưới.",

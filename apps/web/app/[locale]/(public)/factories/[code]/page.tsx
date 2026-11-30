@@ -4,7 +4,6 @@ import { Link } from "@/lib/i18n/navigation";
 import { getPublicCatalog } from "@/lib/sites-backend/catalog-server";
 import { asI18n, pick } from "@/lib/i18n/pick";
 import { Card } from "@/components/ui/Card";
-import { PriceTag } from "@/components/ui/PriceTag";
 import { EmptyState } from "@/components/ui/EmptyState";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -61,7 +60,6 @@ export default async function FactoryPage({ params }: { params: Promise<{ locale
                   title={pick(asI18n(s.product_name), l)}
                   meta={s.sku_code}
                 >
-                  <PriceTag usd={s.sell_price_usd ?? 0} unit={s.unit ?? undefined} />
                 </Card>
               </Link>
             ))}

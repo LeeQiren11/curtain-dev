@@ -1,5 +1,23 @@
 {
+  "quotesSites": {
+    "title": "Quotes",
+    "signIn": "Sign in to request a quote",
+    "saved": "Saved",
+    "invalid": "Please check your entry and try again.",
+    "market": "Market",
+    "indonesia": "Indonesia",
+    "vietnam": "Vietnam",
+    "quantity": "Quantity",
+    "note": "Requirements",
+    "request": "Request a quote",
+    "pending": "Waiting for customer service",
+    "amount": "Total ({currency})",
+    "terms": "Quote terms",
+    "send": "Send quote",
+    "policy": "Prices are provided by customer service in your quote."
+  },
   "catalogAdmin": {
+    "addSku": "Add another SKU to this product",
     "imageUpload": "Product image (JPG, PNG or WebP)",
     "pdfUpload": "Catalog (PDF)",
     "uploadAfterSave": "Save the product first. Its upload controls will appear below.",

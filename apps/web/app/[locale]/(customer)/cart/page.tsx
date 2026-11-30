@@ -1,9 +1,7 @@
-import { setRequestLocale } from "next-intl/server";
-import { CartClient } from "./CartClient";
+import { redirect } from "@/lib/i18n/navigation";
+import { isLocale } from "@/lib/i18n/config";
 
-// cart — 任务 T09：购物车（客户端组件负责 localStorage 交互）
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  setRequestLocale(locale);
-  return <CartClient />;
+  return redirect({ href: "/factories", locale: isLocale(locale) ? locale : "en" });
 }
