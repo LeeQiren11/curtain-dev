@@ -15,3 +15,6 @@ supabase/.temp/
 supabase/.branches/
 backups/
 .DS_Store
+.open-next/
+.wrangler/
+dist/
