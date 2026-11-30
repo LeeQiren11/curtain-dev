@@ -13,6 +13,23 @@ DB="${VERIFY_DB:-curtain_verify}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PSQL=(psql -X -q -v ON_ERROR_STOP=1 -U "${PGUSER:-postgres}" -d "$DB")
 
+# ---- CI 自愈（A12）----------------------------------------------------------
+# 在 GitHub Actions 中以 postgres 用户运行时，仓库位于 /home/runner 下，
+# psql 读取仓库内 SQL 会报 Permission denied（run 46474873357 job 142046220762 实证），
+# 此时一条断言都跑不到。先复制到临时目录再执行：临时目录对任何用户可读。
+# 只改变执行位置，不改变迁移、种子与任何断言；本地执行（无 CI 变量）不受影响。
+if [ -z "${VERIFY_RELOCATED:-}" ] && { [ -n "${CI:-}" ] || [ ! -r "$ROOT/scripts/supabase-stub.sql" ]; }; then
+  RELOC="$(mktemp -d)"
+  if cp -R "$ROOT" "$RELOC/repo" 2>/dev/null; then
+    chmod -R a+rX "$RELOC"
+    export VERIFY_RELOCATED=1
+    exec bash "$RELOC/repo/scripts/verify-local.sh" "$@"
+  fi
+  echo "✗ 复制仓库到临时目录失败：当前用户 $(id -un) 无法读取 $ROOT"
+  echo "  在 CI 中请确认先执行过 chmod -R a+rX，或改用可读路径执行本脚本"
+  exit 1
+fi
+
 echo "== 重建数据库 $DB"
 psql -X -q -U "${PGUSER:-postgres}" -d postgres -c "drop database if exists $DB;" -c "create database $DB;"
 
