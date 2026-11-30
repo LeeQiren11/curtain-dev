@@ -60,7 +60,7 @@ export async function getWarehouseShipmentBatch(db: CatalogDatabase, actorId: st
   `).bind(id, actorId).first<ShipmentBatch>();
   if (!batch) return null;
 
-  const [parcels, events] = await Promise.all([
+  const [parcels, events, customs] = await Promise.all([
     db.prepare(`
       SELECT label_no, gps_tag
       FROM sites_shipment_parcels
@@ -73,6 +73,12 @@ export async function getWarehouseShipmentBatch(db: CatalogDatabase, actorId: st
       WHERE batch_id = ? AND ${warehouseAccess}
       ORDER BY id
     `).bind(id, actorId).all<{ id: number; status: ShipmentStatus; created_at: string }>(),
+    db.prepare(`
+      SELECT node, created_at FROM sites_customs_events
+      WHERE batch_id = ? AND ${warehouseAccess}
+      ORDER BY CASE node WHEN 'pending_export' THEN 1 WHEN 'exported' THEN 2
+        WHEN 'released' THEN 3 WHEN 'dest_clearing' THEN 4 ELSE 5 END
+    `).bind(id, actorId).all<{ node: string; created_at: string }>(),
   ]);
-  return { batch, parcels: parcels.results, events: events.results };
+  return { batch, parcels: parcels.results, events: events.results, customs: customs.results };
 }

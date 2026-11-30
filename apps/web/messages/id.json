@@ -269,6 +269,25 @@
     "releaseReady": "Siap dilepas"
   },
   "batch": {
+    "number": "Nomor batch",
+    "destination": "Negara tujuan",
+    "transport": "Moda angkutan",
+    "create": "Buat batch",
+    "invalid": "Tindakan gagal disimpan. Periksa isian dan status saat ini.",
+    "saved": "Pengiriman diperbarui",
+    "dispatch": "Pesanan pabrik yang siap dikirim",
+    "label": "Label paket",
+    "addParcel": "Tambahkan paket",
+    "tagInput": "ID tag GPS",
+    "bindGps": "Simpan tag GPS",
+    "recordCustoms": "Catat: {node}",
+    "advance": "Ubah ke {status}",
+    "mode": {
+      "sea_lcl": "Laut LCL",
+      "sea_fcl": "Laut FCL",
+      "air": "Udara",
+      "road": "Darat"
+    },
     "parcels": "Paket",
     "gpsTag": "Tag GPS: {tag}",
     "gpsPending": "Tag GPS belum dipasang",

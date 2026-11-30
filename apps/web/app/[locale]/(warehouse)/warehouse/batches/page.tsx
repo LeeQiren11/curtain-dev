@@ -1,11 +1,13 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
 import { currentSitesAccount } from "@/lib/sites-backend/identity";
+import { saveShipment } from "./actions";
+import { listShipmentDestinations, SHIPMENT_MODES } from "@/lib/sites-backend/shipment-operations";
 import { listWarehouseShipmentBatches } from "@/lib/sites-backend/shipment-tracking";
 
 export default async function Page({ params, searchParams }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ page?: string }>;
+  searchParams: Promise<{ page?: string; result?: string }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -20,12 +22,29 @@ export default async function Page({ params, searchParams }: {
   const result = sites.status === "signed-in"
     ? await listWarehouseShipmentBatches(sites.db, sites.account.userId, page)
     : null;
+  const countries = sites.status === "signed-in"
+    ? await listShipmentDestinations(sites.db, sites.account.userId) : [];
+  const action = saveShipment.bind(null, locale);
   const href = "/warehouse/batches";
 
   return (
     <section className="space-y-4">
       <h1 className="text-xl font-medium">{titles("whBatches")}</h1>
       {sites.status === "signed-in" && <Link href="/workspace" className="underline">{common("back")}</Link>}
+      {query.result === "invalid" && <p role="alert">{batch("invalid")}</p>}
+      {countries.length > 0 && (
+        <form action={action} className="grid gap-3 border p-4">
+          <input type="hidden" name="operation" value="create" />
+          <label>{batch("number")} <input className="border p-2" name="number" required maxLength={128} /></label>
+          <label>{batch("destination")} <select className="border p-2" name="country">
+            {countries.map(({ country_code }) => <option key={country_code}>{country_code}</option>)}
+          </select></label>
+          <label>{batch("transport")} <select className="border p-2" name="mode">
+            {SHIPMENT_MODES.map((mode) => <option key={mode} value={mode}>{batch(`mode.${mode}`)}</option>)}
+          </select></label>
+          <button className="w-fit bg-ink p-2 text-paper">{batch("create")}</button>
+        </form>
+      )}
       {result?.batches.length ? (
         <ul className="grid gap-3">
           {result.batches.map((row) => (

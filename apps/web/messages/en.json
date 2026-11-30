@@ -269,6 +269,25 @@
     "releaseReady": "Ready to release"
   },
   "batch": {
+    "number": "Batch number",
+    "destination": "Destination country",
+    "transport": "Transport mode",
+    "create": "Create batch",
+    "invalid": "The shipment action could not be saved. Check the details and current status.",
+    "saved": "Shipment updated",
+    "dispatch": "Released dispatch",
+    "label": "Parcel label",
+    "addParcel": "Add parcel",
+    "tagInput": "GPS tag ID",
+    "bindGps": "Save GPS tag",
+    "recordCustoms": "Record: {node}",
+    "advance": "Move to {status}",
+    "mode": {
+      "sea_lcl": "Sea LCL",
+      "sea_fcl": "Sea FCL",
+      "air": "Air",
+      "road": "Road"
+    },
     "parcels": "Parcels",
     "gpsTag": "GPS tag: {tag}",
     "gpsPending": "GPS tag pending",

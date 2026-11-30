@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { getWarehouseShipmentBatch, listCustomerShipmentMilestones, listWarehouseShipmentBatches } from "@/lib/sites-backend/shipment-tracking";
+import { addShipmentDispatch, advanceShipmentBatch, attachShipmentGps, createShipmentBatch,
+  listEligibleDispatches, recordShipmentCustoms } from "@/lib/sites-backend/shipment-operations";
 import { expect, it } from "vitest";
 
 it("requires paid and released dispatches, valid GPS and sequential shipment milestones", async () => {
@@ -49,15 +51,36 @@ it("requires paid and released dispatches, valid GPS and sequential shipment mil
     expect(await getWarehouseShipmentBatch(catalogDb, "staff", "missing")).toBeNull();
     expect((await getWarehouseShipmentBatch(catalogDb, "staff", "b"))?.parcels)
       .toEqual([{ label_no: "P", gps_tag: null }]);
+    await expect(createShipmentBatch(catalogDb, "buyer", { number: "DENIED", mode: "road", country: "ID" })).resolves.toBeNull();
+    const second = await createShipmentBatch(catalogDb, "staff", { number: "B2", mode: "road", country: "ID" });
+    expect(second?.id).toBeTruthy();
+    expect(await listEligibleDispatches(catalogDb, "staff", second!.id)).toEqual([]);
+    expect(await addShipmentDispatch(catalogDb, "buyer", second!.id, "d", "B2-P")).toBeNull();
+    await expect(addShipmentDispatch(catalogDb, "staff", second!.id, "d", "B2-P")).rejects.toThrow("dispatch_not_ready");
+    expect(await attachShipmentGps(catalogDb, "buyer", "b", "P", "GPS-1")).toBeNull();
     const milestones = (actor: string) => listCustomerShipmentMilestones(catalogDb, actor, "o");
     const change = (status: string) => db.prepare("UPDATE sites_shipment_batches SET status=? WHERE id='b'").run(status);
     expect(() => change("in_transit")).toThrow("shipment_transition_denied");
     expect(() => change("gps_attached")).toThrow("shipment_transition_denied");
-    db.exec("UPDATE sites_shipment_parcels SET gps_tag='GPS-1' WHERE id='p'");
-    change("gps_attached");
+    expect(await attachShipmentGps(catalogDb, "staff", "b", "P", "GPS-1")).toEqual({ id: "p" });
+    expect(await advanceShipmentBatch(catalogDb, "staff", "b", "packing")).toEqual({ id: "b" });
+    expect(await advanceShipmentBatch(catalogDb, "staff", "b", "packing")).toBeNull();
     change("export_customs");
     expect(await milestones("buyer")).toEqual([]);
-    for (const status of ["in_transit","dest_customs","delivered"]) change(status);
+    expect(() => change("in_transit")).toThrow("customs_transition_denied");
+    const record = (node: string) => db.prepare(
+      "INSERT INTO sites_customs_events(batch_id,node,actor_id) VALUES ('b',?,'staff')"
+    ).run(node);
+    expect(() => record("released")).toThrow("customs_transition_denied");
+    expect(await recordShipmentCustoms(catalogDb, "buyer", "b", "pending_export")).toBeNull();
+    for (const node of ["pending_export", "exported", "released"]) {
+      expect(await recordShipmentCustoms(catalogDb, "staff", "b", node)).toEqual({ batch_id: "b" });
+    }
+    change("in_transit");
+    change("dest_customs");
+    expect(() => change("delivered")).toThrow("customs_transition_denied");
+    for (const node of ["dest_clearing", "cleared"]) record(node);
+    change("delivered");
     const warehouseBatch = await getWarehouseShipmentBatch(catalogDb, "staff", "b");
     expect(warehouseBatch?.parcels).toEqual([{ label_no: "P", gps_tag: "GPS-1" }]);
     expect(warehouseBatch?.events.map((event) => event.status))

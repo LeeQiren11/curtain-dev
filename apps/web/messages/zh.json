@@ -269,6 +269,25 @@
     "releaseReady": "可放行"
   },
   "batch": {
+    "number": "批次编号",
+    "destination": "目的国家",
+    "transport": "运输方式",
+    "create": "创建批次",
+    "invalid": "操作未保存，请检查填写内容和当前状态。",
+    "saved": "出货信息已更新",
+    "dispatch": "已放行备货单",
+    "label": "包裹标签",
+    "addParcel": "加入包裹",
+    "tagInput": "GPS 贴片编号",
+    "bindGps": "保存 GPS 贴片",
+    "recordCustoms": "登记：{node}",
+    "advance": "推进至{status}",
+    "mode": {
+      "sea_lcl": "海运拼箱",
+      "sea_fcl": "海运整柜",
+      "air": "空运",
+      "road": "陆运"
+    },
     "parcels": "包裹",
     "gpsTag": "GPS 贴片：{tag}",
     "gpsPending": "待绑定 GPS 贴片",

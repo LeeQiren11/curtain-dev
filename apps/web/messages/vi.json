@@ -269,6 +269,25 @@
     "releaseReady": "Có thể xuất"
   },
   "batch": {
+    "number": "Mã lô",
+    "destination": "Quốc gia đến",
+    "transport": "Phương thức vận chuyển",
+    "create": "Tạo lô",
+    "invalid": "Không lưu được thao tác. Hãy kiểm tra thông tin và trạng thái hiện tại.",
+    "saved": "Đã cập nhật lô hàng",
+    "dispatch": "Phiếu hàng đã được phép xuất",
+    "label": "Nhãn kiện hàng",
+    "addParcel": "Thêm kiện hàng",
+    "tagInput": "Mã thiết bị GPS",
+    "bindGps": "Lưu thiết bị GPS",
+    "recordCustoms": "Ghi nhận: {node}",
+    "advance": "Chuyển sang {status}",
+    "mode": {
+      "sea_lcl": "Đường biển LCL",
+      "sea_fcl": "Đường biển FCL",
+      "air": "Đường hàng không",
+      "road": "Đường bộ"
+    },
     "parcels": "Kiện hàng",
     "gpsTag": "Thiết bị GPS: {tag}",
     "gpsPending": "Chưa gắn thiết bị GPS",
