@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "@/lib/i18n/navigation";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Modal } from "./Modal";
@@ -13,6 +14,7 @@ export function FloatingContact({ channels }: { channels: ContactChannel[] }) {
   const t = useTranslations("contact");
   const tc = useTranslations("common");
   const locale = useLocale();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [qr, setQr] = useState<string | null>(null);
 
@@ -20,7 +22,11 @@ export function FloatingContact({ channels }: { channels: ContactChannel[] }) {
   if (locale === "zh") list.sort((a, b) => (a.channel === "wechat" ? -1 : b.channel === "wechat" ? 1 : 0));
 
   const act = (c: ContactChannel) => {
-    if (c.channel === "webchat") window.$chatwoot?.toggle("open");
+    if (c.channel === "webchat") {
+      setOpen(false);
+      if (window.$chatwoot?.toggle) window.$chatwoot.toggle("open");
+      else router.push("/support");
+    }
     else if (c.channel === "wechat") setQr(c.value);
     else window.open(c.value, "_blank", "noopener,noreferrer");
   };

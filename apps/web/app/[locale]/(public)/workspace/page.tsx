@@ -1,6 +1,8 @@
+import { isVelunoStaging } from "@/lib/sites-backend/staging";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound, redirect } from "next/navigation";
 import { ROLES } from "@/lib/auth/roles";
+import { Link } from "@/lib/i18n/navigation";
 import { isLocale } from "@/lib/i18n/config";
 import { listManagedAccounts } from "@/lib/sites-backend/account-admin";
 import { currentSitesAccount, sitesSignOutPath } from "@/lib/sites-backend/identity";
@@ -25,6 +27,10 @@ export default async function WorkspacePage({ params, searchParams }: {
   if (session.status === "denied") redirect(`/${locale}/403`);
   const t = await getTranslations("workspace");
   const { account, db } = session;
+  const warehouseAccess = account.role === "warehouse" || account.role === "admin";
+  const support = await getTranslations("support");
+  const quotes = await getTranslations("quotesSites");
+  const pages = await getTranslations("page");
   const managed = account.role === "admin" ? await listManagedAccounts(db, account.userId) : [];
   const feedback = await searchParams;
   const action = saveRole.bind(null, locale);
@@ -33,7 +39,16 @@ export default async function WorkspacePage({ params, searchParams }: {
     <section className="mx-auto max-w-4xl space-y-6 py-8">
       <h1 className="text-2xl font-medium">{t(`role.${account.role}`)}</h1>
       <p>{account.email}</p>
+      {process.env.APP_BASE_URL?.includes("veluno-staging.") && (
+        <p className="break-all text-sm">{(await getTranslations("catalogAdmin"))("accountId")} · {account.userId}</p>
+      )}
       <a className="underline" href={sitesSignOutPath(locale)} target="_top">{t("signOut")}</a>
+      {account.role === "admin" && isVelunoStaging() && <Link className="block underline" href="/workspace/role-preview">{(await getTranslations("rolePreview"))("title")}</Link>}
+      {account.role === "customer" && <Link className="block underline" href="/orders">{pages("orders")}</Link>}
+      {account.role === "admin" && <Link className="block underline" href="/admin/products">{pages("adminProducts")}</Link>}
+      {["customer","cs","cs_lead","admin"].includes(account.role) && <Link className="block underline" href="/quotes">{quotes("title")}</Link>}
+      {["customer","cs","cs_lead","admin"].includes(account.role) && <Link className="block underline" href="/support">{support("title")}</Link>}
+      {warehouseAccess && <Link className="block underline" href="/warehouse/batches">{pages("whBatches")}</Link>}
       {(account.role === "factory" || account.role === "warehouse") && (
         <DispatchQueue db={db} actor={account.userId} role={account.role} locale={locale} feedback={feedback.dispatch} />
       )}

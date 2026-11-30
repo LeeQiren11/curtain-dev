@@ -7,5 +7,8 @@ export async function GET(request: Request) {
   }
   const catalog = await getPublicCatalog();
   if (!catalog) return Response.json({ error: "catalog_unavailable" }, { status: 503 });
-  return Response.json(await catalog.listSkus(ids));
+  return Response.json((await catalog.listSkus(ids)).map(({ sell_price_usd, ...sku }) => {
+    void sell_price_usd;
+    return sku;
+  }));
 }

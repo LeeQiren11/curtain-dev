@@ -8,7 +8,10 @@ import { requireArea } from "@/lib/auth/guard";
 import type { Locale } from "@/lib/i18n/config";
 
 // orders — 任务 T15（见 docs/FRAMEWORK.md 任务→文件对照表）
-export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Page({ params, searchParams }: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ page?: string }>;
+}) {
   const { locale } = await params;
   setRequestLocale(locale);
   const l = locale as Locale;
@@ -19,8 +22,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     return redirect({ href: "/403", locale: l });
   }
   if (sites.status === "signed-in") {
-    const orders = await listCustomerOrders(sites.db, sites.account.userId);
-    const t = await getTranslations();
+    const requested = Number((await searchParams).page);
+    const page = Number.isSafeInteger(requested) && requested > 0 && requested <= 1_000_000 ? requested : 1;
+    const [{ orders, hasNext }, t] = await Promise.all([
+      listCustomerOrders(sites.db, sites.account.userId, page),
+      getTranslations(),
+    ]);
+    const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
     return (
       <section className="space-y-4">
         <h1 className="text-xl font-medium">{t("page.orders")}</h1>
@@ -28,14 +36,24 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <ul className="divide-y">
           {orders.map((order) => (
             <li key={order.id}>
-              <Link href={`/orders/${order.id}`} className="flex min-h-touch flex-wrap items-center justify-between gap-3 py-3 underline">
-                <span>{order.id}</span>
+              <Link href={`/orders/${encodeURIComponent(order.id)}`} className="grid min-h-touch gap-2 py-4 tablet:grid-cols-2">
+                <span className="break-all font-medium underline">{order.id}</span>
+                <span>{t(`order.state.${order.payment_state}`)}</span>
+                <time dateTime={order.created_at.replace(" ", "T") + "Z"}>
+                  {date.format(new Date(order.created_at.replace(" ", "T") + "Z"))}
+                </time>
                 <span>{t(`payment.plan.${order.plan}`)}</span>
                 <span>{new Intl.NumberFormat(locale, { style: "currency", currency: order.currency }).format(order.total_local)}</span>
               </Link>
             </li>
           ))}
         </ul>
+        {(page > 1 || hasNext) && (
+          <div className="flex gap-4">
+            {page > 1 && <Link className="underline" href={{ pathname: "/orders", query: { page: page - 1 } }}>{t("common.previous")}</Link>}
+            {hasNext && <Link className="underline" href={{ pathname: "/orders", query: { page: page + 1 } }}>{t("common.next")}</Link>}
+          </div>
+        )}
       </section>
     );
   }

@@ -1,7 +1,9 @@
 import { connection } from "next/server";
-import { redirect } from "@/lib/i18n/navigation";
+import { Link, redirect } from "@/lib/i18n/navigation";
 import { currentSitesAccount } from "@/lib/sites-backend/identity";
-import { listCustomerShipmentMilestones } from "@/lib/sites-backend/shipment-tracking";
+import TrackMap from "@/components/map/TrackMap";
+import { mockShipmentTrack } from "@/lib/sites-backend/mock-shipment-track";
+import { listCustomerCustomsEvents, listCustomerMockTrackWindows, listCustomerShipmentMilestones } from "@/lib/sites-backend/shipment-tracking";
 import { getCustomerOrder } from "@/lib/sites-backend/orders";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -28,9 +30,13 @@ export default async function Page({ params, searchParams }: {
   if (sites.status === "signed-in") {
     const detail = await getCustomerOrder(sites.db, sites.account.userId, id);
     if (!detail) notFound();
-    const [tp, tb, shipment] = await Promise.all([
+    const [tp, tb, shipment, customs, trackWindows, customsText, pages] = await Promise.all([
       getTranslations("payment"), getTranslations("batch"),
       listCustomerShipmentMilestones(sites.db, sites.account.userId, id),
+      listCustomerCustomsEvents(sites.db, sites.account.userId, id),
+      listCustomerMockTrackWindows(sites.db, sites.account.userId, id),
+      getTranslations("customs.node"),
+      getTranslations("page"),
     ]);
     const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" });
     const error = (await searchParams).proof;
@@ -39,6 +45,7 @@ export default async function Page({ params, searchParams }: {
     const money = new Intl.NumberFormat(locale, { style: "currency", currency: detail.order.currency });
     return (
       <section className="space-y-5">
+        <Link href="/orders" className="underline">{pages("orders")}</Link>
         <h1 className="text-xl font-medium">{detail.order.id}</h1>
         <p>{tp(`plan.${detail.order.plan}`)} · {money.format(detail.order.total_local)}</p>
         {error && <p role="alert">{te(uploadError)}</p>}
@@ -73,6 +80,31 @@ export default async function Page({ params, searchParams }: {
             </li>
           ))}
         </ul>
+        {customs.length > 0 && (
+          <section className="space-y-2">
+            <h2 className="font-medium">{tb("customsHistory")}</h2>
+            <ol className="grid gap-2 border-l pl-4">
+              {customs.map((event) => {
+                const iso = event.created_at.replace(" ", "T") + "Z";
+                return <li key={JSON.stringify([event.batch_no, event.node])}>
+                  {event.batch_no} · {customsText(event.node)} · <time dateTime={iso}>{date.format(new Date(iso))}</time>
+                </li>;
+              })}
+            </ol>
+          </section>
+        )}
+        {trackWindows.map((window) => {
+          const points = mockShipmentTrack(window);
+          const last = points.at(-1);
+          if (!last) return null;
+          return (
+            <section key={JSON.stringify([window.batch_no, window.label_no])} className="space-y-2">
+              <h2 className="font-medium">{tb("mockTrack")} · {window.label_no}</h2>
+              <TrackMap points={points} />
+              <time dateTime={last.recorded_at}>{date.format(new Date(last.recorded_at))}</time>
+            </section>
+          );
+        })}
         {shipment.length > 0 && (
           <ol className="grid gap-3 border-l border-gray-300 pl-4">
             {shipment.map((event) => {

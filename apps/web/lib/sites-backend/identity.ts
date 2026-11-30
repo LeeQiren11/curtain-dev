@@ -3,8 +3,8 @@ import { headers } from "next/headers";
 import { ensureCustomerAccount, bootstrapAdminAccount, findSitesAccount } from "./accounts";
 import { sitesRuntime } from "./runtime";
 
-export function sitesSignInPath(locale: string) {
-  return `/signin-with-chatgpt?return_to=${encodeURIComponent(`/${locale}/workspace`)}`;
+export function sitesSignInPath(locale: string, returnTo = `/${locale}/workspace`) {
+  return `/signin-with-chatgpt?return_to=${encodeURIComponent(returnTo)}`;
 }
 
 export function sitesSignOutPath(locale: string) {

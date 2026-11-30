@@ -80,14 +80,15 @@ export type CustomerOrder = {
   created_at: string;
 };
 
-export async function listCustomerOrders(db: CatalogDatabase, customerId: string) {
+export async function listCustomerOrders(db: CatalogDatabase, customerId: string, page = 1) {
+  const pageSize = 25;
   const { results } = await db.prepare(`
     SELECT o.id, o.country_code, o.currency, o.total_local, o.plan, o.payment_state, o.created_at
     FROM sites_orders o JOIN sites_accounts a ON a.user_id = o.customer_id
     WHERE o.customer_id = ? AND a.role = 'customer' AND a.is_active = 1
-    ORDER BY o.created_at DESC, o.id LIMIT 100
-  `).bind(customerId).all<CustomerOrder>();
-  return results;
+    ORDER BY o.created_at DESC, o.id LIMIT ? OFFSET ?
+  `).bind(customerId, pageSize + 1, (page - 1) * pageSize).all<CustomerOrder>();
+  return { orders: results.slice(0, pageSize), hasNext: results.length > pageSize };
 }
 
 export async function getCustomerOrder(db: CatalogDatabase, customerId: string, orderId: string) {

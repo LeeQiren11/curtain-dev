@@ -57,6 +57,34 @@
       "when": 1795989007000,
       "tag": "008_shipment_batches",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1795989008000,
+      "tag": "009_shipment_customs",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1795989009000,
+      "tag": "010_catalog_pdf",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1795989010000,
+      "tag": "011_catalog_quotes",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1795989011000,
+      "tag": "012_support_messages",
+      "breakpoints": true
     }
   ]
 }

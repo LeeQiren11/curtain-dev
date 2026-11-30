@@ -1,9 +1,9 @@
 import "server-only";
 import type { AccountsDatabase } from "./accounts";
-import type { CatalogDatabase } from "./catalog";
+import type { CatalogDatabase, CatalogStatement } from "./catalog";
 
 type SitesRuntime = {
-  DB?: AccountsDatabase & CatalogDatabase;
+  DB?: CatalogDatabase & AccountsDatabase & { batch(statements: CatalogStatement[]): Promise<unknown> };
   BUCKET?: {
     put(key: string, bytes: Uint8Array, options: { httpMetadata: { contentType: string } }): Promise<unknown>;
     delete(key: string): Promise<void>;

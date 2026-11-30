@@ -13,7 +13,6 @@ export function SiteHeader() {
         </Link>
         <nav className="flex items-center gap-1 text-sm tablet:gap-4">
           <Link href="/factories" className="hidden min-h-touch items-center tablet:inline-flex">{t("factories")}</Link>
-          <Link href="/cart" className="inline-flex min-h-touch items-center px-2">{t("cart")}</Link>
           <Link href="/orders" className="hidden min-h-touch items-center tablet:inline-flex">{t("orders")}</Link>
           <Link href="/login" className="inline-flex min-h-touch items-center px-2">{t("login")}</Link>
           <LanguageSwitcher />

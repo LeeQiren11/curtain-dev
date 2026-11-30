@@ -11,10 +11,11 @@ import type { CustomerTrackPoint } from "@/lib/gps/visibility";
 export default function TrackMap({ points }: { points: CustomerTrackPoint[] }) {
   const el = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    let cancelled = false;
     let map: import("leaflet").Map | undefined;
     (async () => {
       const L = await import("leaflet");
-      if (!el.current || points.length === 0) return;
+      if (cancelled || !el.current || points.length === 0) return;
       map = L.map(el.current, { attributionControl: true, zoomControl: true });
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 12,
@@ -32,9 +33,10 @@ export default function TrackMap({ points }: { points: CustomerTrackPoint[] }) {
           weight: 1,
         }).addTo(map!),
       );
-      map.fitBounds(L.latLngBounds(latlngs), { padding: [24, 24] });
+      map.fitBounds(L.latLngBounds(latlngs), { padding: [24, 24], maxZoom: 12 });
     })();
     return () => {
+      cancelled = true;
       map?.remove();
     };
   }, [points]);
