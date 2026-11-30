@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { orderChannels, primaryChannel, type ContactChannel } from "@/lib/contact/order";
+import { isUsableChannel, orderChannels, primaryChannel, type ContactChannel } from "@/lib/contact/order";
 
 const VN: ContactChannel[] = [
   { channel: "zalo", value: "https://zalo.me/x" },
@@ -52,5 +52,33 @@ describe("悬浮联系渠道排序（10.7、A8）", () => {
     expect(primaryChannel("ID", "en")).toBe("whatsapp");
     expect(primaryChannel("TH", "en")).toBeNull();
     expect(primaryChannel(undefined, "en")).toBeNull();
+  });
+
+  it("占位值与非链接值被过滤（A8 生产事故防护）", () => {
+    const dirty: ContactChannel[] = [
+      { channel: "whatsapp", value: "https://wa.me/TODO" },
+      { channel: "messenger", value: "https://m.me/TODO" },
+      { channel: "zalo", value: "https://zalo.me/TODO" },
+      { channel: "wechat", value: "TODO-wechat-qr.png" },
+      { channel: "whatsapp", value: "not-a-url" },
+      { channel: "zalo", value: "  " },
+    ];
+    expect(orderChannels(dirty, { country: "VN", locale: "zh" }).map((c) => c.channel)).toEqual(["webchat"]);
+  });
+
+  it("真实值仍正常展示", () => {
+    const real: ContactChannel[] = [
+      { channel: "zalo", value: "https://zalo.me/84900000000" },
+      { channel: "wechat", value: "/images/wechat-qr.png" },
+    ];
+    expect(orderChannels(real, { country: "VN", locale: "en" }).map((c) => c.channel)).toEqual(["webchat", "zalo", "wechat"]);
+  });
+
+  it("isUsableChannel 的边界", () => {
+    expect(isUsableChannel({ channel: "whatsapp", value: "https://wa.me/84900000000" })).toBe(true);
+    expect(isUsableChannel({ channel: "whatsapp", value: "https://wa.me/placeholder" })).toBe(false);
+    expect(isUsableChannel({ channel: "wechat", value: "/images/qr.png" })).toBe(true);
+    expect(isUsableChannel({ channel: "wechat", value: "" })).toBe(false);
+    expect(isUsableChannel({ channel: "zalo", value: "zalo.me/abc" })).toBe(false);
   });
 });
