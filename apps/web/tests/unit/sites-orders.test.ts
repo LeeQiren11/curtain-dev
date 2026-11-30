@@ -56,7 +56,9 @@ it("prices and authorizes checkout, snapshots payment terms, and enforces review
     if (!created) throw new Error("Missing order");
     const id = created.id;
     expect(await createSitesOrder(db, "buyer", "request", input)).toEqual(created);
-    expect(await listCustomerOrders(db, "buyer2")).toEqual([]);
+    expect(await listCustomerOrders(db, "buyer2")).toEqual({ orders: [], hasNext: false });
+    expect((await listCustomerOrders(db, "buyer")).orders.map((order) => order.id)).toEqual([id]);
+    expect(await listCustomerOrders(db, "buyer", 2)).toEqual({ orders: [], hasNext: false });
     expect(await getCustomerOrder(db, "buyer2", id)).toBeNull();
     const initial = await getCustomerOrder(db, "buyer", id);
     expect(initial?.order.total_local).toBe(1364000);
@@ -97,6 +99,18 @@ it("prices and authorizes checkout, snapshots payment terms, and enforces review
     expect(await advanceDispatch(db, "warehouse", { ...shipment, next: "ready_for_batch" })).toBeTruthy();
     expect(await listDispatchWork(db, "factory")).toHaveLength(1);
     expect(() => sql.exec("DELETE FROM sites_payment_audit")).toThrow("append_only");
+
+    for (let index = 0; index < 25; index += 1) {
+      expect(await createSitesOrder(db, "buyer", `page-${index}`, input)).toBeTruthy();
+    }
+    expect(await createSitesOrder(db, "buyer2", "different-owner", input)).toBeTruthy();
+    const firstPage = await listCustomerOrders(db, "buyer");
+    const secondPage = await listCustomerOrders(db, "buyer", 2);
+    expect(firstPage.orders).toHaveLength(25);
+    expect(firstPage.hasNext).toBe(true);
+    expect(secondPage.orders).toHaveLength(1);
+    expect(secondPage.hasNext).toBe(false);
+    expect(new Set([...firstPage.orders, ...secondPage.orders].map((order) => order.id)).size).toBe(26);
   } finally {
     sql.close();
   }

@@ -27,7 +27,7 @@ export default async function WorkspacePage({ params, searchParams }: {
   const t = await getTranslations("workspace");
   const { account, db } = session;
   const warehouseAccess = account.role === "warehouse" || account.role === "admin";
-  const pages = warehouseAccess ? await getTranslations("page") : null;
+  const pages = await getTranslations("page");
   const managed = account.role === "admin" ? await listManagedAccounts(db, account.userId) : [];
   const feedback = await searchParams;
   const action = saveRole.bind(null, locale);
@@ -37,7 +37,8 @@ export default async function WorkspacePage({ params, searchParams }: {
       <h1 className="text-2xl font-medium">{t(`role.${account.role}`)}</h1>
       <p>{account.email}</p>
       <a className="underline" href={sitesSignOutPath(locale)} target="_top">{t("signOut")}</a>
-      {pages && <Link className="block underline" href="/warehouse/batches">{pages("whBatches")}</Link>}
+      {account.role === "customer" && <Link className="block underline" href="/orders">{pages("orders")}</Link>}
+      {warehouseAccess && <Link className="block underline" href="/warehouse/batches">{pages("whBatches")}</Link>}
       {(account.role === "factory" || account.role === "warehouse") && (
         <DispatchQueue db={db} actor={account.userId} role={account.role} locale={locale} feedback={feedback.dispatch} />
       )}
