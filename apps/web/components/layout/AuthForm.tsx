@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { useTranslations } from "next-intl";
 import { Button, Input } from "@/components/ui";
 import { Link } from "@/lib/i18n/navigation";
+import { ENTRY_LOCKDOWN } from "@/lib/stage/entry";
 import type { AuthActionResult } from "@/lib/auth/actions";
 
 /**
@@ -71,9 +72,11 @@ export function AuthForm({
           <Link href="/forgot-password" className="inline-flex min-h-touch items-center underline-offset-4 hover:underline">
             {t("forgotLink")}
           </Link>
-          <p className="text-gray-700">
-            {t("noAccount")} <Link href="/register" className="underline-offset-4 underline">{t("signUpLink")}</Link>
-          </p>
+          {!ENTRY_LOCKDOWN && (
+            <p className="text-gray-700">
+              {t("noAccount")} <Link href="/register" className="underline-offset-4 underline">{t("signUpLink")}</Link>
+            </p>
+          )}
         </div>
       )}
       {mode === "signUp" && (
