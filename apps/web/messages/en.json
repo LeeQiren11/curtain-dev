@@ -1,5 +1,9 @@
 {
   "catalogAdmin": {
+    "imageUpload": "Product image (JPG, PNG or WebP)",
+    "pdfUpload": "Catalog (PDF)",
+    "uploadAfterSave": "Save the product first. Its upload controls will appear below.",
+    "editProduct": "Edit product",
     "title": "Catalog management",
     "name": "Name ({lang})",
     "factory": "Factory",

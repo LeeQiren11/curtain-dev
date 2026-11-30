@@ -21,6 +21,7 @@ export async function saveCatalogProduct(locale: string, data: FormData): Promis
   const form = Object.fromEntries(data);
   const names = namesSchema.safeParse({ en: form.en, zh: form.zh, vi: form.vi, id: form.id });
   let saved = false;
+  let skuId: string | null = null;
   try {
     if (names.success && form.operation === "factory") {
       const code = text.parse(form.code);
@@ -29,12 +30,14 @@ export async function saveCatalogProduct(locale: string, data: FormData): Promis
         .bind(crypto.randomUUID(), code, JSON.stringify(names.data), account.userId).first();
     } else if (names.success && form.operation === "sku") {
       const input = skuSchema.parse(form);
-      saved = !!await saveAdminSku(db, account.userId, {
+      skuId = await saveAdminSku(db, account.userId, {
         ...input, cents: input.price, id: input.sku, names: JSON.stringify(names.data), published: Number(input.published),
       });
+      saved = !!skuId;
     }
   } catch {
     // Validation or a database constraint rejected the edit.
   }
-  return redirect({ href: `/admin/products?result=${saved ? "saved" : "invalid"}`, locale });
+  const target = skuId ? `&sku=${encodeURIComponent(skuId)}#catalog-uploads` : "";
+  return redirect({ href: `/admin/products?result=${saved ? "saved" : "invalid"}${target}`, locale });
 }

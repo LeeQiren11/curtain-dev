@@ -27,7 +27,7 @@ export async function POST(request: Request) {
   if (!(file instanceof File) || typeof id !== "string" || !id || id.length > 128 || !isLocale(locale)) {
     return new Response(null, { status: 400 });
   }
-  const done = (status: string) => Response.redirect(new URL(`/${locale}/admin/products?result=${status}`, url), 303);
+  const done = (status: string) => Response.redirect(new URL(`/${locale}/admin/products?result=${status}&sku=${encodeURIComponent(id)}#catalog-uploads`, url), 303);
   const bytes = new Uint8Array(await file.arrayBuffer());
   const check = checkUpload(bytes, file.type);
   if (!check.ok) return done("invalid");

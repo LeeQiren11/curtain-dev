@@ -1,5 +1,9 @@
 {
   "catalogAdmin": {
+    "imageUpload": "商品图片（JPG、PNG 或 WebP）",
+    "pdfUpload": "产品册（PDF）",
+    "uploadAfterSave": "先保存商品草稿，保存后下方会出现上传入口。",
+    "editProduct": "编辑商品",
     "title": "商品与图册管理",
     "name": "名称（{lang}）",
     "factory": "工厂",

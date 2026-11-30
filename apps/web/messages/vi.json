@@ -1,5 +1,9 @@
 {
   "catalogAdmin": {
+    "imageUpload": "Ảnh sản phẩm (JPG, PNG hoặc WebP)",
+    "pdfUpload": "Danh mục (PDF)",
+    "uploadAfterSave": "Lưu sản phẩm trước để hiện mục tải tệp lên bên dưới.",
+    "editProduct": "Chỉnh sửa sản phẩm",
     "title": "Quản lý danh mục",
     "name": "Tên ({lang})",
     "factory": "Nhà máy",

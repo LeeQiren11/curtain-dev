@@ -7,7 +7,7 @@ import { saveCatalogProduct } from "./actions";
 
 export default async function Page({ params, searchParams }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ result?: string }>;
+  searchParams: Promise<{ result?: string; sku?: string }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -52,6 +52,9 @@ export default async function Page({ params, searchParams }: {
     );
   }
 
+  const selected = skus.find((sku) => sku.id === query.sku);
+  const ordered = selected ? [selected, ...skus.filter((sku) => sku.id !== selected.id)] : skus;
+
   return (
     <section className="space-y-6">
       <Link href="/workspace" className="underline">{common("back")}</Link>
@@ -68,12 +71,28 @@ export default async function Page({ params, searchParams }: {
         </form>
       </details>
       {factories.length > 0 && <details className="space-y-3 border p-4" open={!skus.length}>
-        <summary>{t("newProduct")}</summary>{skuForm()}
+        <summary>{t("newProduct")}</summary>
+        <p className="py-2 text-sm">{t("uploadAfterSave")}</p>
+        {skuForm()}
       </details>}
-      {skus.map((row) => (
-        <details key={row.id} className="space-y-3 border p-4">
-          <summary>{row.sku_code} · {t(row.published ? "published" : "draft")}</summary>
-          {skuForm(row)}
+      {ordered.map((row) => (
+        <article key={row.id} id={row.id === selected?.id ? "catalog-uploads" : undefined} className="space-y-4 border p-4">
+          <h2 className="font-medium">{row.sku_code} · {t(row.published ? "published" : "draft")}</h2>
+          <div className="grid gap-4 tablet:grid-cols-2">
+            {[
+              { label: "imageUpload", accept: "image/jpeg,image/png,image/webp" },
+              { label: "pdfUpload", accept: "application/pdf" },
+            ].map(({ label, accept }) => (
+              <form key={label} action="/api/sites/catalog-media" method="post" encType="multipart/form-data" className="grid gap-2">
+                <input type="hidden" name="locale" value={locale} />
+                <input type="hidden" name="sku" value={row.id} />
+                <label>{t(label)}
+                  <input className={input} type="file" name="file" accept={accept} required />
+                </label>
+                <button className={button}>{t("upload")}</button>
+              </form>
+            ))}
+          </div>
           <div className="flex flex-wrap gap-2">
             {(JSON.parse(row.images) as string[]).map((src, index) => (
               // eslint-disable-next-line @next/next/no-img-element -- existing catalog asset URLs
@@ -82,13 +101,11 @@ export default async function Page({ params, searchParams }: {
           </div>
           {row.catalog_key && <a className="underline" href={`/api/sites/catalog-media/${row.catalog_key}`}>{t("pdf")}</a>}
           {row.published === 1 && <Link className="block underline" href={`/products/${row.id}`}>{t("view")}</Link>}
-          <form action="/api/sites/catalog-media" method="post" encType="multipart/form-data" className="grid gap-2">
-            <input type="hidden" name="locale" value={locale} />
-            <input type="hidden" name="sku" value={row.id} />
-            <label>{t("media")}<input className={input} type="file" name="file" accept="image/jpeg,image/png,image/webp,application/pdf" required /></label>
-            <button className={button}>{t("upload")}</button>
-          </form>
-        </details>
+          <details className="space-y-3">
+            <summary>{t("editProduct")}</summary>
+            {skuForm(row)}
+          </details>
+        </article>
       ))}
     </section>
   );

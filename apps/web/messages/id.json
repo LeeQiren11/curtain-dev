@@ -1,5 +1,9 @@
 {
   "catalogAdmin": {
+    "imageUpload": "Foto produk (JPG, PNG, atau WebP)",
+    "pdfUpload": "Katalog (PDF)",
+    "uploadAfterSave": "Simpan produk terlebih dahulu agar bagian unggah muncul di bawah.",
+    "editProduct": "Edit produk",
     "title": "Kelola katalog",
     "name": "Nama ({lang})",
     "factory": "Pabrik",
