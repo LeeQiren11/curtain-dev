@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
+import { listCustomerShipmentMilestones } from "@/lib/sites-backend/shipment-tracking";
 import { expect, it } from "vitest";
 
-it("requires paid and released dispatches, valid GPS and sequential shipment milestones", () => {
+it("requires paid and released dispatches, valid GPS and sequential shipment milestones", async () => {
   const db = new DatabaseSync(":memory:");
   try {
     const journal = JSON.parse(readFileSync(new URL("../../../../drizzle/meta/_journal.json", import.meta.url), "utf8")) as {
@@ -12,7 +13,7 @@ it("requires paid and released dispatches, valid GPS and sequential shipment mil
       db.exec(readFileSync(new URL(`../../../../drizzle/${tag}.sql`, import.meta.url), "utf8"));
     }
     db.exec(`
-      INSERT INTO sites_accounts(user_id,role) VALUES ('staff','warehouse'),('buyer','customer');
+      INSERT INTO sites_accounts(user_id,role) VALUES ('staff','warehouse'),('buyer','customer'),('other','customer');
       INSERT INTO sites_factories(id,code,name) VALUES ('f','F','{}');
       INSERT INTO sites_market_rates(country_code,currency,units_per_usd,rate_date) VALUES ('ID','IDR',10000,date('now'));
       INSERT INTO sites_orders(id,customer_id,request_id,country_code,currency,units_per_usd,rate_date,plan,consignee,items,total_usd_cents,total_local,payment_state)
@@ -27,11 +28,33 @@ it("requires paid and released dispatches, valid GPS and sequential shipment mil
     db.exec("UPDATE sites_dispatches SET state='ready_for_batch', actor_id='staff' WHERE id='d'");
     db.exec(parcel);
     expect(db.prepare("SELECT state FROM sites_dispatches WHERE id='d'").get()).toMatchObject({state:"batched"});
+    const catalogDb = {
+      prepare(sql: string) {
+        const statement = db.prepare(sql);
+        let parameters: (string | number)[] = [];
+        return {
+          bind(...values: (string | number)[]) { parameters = values; return this; },
+          async first<T>() { return (statement.get(...parameters) as T | undefined) ?? null; },
+          async all<T>() { return { results: statement.all(...parameters) as T[] }; },
+        };
+      },
+    };
+    const milestones = (actor: string) => listCustomerShipmentMilestones(catalogDb, actor, "o");
     const change = (status: string) => db.prepare("UPDATE sites_shipment_batches SET status=? WHERE id='b'").run(status);
     expect(() => change("in_transit")).toThrow("shipment_transition_denied");
     expect(() => change("gps_attached")).toThrow("shipment_transition_denied");
     db.exec("UPDATE sites_shipment_parcels SET gps_tag='GPS-1' WHERE id='p'");
-    for (const status of ["gps_attached","export_customs","in_transit","dest_customs","delivered"]) change(status);
+    change("gps_attached");
+    change("export_customs");
+    expect(await milestones("buyer")).toEqual([]);
+    for (const status of ["in_transit","dest_customs","delivered"]) change(status);
+    const visible = await milestones("buyer");
+    expect(visible.map((event) => event.status)).toEqual(["export_customs","in_transit","dest_customs","delivered"]);
+    expect(Object.keys(visible[0] ?? {}).sort()).toEqual(["batch_no","created_at","label_no","status"]);
+    expect(await milestones("other")).toEqual([]);
+    expect(await milestones("staff")).toEqual([]);
+    db.exec("UPDATE sites_accounts SET is_active=0, changed_by='staff' WHERE user_id='buyer'");
+    expect(await milestones("buyer")).toEqual([]);
     expect(db.prepare("SELECT count(*) AS n FROM sites_shipment_events").get()).toMatchObject({n:5});
     expect(() => db.exec("DELETE FROM sites_shipment_events")).toThrow("append_only");
     expect(() => db.exec("UPDATE sites_shipment_parcels SET gps_tag='GPS-2' WHERE id='p'")).toThrow("shipment_parcel_locked");
