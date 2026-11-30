@@ -3,14 +3,14 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Modal } from "./Modal";
 import { orderChannels, type ContactChannel } from "@/lib/contact/order";
-import { isChatwootConfigured } from "@/lib/env.public";
 
 export type { ContactChannel };
 
 /**
  * 悬浮联系按钮组（10.7）。渠道与链接来自配置表 contact_channels（按国家，带 sort），不写死在代码里。
- * 排序规则见 lib/contact/order.ts：网页聊天恒在首位，中文置顶微信、越南置顶 Zalo、印尼置顶 WhatsApp。
- * 网页聊天打开 Chatwoot 窗口。
+ * 排序规则见 lib/contact/order.ts：中文置顶微信、越南置顶 Zalo、印尼置顶 WhatsApp。
+ * 站内网页聊天已取消（2026-12-01 负责人决定）：Chatwoot 若日后接入，用它自带的气泡入口，不再由本组件提供。
+ * 没有可用外部渠道时整个入口不渲染，避免露出点了没反应的按钮。
  */
 export function FloatingContact({ channels, country }: { channels: ContactChannel[]; country?: string }) {
   const t = useTranslations("contact");
@@ -19,14 +19,11 @@ export function FloatingContact({ channels, country }: { channels: ContactChanne
   const [open, setOpen] = useState(false);
   const [qr, setQr] = useState<string | null>(null);
 
-  // 网页聊天需要 Chatwoot；未配置时它是个点了没反应的按钮，因此整个悬浮入口不渲染
-  const chatwoot = isChatwootConfigured();
-  const list = chatwoot ? orderChannels(channels, { country, locale }) : orderChannels(channels, { country, locale }).filter((c) => c.channel !== "webchat");
+  const list = orderChannels(channels, { country, locale });
   if (list.length === 0) return null;
 
   const act = (c: ContactChannel) => {
-    if (c.channel === "webchat") window.$chatwoot?.toggle("open");
-    else if (c.channel === "wechat") setQr(c.value);
+    if (c.channel === "wechat") setQr(c.value);
     else window.open(c.value, "_blank", "noopener,noreferrer");
   };
 

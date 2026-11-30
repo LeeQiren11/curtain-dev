@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { cookies } from "next/headers";
 import { setRequestLocale } from "next-intl/server";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { ChatwootWidget } from "@/components/layout/ChatwootWidget";
 import { CountrySelect } from "@/components/layout/CountrySelect";
 import { FloatingContact } from "@/components/ui/FloatingContact";
 import { getContactChannels } from "@/lib/contact/channels";
@@ -23,7 +22,6 @@ export default async function Layout({ children, params }: { children: ReactNode
       <main className="mx-auto w-full max-w-6xl px-4 py-6">{children}</main>
       <CountrySelect />
       <FloatingContact channels={channels} country={country} />
-      <ChatwootWidget />
     </>
   );
 }

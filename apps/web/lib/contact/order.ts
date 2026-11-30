@@ -40,12 +40,12 @@ export function isUsableChannel(c: ContactChannel): boolean {
 
 
 /**
- * 生成最终展示顺序：webchat 恒在首位，其余把主渠道提到最前，保持原有相对顺序（稳定排序）。
- * 已存在的 webchat 渠道会被去重，避免重复按钮；占位值与非链接值先被过滤掉。
+ * 生成最终展示顺序：把主渠道提到最前，保持其余相对顺序（稳定排序）。
+ * 占位值与非链接值先被过滤；站内网页聊天已取消，webchat 渠道一律不展示。
  */
 export function orderChannels(channels: ContactChannel[], opts: { country?: string; locale: string }): ContactChannel[] {
   const others = channels.filter((c) => c.channel !== "webchat" && isUsableChannel(c));
   const primary = primaryChannel(opts.country, opts.locale);
   const ordered = primary ? [...others].sort((a, b) => Number(b.channel === primary) - Number(a.channel === primary)) : others;
-  return [{ channel: "webchat", value: "" }, ...ordered];
+  return ordered;
 }
