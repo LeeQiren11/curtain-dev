@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { redirect } from "@/lib/i18n/navigation";
 import { currentSitesAccount } from "@/lib/sites-backend/identity";
+import { listCustomerShipmentMilestones } from "@/lib/sites-backend/shipment-tracking";
 import { getCustomerOrder } from "@/lib/sites-backend/orders";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -10,7 +11,7 @@ import { asI18n } from "@/lib/i18n/pick";
 import type { Locale } from "@/lib/i18n/config";
 import { PaymentSection } from "./PaymentSection";
 
-// 订单详情 — 任务 T10（付款与凭证）+ T15（追踪）。本页先实现付款部分，追踪在 T15 补。
+// 订单详情 — 付款凭证与出货节点。
 export default async function Page({ params, searchParams }: {
   params: Promise<{ locale: string; id: string }>;
   searchParams: Promise<{ proof?: string }>;
@@ -27,7 +28,11 @@ export default async function Page({ params, searchParams }: {
   if (sites.status === "signed-in") {
     const detail = await getCustomerOrder(sites.db, sites.account.userId, id);
     if (!detail) notFound();
-    const tp = await getTranslations("payment");
+    const [tp, tb, shipment] = await Promise.all([
+      getTranslations("payment"), getTranslations("batch"),
+      listCustomerShipmentMilestones(sites.db, sites.account.userId, id),
+    ]);
+    const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" });
     const error = (await searchParams).proof;
     const te = await getTranslations("errors");
     const uploadError = error === "upload_too_large" || error === "upload_type_not_allowed" ? error : "unknown_error";
@@ -68,6 +73,20 @@ export default async function Page({ params, searchParams }: {
             </li>
           ))}
         </ul>
+        {shipment.length > 0 && (
+          <ol className="grid gap-3 border-l border-gray-300 pl-4">
+            {shipment.map((event) => {
+              const iso = event.created_at.replace(" ", "T") + "Z";
+              return (
+                <li key={JSON.stringify([event.batch_no, event.label_no, event.status])} className="space-y-1">
+                  <p className="font-medium">{tb(`status.${event.status}`)}</p>
+                  <p>{event.batch_no} · {event.label_no}</p>
+                  <time dateTime={iso} className="text-sm text-gray-700">{date.format(new Date(iso))}</time>
+                </li>
+              );
+            })}
+          </ol>
+        )}
       </section>
     );
   }
