@@ -2,6 +2,7 @@
 
 import { redirect } from "@/lib/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { LIMITS, rateLimit } from "@/lib/security/rate-limit";
 import { isRole, ROLE_HOME } from "./roles";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -31,6 +32,11 @@ export async function signInAction(
   const password = String(formData.get("password") ?? "");
   if (!email || !password) return { error: "invalid_credentials" };
 
+  // 14.4：按邮箱限流，防止撞库
+  if (!rateLimit(`auth:in:${email.toLowerCase()}`, LIMITS.auth.limit, LIMITS.auth.windowMs)) {
+    return { error: "rate_limited" };
+  }
+
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) return { error: mapAuthError(error.message) };
@@ -56,6 +62,11 @@ export async function signUpAction(
   if (password.length < 8) return { error: "password_too_short" };
   if (!email) return { error: "invalid_email" };
 
+  // 14.4：按邮箱限流，防止批量注册
+  if (!rateLimit(`auth:up:${email.toLowerCase()}`, LIMITS.auth.limit, LIMITS.auth.windowMs)) {
+    return { error: "rate_limited" };
+  }
+
   const supabase = await createClient();
   // 注册时把 full_name / locale 写入 raw_user_meta_data，由 fn_handle_new_user 触发器建 profile（角色固定 customer）
   const { data, error } = await supabase.auth.signUp({
@@ -80,6 +91,11 @@ export async function resetPasswordAction(
 ): Promise<AuthActionResult> {
   const email = String(formData.get("email") ?? "").trim();
   if (!email) return { error: "invalid_email" };
+
+  // 14.4：按邮箱限流，防止被当作邮件轰炸入口
+  if (!rateLimit(`auth:reset:${email.toLowerCase()}`, LIMITS.auth.limit, LIMITS.auth.windowMs)) {
+    return { error: "rate_limited" };
+  }
 
   const supabase = await createClient();
   // 找回密码：一律返回成功文案，不向未注册邮箱泄露是否存在该账号

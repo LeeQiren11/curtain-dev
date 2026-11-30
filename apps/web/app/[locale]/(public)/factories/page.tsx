@@ -1,12 +1,20 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { asI18n, pick } from "@/lib/i18n/pick";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { localeAlternates } from "@/lib/seo/alternates";
 import type { Locale } from "@/lib/i18n/config";
 
 const CATEGORIES = ["curtain", "sheer", "sofa"] as const;
+
+// canonical 与 hreflang（A7）
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return { alternates: localeAlternates(locale, "/factories") };
+}
 
 // 厂家列表 — 任务 T07：图册形式，按品类筛选（?category=curtain|sheer|sofa）
 export default async function FactoriesPage({

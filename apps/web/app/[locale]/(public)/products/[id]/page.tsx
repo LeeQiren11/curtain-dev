@@ -1,12 +1,24 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { asI18n, pick } from "@/lib/i18n/pick";
 import { PriceTag } from "@/components/ui/PriceTag";
+import { localeAlternates } from "@/lib/seo/alternates";
 import { ProductSkuPicker } from "./ProductSkuPicker";
 import { AddToCartButton } from "./AddToCartButton";
 import type { Locale } from "@/lib/i18n/config";
+
+// canonical 与 hreflang（A7）
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; id: string }>;
+}): Promise<Metadata> {
+  const { locale, id } = await params;
+  return { alternates: localeAlternates(locale, `/products/${id}`) };
+}
 
 // 产品详情 — 任务 T07：图集、SKU 选择、含税价、起订量、交期、加入购物车（只读 v_public_skus）
 // TODO(question) Q-T07: /products/[id] 的 id 按 SKU id 实现（v_public_skus 主键），同产品多 SKU 经 product_id 关联供选择。
