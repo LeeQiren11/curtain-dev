@@ -14,14 +14,17 @@ export class MedusaBackend extends DurableObject {
       if (this.env.REDIS_URL) env.REDIS_URL = this.env.REDIS_URL;
       await container.start({ image: container.images.base, instance: "standard-2", enableInternet: true, env });
     }
-    await container.setInactivityTimeout(120_000);
+    await container.setInactivityTimeout(480_000);
     const endpoint = container.getTcpPort(port);
-    for (let attempt = 0; attempt < 180; attempt += 1) {
+    for (let attempt = 0; attempt < 45; attempt += 1) {
       try {
         const response = await endpoint.fetch("http://localhost/health");
         const ready = response.ok;
         await response.body?.cancel();
-        if (ready) return endpoint;
+        if (ready) {
+          await container.setInactivityTimeout(120_000);
+          return endpoint;
+        }
       } catch {
         // The process can take several seconds to start.
       }

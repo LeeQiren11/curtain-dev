@@ -68,7 +68,7 @@ jobs:
           done
           names="$(npx --yes wrangler@4.169.1 secret list --config "$WRANGLER_CONFIG")"
           node -e 'if (!JSON.parse(process.argv[1]).some(({ name }) => name === "STAGING_SMOKE_KEY")) process.exit(1)' "$names"
-          result="$(curl -fsS --retry 8 --retry-all-errors --retry-delay 8 --retry-max-time 135 --max-time 110 --config - "$origin/health" <<EOF_CURL
+          result="$(curl -fsS --retry 12 --retry-all-errors --retry-delay 8 --retry-max-time 450 --max-time 95 --config - "$origin/health" <<EOF_CURL
           header = "X-Veluno-Staging-Key: $smoke_key"
           EOF_CURL
           )"
