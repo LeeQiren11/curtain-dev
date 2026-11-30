@@ -2,22 +2,23 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Modal } from "./Modal";
+import { orderChannels, type ContactChannel } from "@/lib/contact/order";
+
+export type { ContactChannel };
 
 /**
  * 悬浮联系按钮组（10.7）。渠道与链接来自配置表 contact_channels（按国家，带 sort），不写死在代码里。
- * 排序：数据库 sort 为准；中文页面把微信提到最前。网页聊天打开 Chatwoot 窗口。
+ * 排序规则见 lib/contact/order.ts：网页聊天恒在首位，中文置顶微信、越南置顶 Zalo、印尼置顶 WhatsApp。
+ * 网页聊天打开 Chatwoot 窗口。
  */
-export type ContactChannel = { channel: "webchat" | "whatsapp" | "messenger" | "zalo" | "wechat"; value: string };
-
-export function FloatingContact({ channels }: { channels: ContactChannel[] }) {
+export function FloatingContact({ channels, country }: { channels: ContactChannel[]; country?: string }) {
   const t = useTranslations("contact");
   const tc = useTranslations("common");
   const locale = useLocale();
   const [open, setOpen] = useState(false);
   const [qr, setQr] = useState<string | null>(null);
 
-  const list = [{ channel: "webchat", value: "" } as ContactChannel, ...channels.filter((c) => c.channel !== "webchat")];
-  if (locale === "zh") list.sort((a, b) => (a.channel === "wechat" ? -1 : b.channel === "wechat" ? 1 : 0));
+  const list = orderChannels(channels, { country, locale });
 
   const act = (c: ContactChannel) => {
     if (c.channel === "webchat") window.$chatwoot?.toggle("open");

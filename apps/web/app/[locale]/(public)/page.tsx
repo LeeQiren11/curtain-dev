@@ -1,10 +1,18 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
 import { isSupabaseConfigured } from "@/lib/env.public";
 import { createClient } from "@/lib/supabase/server";
 import { asI18n, pick } from "@/lib/i18n/pick";
 import { Card } from "@/components/ui/Card";
+import { localeAlternates } from "@/lib/seo/alternates";
 import type { Locale } from "@/lib/i18n/config";
+
+// canonical 与 hreflang（A7）
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return { alternates: localeAlternates(locale) };
+}
 
 // 首页 — 任务 T07：接入 v_public_factories 图册与品类入口
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {

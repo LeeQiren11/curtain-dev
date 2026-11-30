@@ -27,4 +27,6 @@ export const LIMITS = {
   upload: { limit: 20, windowMs: 60_000 },
   chatIdentity: { limit: 30, windowMs: 60_000 },
   translate: { limit: 60, windowMs: 60_000 },
+  // 登录/注册/找回密码按邮箱计（14.4）。进程内计数，单实例有效；多实例以 Cloudflare 规则为准。
+  auth: { limit: 10, windowMs: 60_000 },
 } as const;

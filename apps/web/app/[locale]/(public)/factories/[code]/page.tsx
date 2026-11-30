@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
@@ -7,7 +8,18 @@ import { asI18n, pick } from "@/lib/i18n/pick";
 import { Card } from "@/components/ui/Card";
 import { PriceTag } from "@/components/ui/PriceTag";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { localeAlternates } from "@/lib/seo/alternates";
 import type { Locale } from "@/lib/i18n/config";
+
+// canonical 与 hreflang（A7）
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; code: string }>;
+}): Promise<Metadata> {
+  const { locale, code } = await params;
+  return { alternates: localeAlternates(locale, `/factories/${code}`) };
+}
 
 // 厂家主页 — 任务 T07：简介、产能、认证、产品图册；不显示联系方式（v_public_* 已保证不含）
 export default async function FactoryPage({ params }: { params: Promise<{ locale: string; code: string }> }) {

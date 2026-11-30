@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { requireArea } from "@/lib/auth/guard";
+import { requireStageAOpen } from "@/lib/stage/guard";
 import { asI18n } from "@/lib/i18n/pick";
 import type { Locale } from "@/lib/i18n/config";
 import { PaymentSection } from "./PaymentSection";
@@ -11,6 +12,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const { locale, id } = await params;
   const l = locale as Locale;
   setRequestLocale(locale);
+  requireStageAOpen(locale);
   await requireArea(l, "customer", "/orders");
   const t = await getTranslations("order");
   const tp = await getTranslations("payment");
