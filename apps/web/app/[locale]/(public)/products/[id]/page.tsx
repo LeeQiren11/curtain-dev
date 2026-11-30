@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
+import { isSupabaseConfigured } from "@/lib/env.public";
 import { createClient } from "@/lib/supabase/server";
 import { asI18n, pick } from "@/lib/i18n/pick";
 import { PriceTag } from "@/components/ui/PriceTag";
 import { localeAlternates } from "@/lib/seo/alternates";
 import { ProductSkuPicker } from "./ProductSkuPicker";
 import { AddToCartButton } from "./AddToCartButton";
+import { EmptyState } from "@/components/ui/EmptyState";
 import type { Locale } from "@/lib/i18n/config";
 
 // canonical 与 hreflang（A7）
@@ -28,6 +30,8 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   setRequestLocale(locale);
   const tcatalog = await getTranslations("catalog");
   const tc = await getTranslations("category");
+
+  if (!isSupabaseConfigured()) return <EmptyState title={tcatalog("unavailable")} />;
 
   const db = await createClient();
   const { data: sku } = await db.from("v_public_skus").select("*").eq("id", id).maybeSingle();

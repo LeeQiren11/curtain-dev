@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "@/lib/i18n/navigation";
+import { isSupabaseConfigured } from "@/lib/env.public";
 import { createClient } from "@/lib/supabase/server";
 import { LIMITS, rateLimit } from "@/lib/security/rate-limit";
 import { isRole, ROLE_HOME } from "./roles";
@@ -32,6 +33,8 @@ export async function signInAction(
   const password = String(formData.get("password") ?? "");
   if (!email || !password) return { error: "invalid_credentials" };
 
+  if (!isSupabaseConfigured()) return { error: "service_unavailable" };
+
   // 14.4：按邮箱限流，防止撞库
   if (!rateLimit(`auth:in:${email.toLowerCase()}`, LIMITS.auth.limit, LIMITS.auth.windowMs)) {
     return { error: "rate_limited" };
@@ -62,6 +65,8 @@ export async function signUpAction(
   if (password.length < 8) return { error: "password_too_short" };
   if (!email) return { error: "invalid_email" };
 
+  if (!isSupabaseConfigured()) return { error: "service_unavailable" };
+
   // 14.4：按邮箱限流，防止批量注册
   if (!rateLimit(`auth:up:${email.toLowerCase()}`, LIMITS.auth.limit, LIMITS.auth.windowMs)) {
     return { error: "rate_limited" };
@@ -91,6 +96,8 @@ export async function resetPasswordAction(
 ): Promise<AuthActionResult> {
   const email = String(formData.get("email") ?? "").trim();
   if (!email) return { error: "invalid_email" };
+
+  if (!isSupabaseConfigured()) return { error: "service_unavailable" };
 
   // 14.4：按邮箱限流，防止被当作邮件轰炸入口
   if (!rateLimit(`auth:reset:${email.toLowerCase()}`, LIMITS.auth.limit, LIMITS.auth.windowMs)) {

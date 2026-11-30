@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
+import { isSupabaseConfigured } from "@/lib/env.public";
 import { createClient } from "@/lib/supabase/server";
 import { asI18n, pick } from "@/lib/i18n/pick";
 import { Card } from "@/components/ui/Card";
@@ -21,11 +22,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const t = await getTranslations("home");
   const tc = await getTranslations("category");
 
-  const db = await createClient();
-  const { data: factories } = await db
-    .from("v_public_factories")
-    .select("id, code, name, intro, cover_url")
-    .limit(8);
+  const db = isSupabaseConfigured() ? await createClient() : null;
+  const factories = db
+    ? (await db.from("v_public_factories").select("id, code, name, intro, cover_url").limit(8)).data
+    : null;
 
   return (
     <div className="flex flex-col gap-12">

@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
+import { isSupabaseConfigured } from "@/lib/env.public";
 import { createClient } from "@/lib/supabase/server";
 import { asI18n, pick } from "@/lib/i18n/pick";
 import { Card } from "@/components/ui/Card";
 import { PriceTag } from "@/components/ui/PriceTag";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { localeAlternates } from "@/lib/seo/alternates";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -25,6 +27,8 @@ export default async function FactoryPage({ params }: { params: Promise<{ locale
   const l = locale as Locale;
   setRequestLocale(locale);
   const tcatalog = await getTranslations("catalog");
+
+  if (!isSupabaseConfigured()) return <EmptyState title={tcatalog("unavailable")} />;
 
   const db = await createClient();
   const { data: factory } = await db.from("v_public_factories").select("*").eq("code", code).maybeSingle();
