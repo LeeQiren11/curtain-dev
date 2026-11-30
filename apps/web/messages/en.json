@@ -269,6 +269,10 @@
     "releaseReady": "Ready to release"
   },
   "batch": {
+    "parcels": "Parcels",
+    "gpsTag": "GPS tag: {tag}",
+    "gpsPending": "GPS tag pending",
+    "milestones": "Shipment milestones",
     "status": {
       "packing": "Packing",
       "gps_attached": "GPS attached",

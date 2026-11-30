@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import { listCustomerShipmentMilestones } from "@/lib/sites-backend/shipment-tracking";
+import { getWarehouseShipmentBatch, listCustomerShipmentMilestones, listWarehouseShipmentBatches } from "@/lib/sites-backend/shipment-tracking";
 import { expect, it } from "vitest";
 
 it("requires paid and released dispatches, valid GPS and sequential shipment milestones", async () => {
@@ -39,6 +39,16 @@ it("requires paid and released dispatches, valid GPS and sequential shipment mil
         };
       },
     };
+    expect(await listWarehouseShipmentBatches(catalogDb, "staff")).toEqual({
+      batches: [{ id: "b", batch_no: "B", dest_country: "ID", status: "packing" }],
+      hasNext: false,
+    });
+    expect(await listWarehouseShipmentBatches(catalogDb, "staff", 2)).toEqual({ batches: [], hasNext: false });
+    expect(await listWarehouseShipmentBatches(catalogDb, "buyer")).toEqual({ batches: [], hasNext: false });
+    expect(await getWarehouseShipmentBatch(catalogDb, "buyer", "b")).toBeNull();
+    expect(await getWarehouseShipmentBatch(catalogDb, "staff", "missing")).toBeNull();
+    expect((await getWarehouseShipmentBatch(catalogDb, "staff", "b"))?.parcels)
+      .toEqual([{ label_no: "P", gps_tag: null }]);
     const milestones = (actor: string) => listCustomerShipmentMilestones(catalogDb, actor, "o");
     const change = (status: string) => db.prepare("UPDATE sites_shipment_batches SET status=? WHERE id='b'").run(status);
     expect(() => change("in_transit")).toThrow("shipment_transition_denied");
@@ -48,6 +58,10 @@ it("requires paid and released dispatches, valid GPS and sequential shipment mil
     change("export_customs");
     expect(await milestones("buyer")).toEqual([]);
     for (const status of ["in_transit","dest_customs","delivered"]) change(status);
+    const warehouseBatch = await getWarehouseShipmentBatch(catalogDb, "staff", "b");
+    expect(warehouseBatch?.parcels).toEqual([{ label_no: "P", gps_tag: "GPS-1" }]);
+    expect(warehouseBatch?.events.map((event) => event.status))
+      .toEqual(["gps_attached", "export_customs", "in_transit", "dest_customs", "delivered"]);
     const visible = await milestones("buyer");
     expect(visible.map((event) => event.status)).toEqual(["export_customs","in_transit","dest_customs","delivered"]);
     expect(Object.keys(visible[0] ?? {}).sort()).toEqual(["batch_no","created_at","label_no","status"]);

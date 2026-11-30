@@ -269,6 +269,10 @@
     "releaseReady": "可放行"
   },
   "batch": {
+    "parcels": "包裹",
+    "gpsTag": "GPS 贴片：{tag}",
+    "gpsPending": "待绑定 GPS 贴片",
+    "milestones": "出货节点",
     "status": {
       "packing": "装箱中",
       "gps_attached": "已贴 GPS",

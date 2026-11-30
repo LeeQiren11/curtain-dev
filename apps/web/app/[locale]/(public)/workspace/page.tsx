@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound, redirect } from "next/navigation";
 import { ROLES } from "@/lib/auth/roles";
+import { Link } from "@/lib/i18n/navigation";
 import { isLocale } from "@/lib/i18n/config";
 import { listManagedAccounts } from "@/lib/sites-backend/account-admin";
 import { currentSitesAccount, sitesSignOutPath } from "@/lib/sites-backend/identity";
@@ -25,6 +26,8 @@ export default async function WorkspacePage({ params, searchParams }: {
   if (session.status === "denied") redirect(`/${locale}/403`);
   const t = await getTranslations("workspace");
   const { account, db } = session;
+  const warehouseAccess = account.role === "warehouse" || account.role === "admin";
+  const pages = warehouseAccess ? await getTranslations("page") : null;
   const managed = account.role === "admin" ? await listManagedAccounts(db, account.userId) : [];
   const feedback = await searchParams;
   const action = saveRole.bind(null, locale);
@@ -34,6 +37,7 @@ export default async function WorkspacePage({ params, searchParams }: {
       <h1 className="text-2xl font-medium">{t(`role.${account.role}`)}</h1>
       <p>{account.email}</p>
       <a className="underline" href={sitesSignOutPath(locale)} target="_top">{t("signOut")}</a>
+      {pages && <Link className="block underline" href="/warehouse/batches">{pages("whBatches")}</Link>}
       {(account.role === "factory" || account.role === "warehouse") && (
         <DispatchQueue db={db} actor={account.userId} role={account.role} locale={locale} feedback={feedback.dispatch} />
       )}

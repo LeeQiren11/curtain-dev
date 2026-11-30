@@ -26,3 +26,53 @@ export async function listCustomerShipmentMilestones(
   }>();
   return results;
 }
+
+type ShipmentStatus = "packing" | "gps_attached" | "export_customs" | "in_transit" | "dest_customs" | "delivered";
+type ShipmentBatch = {
+  id: string;
+  batch_no: string;
+  dest_country: string;
+  status: ShipmentStatus;
+};
+
+const warehouseAccess = `EXISTS (
+  SELECT 1 FROM sites_accounts
+  WHERE user_id = ? AND is_active = 1 AND role IN ('warehouse', 'admin')
+)`;
+
+export async function listWarehouseShipmentBatches(db: CatalogDatabase, actorId: string, page = 1) {
+  const pageSize = 25;
+  const { results } = await db.prepare(`
+    SELECT id, batch_no, dest_country, status
+    FROM sites_shipment_batches
+    WHERE ${warehouseAccess}
+    ORDER BY created_at DESC, id DESC
+    LIMIT ? OFFSET ?
+  `).bind(actorId, pageSize + 1, (page - 1) * pageSize).all<ShipmentBatch>();
+  return { batches: results.slice(0, pageSize), hasNext: results.length > pageSize };
+}
+
+export async function getWarehouseShipmentBatch(db: CatalogDatabase, actorId: string, id: string) {
+  const batch = await db.prepare(`
+    SELECT id, batch_no, dest_country, status
+    FROM sites_shipment_batches
+    WHERE id = ? AND ${warehouseAccess}
+  `).bind(id, actorId).first<ShipmentBatch>();
+  if (!batch) return null;
+
+  const [parcels, events] = await Promise.all([
+    db.prepare(`
+      SELECT label_no, gps_tag
+      FROM sites_shipment_parcels
+      WHERE batch_id = ? AND ${warehouseAccess}
+      ORDER BY label_no
+    `).bind(id, actorId).all<{ label_no: string; gps_tag: string | null }>(),
+    db.prepare(`
+      SELECT id, status, created_at
+      FROM sites_shipment_events
+      WHERE batch_id = ? AND ${warehouseAccess}
+      ORDER BY id
+    `).bind(id, actorId).all<{ id: number; status: ShipmentStatus; created_at: string }>(),
+  ]);
+  return { batch, parcels: parcels.results, events: events.results };
+}

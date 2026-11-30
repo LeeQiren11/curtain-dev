@@ -269,6 +269,10 @@
     "releaseReady": "Có thể xuất"
   },
   "batch": {
+    "parcels": "Kiện hàng",
+    "gpsTag": "Thiết bị GPS: {tag}",
+    "gpsPending": "Chưa gắn thiết bị GPS",
+    "milestones": "Các mốc vận chuyển",
     "status": {
       "packing": "Đang đóng gói",
       "gps_attached": "Đã gắn GPS",

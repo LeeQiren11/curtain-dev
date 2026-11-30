@@ -269,6 +269,10 @@
     "releaseReady": "Siap dilepas"
   },
   "batch": {
+    "parcels": "Paket",
+    "gpsTag": "Tag GPS: {tag}",
+    "gpsPending": "Tag GPS belum dipasang",
+    "milestones": "Tahapan pengiriman",
     "status": {
       "packing": "Pengemasan",
       "gps_attached": "GPS terpasang",
