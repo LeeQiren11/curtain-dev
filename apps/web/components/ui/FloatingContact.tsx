@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Modal } from "./Modal";
 import { orderChannels, type ContactChannel } from "@/lib/contact/order";
+import { isChatwootConfigured } from "@/lib/env.public";
 
 export type { ContactChannel };
 
@@ -18,7 +19,10 @@ export function FloatingContact({ channels, country }: { channels: ContactChanne
   const [open, setOpen] = useState(false);
   const [qr, setQr] = useState<string | null>(null);
 
-  const list = orderChannels(channels, { country, locale });
+  // 网页聊天需要 Chatwoot；未配置时它是个点了没反应的按钮，因此整个悬浮入口不渲染
+  const chatwoot = isChatwootConfigured();
+  const list = chatwoot ? orderChannels(channels, { country, locale }) : orderChannels(channels, { country, locale }).filter((c) => c.channel !== "webchat");
+  if (list.length === 0) return null;
 
   const act = (c: ContactChannel) => {
     if (c.channel === "webchat") window.$chatwoot?.toggle("open");

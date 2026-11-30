@@ -10,3 +10,6 @@ export const publicEnv = {
 };
 
 export const isSupabaseConfigured = () => Boolean(publicEnv.supabaseUrl && publicEnv.supabaseAnonKey);
+
+/** Chatwoot 网页小组件是否可用。未配 URL 或 token 时不要在页面上露出“网页聊天”入口。 */
+export const isChatwootConfigured = () => Boolean(publicEnv.chatwootUrl && publicEnv.chatwootWebsiteToken);
