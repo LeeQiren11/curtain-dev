@@ -1,4 +1,15 @@
 {
+  "support": {
+    "title": "Hỗ trợ trực tuyến",
+    "signIn": "Đăng nhập để nhắn tin cho bộ phận hỗ trợ",
+    "failed": "Không gửi được tin nhắn. Hãy thử lại sau.",
+    "start": "Gửi tin nhắn đầu tiên bên dưới.",
+    "select": "Chọn cuộc trò chuyện khi có.",
+    "staff": "Hỗ trợ",
+    "customer": "Khách hàng",
+    "message": "Tin nhắn",
+    "send": "Gửi"
+  },
   "quotesSites": {
     "title": "Yêu cầu và báo giá",
     "signIn": "Đăng nhập để yêu cầu báo giá",

@@ -1,4 +1,15 @@
 {
+  "support": {
+    "title": "网页客服",
+    "signIn": "登录后联系网页客服",
+    "failed": "消息未发送，请稍后再试。",
+    "start": "在下方输入第一条消息。",
+    "select": "有新会话后可选择查看。",
+    "staff": "客服",
+    "customer": "客户",
+    "message": "消息",
+    "send": "发送"
+  },
   "quotesSites": {
     "title": "询价与报价单",
     "signIn": "登录后询价",

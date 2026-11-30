@@ -1,4 +1,15 @@
 {
+  "support": {
+    "title": "Layanan pelanggan",
+    "signIn": "Masuk untuk menghubungi layanan pelanggan",
+    "failed": "Pesan gagal terkirim. Coba lagi sebentar.",
+    "start": "Kirim pesan pertama di bawah ini.",
+    "select": "Pilih percakapan saat tersedia.",
+    "staff": "Layanan pelanggan",
+    "customer": "Pelanggan",
+    "message": "Pesan",
+    "send": "Kirim"
+  },
   "quotesSites": {
     "title": "Permintaan dan penawaran",
     "signIn": "Masuk untuk meminta penawaran",

@@ -3,12 +3,13 @@ import { DatabaseSync } from "node:sqlite";
 import { expect, it } from "vitest";
 import { attachCatalogMedia, listAdminCatalog, saveAdminSku } from "@/lib/sites-backend/catalog-admin";
 import { answerCatalogQuote, createCatalogQuote, listCatalogQuotes } from "@/lib/sites-backend/catalog-quotes";
+import { listSupportThreads, postSupportMessage, readSupportThread } from "@/lib/sites-backend/support";
 import { createCatalog } from "@/lib/sites-backend/catalog";
 
 it("filters published catalog items and returns only public fields", async () => {
   const sqlite = new DatabaseSync(":memory:");
   try {
-    for (const migration of ["001_accounts", "002_catalog", "003_account_admin", "010_catalog_pdf", "011_catalog_quotes"]) {
+    for (const migration of ["001_accounts", "002_catalog", "003_account_admin", "010_catalog_pdf", "011_catalog_quotes", "012_support_messages"]) {
       sqlite.exec(readFileSync(new URL(`../../../../drizzle/${migration}.sql`, import.meta.url), "utf8"));
     }
     sqlite.exec(`
@@ -73,6 +74,16 @@ it("filters published catalog items and returns only public fields", async () =>
     expect(await answerCatalogQuote(db, "staff", answer)).toEqual(quote);
     expect(await answerCatalogQuote(db, "staff", answer)).toBeNull();
     expect(await listCatalogQuotes(db, "buyer")).toMatchObject([{ amount: 120000, reply: "Terms" }]);
+    expect(await postSupportMessage(db, "buyer", "buyer", "ID", "Hello")).toBeTruthy();
+    expect(await postSupportMessage(db, "second", "buyer", "ID", "Wrong account")).toBeNull();
+    expect(await readSupportThread(db, "second", "buyer", "ID")).toEqual([]);
+    expect(await listSupportThreads(db, "cs")).toEqual([]);
+    expect(await postSupportMessage(db, "cs", "buyer", "ID", "Wrong market")).toBeNull();
+    expect(await listSupportThreads(db, "staff")).toHaveLength(1);
+    expect(await postSupportMessage(db, "staff", "buyer", "ID", "How can I help?")).toBeTruthy();
+    expect(await readSupportThread(db, "buyer", "buyer", "ID")).toMatchObject([
+      { body: "Hello", from_staff: 0 }, { body: "How can I help?", from_staff: 1 },
+    ]);
   } finally {
     sqlite.close();
   }

@@ -1,4 +1,15 @@
 {
+  "support": {
+    "title": "Customer support",
+    "signIn": "Sign in to message support",
+    "failed": "Message could not be sent. Try again in a moment.",
+    "start": "Send your first message below.",
+    "select": "Choose a conversation when one becomes available.",
+    "staff": "Support",
+    "customer": "Customer",
+    "message": "Message",
+    "send": "Send"
+  },
   "quotesSites": {
     "title": "Quotes",
     "signIn": "Sign in to request a quote",
