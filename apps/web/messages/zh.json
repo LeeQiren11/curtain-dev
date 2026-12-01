@@ -149,7 +149,7 @@
     "addRate": "新增汇率",
     "effectiveAt": "生效时间",
     "errors": {
-    "service_unavailable": "登录服务暂时不可用。",
+      "service_unavailable": "登录服务暂时不可用。",
       "invalid_markup": "加价率无效（需 ≥ 0）",
       "invalid_category": "品类无效",
       "invalid_quote": "币种无效（仅 CNY/VND/IDR）",
@@ -347,5 +347,59 @@
     "status": "状态",
     "total": "总额（USD）",
     "currencyLocal": "本币"
+  },
+  "factory": {
+    "unavailable": "服务暂不可用",
+    "loadFailed": "加载失败，请刷新重试",
+    "noFactory": "未找到本厂资料，请联系运营",
+    "productsTitle": "我的产品",
+    "productsHint": "提交后由运营审核，通过后才出现在公开图册。",
+    "noProducts": "还没有提交过产品",
+    "skuCount": "规格 {count} 条",
+    "newProduct": "新增产品",
+    "submitted": "已提交，等待审核",
+    "status": {
+      "draft": "草稿",
+      "pending_review": "待审核",
+      "published": "已发布",
+      "hidden": "已下架"
+    },
+    "category": "品类",
+    "name": "产品名称",
+    "description": "产品描述",
+    "cover": "封面图",
+    "uploadHint": "支持 JPG/PNG/WebP，单张不超过 10MB",
+    "uploading": "上传中…",
+    "skus": "规格",
+    "addSku": "添加规格",
+    "removeSku": "删除规格",
+    "skuCode": "规格编号",
+    "color": "颜色",
+    "moq": "起订量",
+    "priceCny": "出厂价（CNY）",
+    "width": "幅宽（cm）",
+    "weight": "克重（g/㎡）",
+    "leadTime": "货期（天）",
+    "submit": "提交审核",
+    "submitting": "提交中…",
+    "cancel": "取消",
+    "reviewHint": "提交后状态为「待审核」，工厂不能自行发布。",
+    "profileTitle": "厂家资料",
+    "profileHint": "修改后需运营审核；审核通过前，公开页面仍显示旧资料。",
+    "profileStatus": {
+      "pending_review": "待审核",
+      "approved": "已通过"
+    },
+    "intro": "厂家简介",
+    "capacity": "产能",
+    "certifications": "认证",
+    "certificationsHint": "用英文逗号分隔，例如 OEKO-TEX, GRS",
+    "profileSubmitted": "资料已提交，等待审核",
+    "lang": {
+      "zh": "中文",
+      "en": "英文",
+      "vi": "越南语",
+      "id": "印尼语"
+    }
   }
 }

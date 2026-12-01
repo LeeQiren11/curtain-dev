@@ -149,7 +149,7 @@
     "addRate": "Add rate",
     "effectiveAt": "Effective at",
     "errors": {
-    "service_unavailable": "Authentication is temporarily unavailable.",
+      "service_unavailable": "Authentication is temporarily unavailable.",
       "invalid_markup": "Invalid markup rate (must be ≥ 0)",
       "invalid_category": "Invalid category",
       "invalid_quote": "Invalid quote (CNY/VND/IDR only)",
@@ -347,5 +347,59 @@
     "status": "Status",
     "total": "Total (USD)",
     "currencyLocal": "Local currency"
+  },
+  "factory": {
+    "unavailable": "Service unavailable",
+    "loadFailed": "Failed to load. Refresh and try again.",
+    "noFactory": "No factory record found. Contact operations.",
+    "productsTitle": "My products",
+    "productsHint": "Products are reviewed by operations before they appear in the public catalog.",
+    "noProducts": "No products submitted yet",
+    "skuCount": "{count} SKUs",
+    "newProduct": "New product",
+    "submitted": "Submitted for review",
+    "status": {
+      "draft": "Draft",
+      "pending_review": "Pending review",
+      "published": "Published",
+      "hidden": "Hidden"
+    },
+    "category": "Category",
+    "name": "Product name",
+    "description": "Description",
+    "cover": "Cover image",
+    "uploadHint": "JPG/PNG/WebP, up to 10MB each",
+    "uploading": "Uploading…",
+    "skus": "SKUs",
+    "addSku": "Add SKU",
+    "removeSku": "Remove SKU",
+    "skuCode": "SKU code",
+    "color": "Colour",
+    "moq": "MOQ",
+    "priceCny": "Factory price (CNY)",
+    "width": "Width (cm)",
+    "weight": "Weight (g/㎡)",
+    "leadTime": "Lead time (days)",
+    "submit": "Submit for review",
+    "submitting": "Submitting…",
+    "cancel": "Cancel",
+    "reviewHint": "Submitted products go to pending review; factories cannot publish.",
+    "profileTitle": "Factory profile",
+    "profileHint": "Changes need review; the public page keeps the current version until approved.",
+    "profileStatus": {
+      "pending_review": "Pending review",
+      "approved": "Approved"
+    },
+    "intro": "Introduction",
+    "capacity": "Capacity",
+    "certifications": "Certifications",
+    "certificationsHint": "Comma separated, e.g. OEKO-TEX, GRS",
+    "profileSubmitted": "Profile submitted for review",
+    "lang": {
+      "zh": "Chinese",
+      "en": "English",
+      "vi": "Vietnamese",
+      "id": "Indonesian"
+    }
   }
 }

@@ -149,7 +149,7 @@
     "addRate": "Thêm tỷ giá",
     "effectiveAt": "Hiệu lực lúc",
     "errors": {
-    "service_unavailable": "Dịch vụ xác thực hiện tạm thời không khả dụng.",
+      "service_unavailable": "Dịch vụ xác thực hiện tạm thời không khả dụng.",
       "invalid_markup": "Tỷ lệ tăng giá không hợp lệ (phải ≥ 0)",
       "invalid_category": "Danh mục không hợp lệ",
       "invalid_quote": "Đồng tiền không hợp lệ (chỉ CNY/VND/IDR)",
@@ -347,5 +347,59 @@
     "status": "Trạng thái",
     "total": "Tổng (USD)",
     "currencyLocal": "Nội tệ"
+  },
+  "factory": {
+    "unavailable": "Dịch vụ tạm thời không khả dụng",
+    "loadFailed": "Tải thất bại. Vui lòng làm mới và thử lại.",
+    "noFactory": "Không tìm thấy hồ sơ nhà máy. Vui lòng liên hệ vận hành.",
+    "productsTitle": "Sản phẩm của tôi",
+    "productsHint": "Sản phẩm được vận hành duyệt trước khi hiển thị trong danh mục công khai.",
+    "noProducts": "Chưa gửi sản phẩm nào",
+    "skuCount": "{count} quy cách",
+    "newProduct": "Thêm sản phẩm",
+    "submitted": "Đã gửi, đang chờ duyệt",
+    "status": {
+      "draft": "Nháp",
+      "pending_review": "Chờ duyệt",
+      "published": "Đã đăng",
+      "hidden": "Đã ẩn"
+    },
+    "category": "Danh mục",
+    "name": "Tên sản phẩm",
+    "description": "Mô tả",
+    "cover": "Ảnh bìa",
+    "uploadHint": "JPG/PNG/WebP, tối đa 10MB mỗi ảnh",
+    "uploading": "Đang tải lên…",
+    "skus": "Quy cách",
+    "addSku": "Thêm quy cách",
+    "removeSku": "Xóa quy cách",
+    "skuCode": "Mã quy cách",
+    "color": "Màu",
+    "moq": "Số lượng tối thiểu",
+    "priceCny": "Giá xuất xưởng (CNY)",
+    "width": "Khổ rộng (cm)",
+    "weight": "Định lượng (g/㎡)",
+    "leadTime": "Thời gian giao (ngày)",
+    "submit": "Gửi duyệt",
+    "submitting": "Đang gửi…",
+    "cancel": "Hủy",
+    "reviewHint": "Sau khi gửi, trạng thái là “Chờ duyệt”; nhà máy không thể tự đăng.",
+    "profileTitle": "Hồ sơ nhà máy",
+    "profileHint": "Thay đổi cần được duyệt; trang công khai vẫn hiển thị bản cũ cho đến khi được duyệt.",
+    "profileStatus": {
+      "pending_review": "Chờ duyệt",
+      "approved": "Đã duyệt"
+    },
+    "intro": "Giới thiệu",
+    "capacity": "Năng lực sản xuất",
+    "certifications": "Chứng nhận",
+    "certificationsHint": "Phân tách bằng dấu phẩy, ví dụ OEKO-TEX, GRS",
+    "profileSubmitted": "Đã gửi hồ sơ, đang chờ duyệt",
+    "lang": {
+      "zh": "Tiếng Trung",
+      "en": "Tiếng Anh",
+      "vi": "Tiếng Việt",
+      "id": "Tiếng Indonesia"
+    }
   }
 }

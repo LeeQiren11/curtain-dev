@@ -149,7 +149,7 @@
     "addRate": "Tambah kurs",
     "effectiveAt": "Berlaku pada",
     "errors": {
-    "service_unavailable": "Layanan autentikasi untuk sementara tidak tersedia.",
+      "service_unavailable": "Layanan autentikasi untuk sementara tidak tersedia.",
       "invalid_markup": "Tingkat markup tidak valid (harus ≥ 0)",
       "invalid_category": "Kategori tidak valid",
       "invalid_quote": "Mata uang tidak valid (hanya CNY/VND/IDR)",
@@ -347,5 +347,59 @@
     "status": "Status",
     "total": "Total (USD)",
     "currencyLocal": "Mata uang lokal"
+  },
+  "factory": {
+    "unavailable": "Layanan tidak tersedia",
+    "loadFailed": "Gagal memuat. Muat ulang dan coba lagi.",
+    "noFactory": "Data pabrik tidak ditemukan. Hubungi operasional.",
+    "productsTitle": "Produk saya",
+    "productsHint": "Produk ditinjau operasional sebelum tampil di katalog publik.",
+    "noProducts": "Belum ada produk dikirim",
+    "skuCount": "{count} SKU",
+    "newProduct": "Tambah produk",
+    "submitted": "Terkirim, menunggu tinjauan",
+    "status": {
+      "draft": "Draf",
+      "pending_review": "Menunggu tinjauan",
+      "published": "Terbit",
+      "hidden": "Disembunyikan"
+    },
+    "category": "Kategori",
+    "name": "Nama produk",
+    "description": "Deskripsi",
+    "cover": "Gambar sampul",
+    "uploadHint": "JPG/PNG/WebP, maksimal 10MB per gambar",
+    "uploading": "Mengunggah…",
+    "skus": "SKU",
+    "addSku": "Tambah SKU",
+    "removeSku": "Hapus SKU",
+    "skuCode": "Kode SKU",
+    "color": "Warna",
+    "moq": "Pesanan minimum",
+    "priceCny": "Harga pabrik (CNY)",
+    "width": "Lebar (cm)",
+    "weight": "Berat (g/㎡)",
+    "leadTime": "Waktu produksi (hari)",
+    "submit": "Kirim untuk tinjauan",
+    "submitting": "Mengirim…",
+    "cancel": "Batal",
+    "reviewHint": "Setelah dikirim status menjadi “Menunggu tinjauan”; pabrik tidak dapat menerbitkan sendiri.",
+    "profileTitle": "Profil pabrik",
+    "profileHint": "Perubahan perlu ditinjau; halaman publik tetap memakai versi lama sampai disetujui.",
+    "profileStatus": {
+      "pending_review": "Menunggu tinjauan",
+      "approved": "Disetujui"
+    },
+    "intro": "Tentang pabrik",
+    "capacity": "Kapasitas",
+    "certifications": "Sertifikasi",
+    "certificationsHint": "Pisahkan dengan koma, mis. OEKO-TEX, GRS",
+    "profileSubmitted": "Profil terkirim, menunggu tinjauan",
+    "lang": {
+      "zh": "Mandarin",
+      "en": "Inggris",
+      "vi": "Vietnam",
+      "id": "Indonesia"
+    }
   }
 }
