@@ -1,8 +1,0 @@
-
-> curtain-platform@0.1.0 typecheck
-> npm run typecheck -w apps/web
-
-
-> web@0.1.0 typecheck
-> tsc --noEmit
-
