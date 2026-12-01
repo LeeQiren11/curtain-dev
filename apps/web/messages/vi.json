@@ -149,7 +149,7 @@
     "addRate": "Thêm tỷ giá",
     "effectiveAt": "Hiệu lực lúc",
     "errors": {
-    "service_unavailable": "Dịch vụ xác thực hiện tạm thời không khả dụng.",
+      "service_unavailable": "Dịch vụ xác thực hiện tạm thời không khả dụng.",
       "invalid_markup": "Tỷ lệ tăng giá không hợp lệ (phải ≥ 0)",
       "invalid_category": "Danh mục không hợp lệ",
       "invalid_quote": "Đồng tiền không hợp lệ (chỉ CNY/VND/IDR)",
@@ -347,5 +347,36 @@
     "status": "Trạng thái",
     "total": "Tổng (USD)",
     "currencyLocal": "Nội tệ"
+  },
+  "review": {
+    "title": "Hàng đợi duyệt",
+    "pendingProducts": "Sản phẩm chờ duyệt",
+    "noPending": "Không có sản phẩm chờ duyệt",
+    "pendingProfiles": "Hồ sơ nhà máy chờ duyệt",
+    "noPendingProfiles": "Không có hồ sơ chờ duyệt",
+    "allProducts": "Tất cả sản phẩm (50 gần nhất)",
+    "publish": "Đăng",
+    "hide": "Ẩn",
+    "approve": "Duyệt",
+    "reject": "Từ chối",
+    "rejectConfirm": "Xác nhận từ chối",
+    "rejectReason": "Lý do từ chối",
+    "reasonRequired": "Từ chối phải ghi lý do",
+    "productPublished": "Đã đăng và tính lại giá",
+    "productHidden": "Đã ẩn",
+    "profileApproved": "Hồ sơ đã duyệt",
+    "profileRejected": "Hồ sơ bị từ chối",
+    "unavailable": "Dịch vụ tạm thời không khả dụng",
+    "loadFailed": "Tải thất bại. Vui lòng làm mới và thử lại.",
+    "noProducts": "Chưa có sản phẩm",
+    "skuCode": "Mã quy cách",
+    "moq": "Số lượng tối thiểu",
+    "skus": "Quy cách",
+    "status": {
+      "draft": "Nháp",
+      "pending_review": "Chờ duyệt",
+      "published": "Đã đăng",
+      "hidden": "Đã ẩn"
+    }
   }
 }

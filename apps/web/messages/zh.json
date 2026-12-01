@@ -149,7 +149,7 @@
     "addRate": "新增汇率",
     "effectiveAt": "生效时间",
     "errors": {
-    "service_unavailable": "登录服务暂时不可用。",
+      "service_unavailable": "登录服务暂时不可用。",
       "invalid_markup": "加价率无效（需 ≥ 0）",
       "invalid_category": "品类无效",
       "invalid_quote": "币种无效（仅 CNY/VND/IDR）",
@@ -347,5 +347,36 @@
     "status": "状态",
     "total": "总额（USD）",
     "currencyLocal": "本币"
+  },
+  "review": {
+    "title": "审核队列",
+    "pendingProducts": "待审核产品",
+    "noPending": "没有待审核的产品",
+    "pendingProfiles": "待审核厂家资料",
+    "noPendingProfiles": "没有待审核的厂家资料",
+    "allProducts": "全部产品（最近 50 条）",
+    "publish": "发布",
+    "hide": "下架",
+    "approve": "通过",
+    "reject": "驳回",
+    "rejectConfirm": "确认驳回",
+    "rejectReason": "驳回原因",
+    "reasonRequired": "驳回必须填写原因",
+    "productPublished": "已发布，售价已重算",
+    "productHidden": "已下架",
+    "profileApproved": "资料已通过",
+    "profileRejected": "资料已驳回",
+    "unavailable": "服务暂不可用",
+    "loadFailed": "加载失败，请刷新重试",
+    "noProducts": "还没有产品",
+    "skuCode": "规格编号",
+    "moq": "起订量",
+    "skus": "规格",
+    "status": {
+      "draft": "草稿",
+      "pending_review": "待审核",
+      "published": "已发布",
+      "hidden": "已下架"
+    }
   }
 }
