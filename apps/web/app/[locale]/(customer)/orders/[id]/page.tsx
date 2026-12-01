@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
+import { isUsableAccount, type AccountRow } from "@/lib/payments/accounts";
 import { requireArea } from "@/lib/auth/guard";
 import { requireStageAOpen } from "@/lib/stage/guard";
 import { asI18n } from "@/lib/i18n/pick";
@@ -16,6 +17,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   await requireArea(l, "customer", "/orders");
   const t = await getTranslations("order");
   const tp = await getTranslations("payment");
+  const tship = await getTranslations("shipment");
 
   const db = await createClient();
   const { data: order } = await db
@@ -33,12 +35,20 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     .eq("order_id", id)
     .order("created_at");
 
-  // 收款账户（按订单国家，启用中）
-  const { data: accounts } = await db
+  // 收款账户（按订单国家，启用中，且必须是真实账户——占位账户不给客户看）
+  const { data: accountsRaw } = await db
     .from("payment_accounts")
-    .select("id, type, label, account_name, account_no, currency, details")
+    .select("id, type, label, account_name, account_no, currency, details, qr_image_url, country_code")
     .eq("country_code", order.country_code)
     .eq("is_active", true);
+  const accounts = (accountsRaw ?? []).filter((a) => isUsableAccount(a as unknown as AccountRow));
+
+  // 物流进度（人工登记，替代 GPS）
+  const { data: events } = await db
+    .from("shipment_events")
+    .select("node, occurred_at, note")
+    .eq("order_id", id)
+    .order("occurred_at", { ascending: true });
 
   // 余额单只在定金（首付款）确认后才展示给客户
   const showBalance = order.payment_state !== "unpaid" && order.payment_state !== "first_review";
@@ -53,6 +63,23 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         </p>
         <p className="text-sm tabular-nums">{tp(`state.${order.payment_state}`)}</p>
       </div>
+
+      {events && events.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <h2 className="border-b border-ink pb-2 text-lg font-medium">{tship("title")}</h2>
+          <ol className="flex flex-col gap-3 border-l border-gray-300 pl-4">
+            {events.map((e, i) => (
+              <li key={i} className="flex flex-col gap-0.5">
+                <span className="text-sm">{tship(`node.${e.node}`)}</span>
+                <span className="text-xs text-gray-500 tabular-nums">
+                  {new Date(e.occurred_at).toLocaleString()}
+                </span>
+                {e.note && <span className="text-xs text-gray-600">{e.note}</span>}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <PaymentSection
         payments={visiblePayments.map((p) => ({

@@ -1420,6 +1420,44 @@ export type Database = {
           },
         ]
       }
+      shipment_events: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: number
+          node: string
+          note: string | null
+          occurred_at: string
+          order_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: number
+          node: string
+          note?: string | null
+          occurred_at?: string
+          order_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: number
+          node?: string
+          note?: string | null
+          occurred_at?: string
+          order_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shipment_events_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sku_costs: {
         Row: {
           factory_price_cny: number
@@ -2063,6 +2101,15 @@ export type Database = {
       fn_admin_publish_product: {
         Args: { p_action: string; p_product_id: string }
         Returns: undefined
+      }
+      fn_add_shipment_event: {
+        Args: {
+          p_node: string
+          p_note?: string
+          p_occurred_at: string
+          p_order_id: string
+        }
+        Returns: number
       }
       fn_admin_review_profile: {
         Args: { p_approve: boolean; p_factory_id: string; p_reason?: string }
