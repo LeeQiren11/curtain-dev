@@ -76,7 +76,8 @@
     "adminUsers": "用户与角色",
     "adminAudit": "审计日志",
     "uiPreview": "组件预览",
-    "csShipments": "物流进度"
+    "csShipments": "物流进度",
+    "csOrders": "订单列表"
   },
   "home": {
     "headline": "来自认证工厂的面料，一站选材",
@@ -376,5 +377,17 @@
     "status": "状态",
     "total": "总额（USD）",
     "currencyLocal": "本币"
+  },
+  "csOrders": {
+    "title": "订单列表",
+    "unavailable": "服务暂不可用",
+    "loadFailed": "加载失败，请刷新重试",
+    "empty": "暂无订单",
+    "orderNo": "订单号",
+    "country": "国家",
+    "total": "总额",
+    "status": "订单状态",
+    "payment": "付款状态",
+    "createdAt": "下单时间"
   }
 }

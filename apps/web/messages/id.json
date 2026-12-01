@@ -76,7 +76,8 @@
     "adminUsers": "Pengguna & peran",
     "adminAudit": "Log audit",
     "uiPreview": "Pratinjau komponen",
-    "csShipments": "Progres pengiriman"
+    "csShipments": "Progres pengiriman",
+    "csOrders": "Daftar pesanan"
   },
   "home": {
     "headline": "Kain langsung dari pabrik terverifikasi",
@@ -376,5 +377,17 @@
     "status": "Status",
     "total": "Total (USD)",
     "currencyLocal": "Mata uang lokal"
+  },
+  "csOrders": {
+    "title": "Daftar pesanan",
+    "unavailable": "Layanan tidak tersedia",
+    "loadFailed": "Gagal memuat. Muat ulang dan coba lagi.",
+    "empty": "Belum ada pesanan",
+    "orderNo": "No. pesanan",
+    "country": "Negara",
+    "total": "Total",
+    "status": "Status pesanan",
+    "payment": "Pembayaran",
+    "createdAt": "Dibuat"
   }
 }

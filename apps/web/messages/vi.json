@@ -76,7 +76,8 @@
     "adminUsers": "Người dùng & vai trò",
     "adminAudit": "Nhật ký kiểm toán",
     "uiPreview": "Xem trước thành phần",
-    "csShipments": "Tiến độ vận chuyển"
+    "csShipments": "Tiến độ vận chuyển",
+    "csOrders": "Danh sách đơn"
   },
   "home": {
     "headline": "Vải trực tiếp từ các nhà máy đã xác minh",
@@ -376,5 +377,17 @@
     "status": "Trạng thái",
     "total": "Tổng (USD)",
     "currencyLocal": "Nội tệ"
+  },
+  "csOrders": {
+    "title": "Danh sách đơn hàng",
+    "unavailable": "Dịch vụ tạm thời không khả dụng",
+    "loadFailed": "Tải thất bại. Vui lòng làm mới và thử lại.",
+    "empty": "Chưa có đơn hàng",
+    "orderNo": "Mã đơn",
+    "country": "Quốc gia",
+    "total": "Tổng",
+    "status": "Trạng thái đơn",
+    "payment": "Thanh toán",
+    "createdAt": "Thời điểm đặt"
   }
 }

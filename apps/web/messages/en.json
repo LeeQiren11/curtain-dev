@@ -76,7 +76,8 @@
     "adminUsers": "Users & roles",
     "adminAudit": "Audit log",
     "uiPreview": "Component preview",
-    "csShipments": "Shipment progress"
+    "csShipments": "Shipment progress",
+    "csOrders": "Orders"
   },
   "home": {
     "headline": "Fabrics straight from verified factories",
@@ -376,5 +377,17 @@
     "status": "Status",
     "total": "Total (USD)",
     "currencyLocal": "Local currency"
+  },
+  "csOrders": {
+    "title": "Orders",
+    "unavailable": "Service unavailable",
+    "loadFailed": "Failed to load. Refresh and try again.",
+    "empty": "No orders yet",
+    "orderNo": "Order no.",
+    "country": "Country",
+    "total": "Total",
+    "status": "Order status",
+    "payment": "Payment",
+    "createdAt": "Created"
   }
 }

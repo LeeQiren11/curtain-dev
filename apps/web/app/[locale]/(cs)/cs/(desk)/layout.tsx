@@ -6,6 +6,7 @@ import type { Locale } from "@/lib/i18n/config";
 
 const NAV = [
   { href: "/cs/inbox", titleKey: "csInbox" },
+  { href: "/cs/orders", titleKey: "csOrders" },
   { href: "/cs/quotes", titleKey: "csQuotes" },
   { href: "/cs/orders/new", titleKey: "csNewOrder" },
   { href: "/cs/shipments", titleKey: "csShipments" },
