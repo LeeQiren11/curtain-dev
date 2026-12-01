@@ -266,6 +266,25 @@
       "signal_abnormal": "Sinyal tidak normal"
     }
   },
+  "dispatch": {
+    "unavailable": "Layanan tidak tersedia",
+    "loadFailed": "Gagal memuat. Muat ulang dan coba lagi.",
+    "empty": "Belum ada surat jalan",
+    "dueDate": "Tenggat",
+    "expectedArrival": "Perkiraan tiba",
+    "carrier": "Ekspedisi",
+    "trackingNo": "No. resi",
+    "items": "Rincian barang",
+    "sku": "SKU",
+    "qty": "Jumlah",
+    "factoryPrice": "Harga pabrik",
+    "total": "Total",
+    "accept": "Terima",
+    "start": "Mulai produksi",
+    "ship": "Kirim ke gudang",
+    "shipConfirm": "Konfirmasi pengiriman",
+    "done": "Tersimpan"
+  },
   "contact": {
     "open": "Hubungi kami",
     "webchat": "Chat langsung",

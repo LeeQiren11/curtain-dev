@@ -266,6 +266,25 @@
       "signal_abnormal": "Signal abnormal"
     }
   },
+  "dispatch": {
+    "unavailable": "Service unavailable",
+    "loadFailed": "Failed to load. Refresh and try again.",
+    "empty": "No dispatch orders yet",
+    "dueDate": "Due date",
+    "expectedArrival": "Expected arrival",
+    "carrier": "Carrier",
+    "trackingNo": "Tracking no.",
+    "items": "Items",
+    "sku": "SKU",
+    "qty": "Qty",
+    "factoryPrice": "Factory price",
+    "total": "Total",
+    "accept": "Accept",
+    "start": "Start production",
+    "ship": "Ship to warehouse",
+    "shipConfirm": "Confirm shipment",
+    "done": "Updated"
+  },
   "contact": {
     "open": "Contact us",
     "webchat": "Live chat",

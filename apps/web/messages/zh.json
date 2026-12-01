@@ -266,6 +266,25 @@
       "signal_abnormal": "信号异常"
     }
   },
+  "dispatch": {
+    "unavailable": "服务暂不可用",
+    "loadFailed": "加载失败，请刷新重试",
+    "empty": "暂无备货单",
+    "dueDate": "交期",
+    "expectedArrival": "预计到仓",
+    "carrier": "承运商",
+    "trackingNo": "运单号",
+    "items": "物料明细",
+    "sku": "规格",
+    "qty": "数量",
+    "factoryPrice": "出厂价",
+    "total": "合计",
+    "accept": "接单",
+    "start": "开始生产",
+    "ship": "发往仓库",
+    "shipConfirm": "确认发货",
+    "done": "已更新"
+  },
   "contact": {
     "open": "联系我们",
     "webchat": "网页聊天",

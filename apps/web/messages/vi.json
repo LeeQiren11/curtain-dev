@@ -266,6 +266,25 @@
       "signal_abnormal": "Tín hiệu bất thường"
     }
   },
+  "dispatch": {
+    "unavailable": "Dịch vụ tạm thời không khả dụng",
+    "loadFailed": "Tải thất bại. Vui lòng làm mới và thử lại.",
+    "empty": "Chưa có lệnh giao hàng",
+    "dueDate": "Hạn giao",
+    "expectedArrival": "Dự kiến đến kho",
+    "carrier": "Đơn vị vận chuyển",
+    "trackingNo": "Số vận đơn",
+    "items": "Chi tiết hàng hóa",
+    "sku": "Quy cách",
+    "qty": "Số lượng",
+    "factoryPrice": "Giá xuất xưởng",
+    "total": "Tổng",
+    "accept": "Nhận đơn",
+    "start": "Bắt đầu sản xuất",
+    "ship": "Gửi về kho",
+    "shipConfirm": "Xác nhận gửi hàng",
+    "done": "Đã cập nhật"
+  },
   "contact": {
     "open": "Liên hệ",
     "webchat": "Trò chuyện trực tuyến",
