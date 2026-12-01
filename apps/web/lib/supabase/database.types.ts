@@ -302,6 +302,36 @@ export type Database = {
           },
         ]
       }
+      customer_addresses: {
+        Row: {
+          consignee: Json
+          created_at: string
+          created_by: string | null
+          customer_id: string
+          id: string
+          is_default: boolean
+          label: string | null
+        }
+        Insert: {
+          consignee: Json
+          created_at?: string
+          created_by?: string | null
+          customer_id: string
+          id?: string
+          is_default?: boolean
+          label?: string | null
+        }
+        Update: {
+          consignee?: Json
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string
+          id?: string
+          is_default?: boolean
+          label?: string | null
+        }
+        Relationships: []
+      }
       customs_events: {
         Row: {
           batch_id: string
@@ -2129,6 +2159,43 @@ export type Database = {
           p_country: string
           p_customer_id?: string
           p_plan: Database["public"]["Enums"]["payment_plan"]
+        }
+        Returns: string
+      }
+      fn_cs_search_customers: {
+        Args: { p_query: string }
+        Returns: {
+          id: string
+          full_name: string
+          company: string
+          phone: string
+          country_code: string
+          order_count: number
+          total_usd: number
+          total_meters: number
+        }[]
+      }
+      fn_cs_search_skus: {
+        Args: { p_query: string }
+        Returns: {
+          sku_id: string
+          sku_code: string
+          product_name: string
+          unit: string
+          moq: number
+          sell_price_usd: number
+        }[]
+      }
+      fn_customer_360: {
+        Args: { p_customer_id: string }
+        Returns: Json
+      }
+      fn_save_customer_address: {
+        Args: {
+          p_consignee: Json
+          p_customer_id: string
+          p_is_default?: boolean
+          p_label?: string
         }
         Returns: string
       }
