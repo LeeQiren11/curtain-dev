@@ -401,5 +401,36 @@
       "vi": "Vietnam",
       "id": "Indonesia"
     }
+  },
+  "review": {
+    "title": "Antrean tinjauan",
+    "pendingProducts": "Produk menunggu tinjauan",
+    "noPending": "Tidak ada produk menunggu",
+    "pendingProfiles": "Profil pabrik menunggu tinjauan",
+    "noPendingProfiles": "Tidak ada profil menunggu",
+    "allProducts": "Semua produk (50 terbaru)",
+    "publish": "Terbitkan",
+    "hide": "Sembunyikan",
+    "approve": "Setujui",
+    "reject": "Tolak",
+    "rejectConfirm": "Konfirmasi penolakan",
+    "rejectReason": "Alasan penolakan",
+    "reasonRequired": "Alasan wajib diisi untuk menolak",
+    "productPublished": "Terbit dan harga dihitung ulang",
+    "productHidden": "Disembunyikan",
+    "profileApproved": "Profil disetujui",
+    "profileRejected": "Profil ditolak",
+    "unavailable": "Layanan tidak tersedia",
+    "loadFailed": "Gagal memuat. Muat ulang dan coba lagi.",
+    "noProducts": "Belum ada produk",
+    "skuCode": "Kode SKU",
+    "moq": "Pesanan minimum",
+    "skus": "SKU",
+    "status": {
+      "draft": "Draf",
+      "pending_review": "Menunggu tinjauan",
+      "published": "Terbit",
+      "hidden": "Disembunyikan"
+    }
   }
 }

@@ -401,5 +401,36 @@
       "vi": "Vietnamese",
       "id": "Indonesian"
     }
+  },
+  "review": {
+    "title": "Review queue",
+    "pendingProducts": "Products awaiting review",
+    "noPending": "Nothing awaiting review",
+    "pendingProfiles": "Factory profiles awaiting review",
+    "noPendingProfiles": "No profiles awaiting review",
+    "allProducts": "All products (latest 50)",
+    "publish": "Publish",
+    "hide": "Hide",
+    "approve": "Approve",
+    "reject": "Reject",
+    "rejectConfirm": "Confirm rejection",
+    "rejectReason": "Rejection reason",
+    "reasonRequired": "A reason is required to reject",
+    "productPublished": "Published and prices recomputed",
+    "productHidden": "Hidden",
+    "profileApproved": "Profile approved",
+    "profileRejected": "Profile rejected",
+    "unavailable": "Service unavailable",
+    "loadFailed": "Failed to load. Refresh and try again.",
+    "noProducts": "No products yet",
+    "skuCode": "SKU code",
+    "moq": "MOQ",
+    "skus": "SKUs",
+    "status": {
+      "draft": "Draft",
+      "pending_review": "Pending review",
+      "published": "Published",
+      "hidden": "Hidden"
+    }
   }
 }
