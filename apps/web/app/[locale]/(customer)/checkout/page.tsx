@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { requireArea } from "@/lib/auth/guard";
 import { requireStageAOpen } from "@/lib/stage/guard";
+import { usableCountries, type AccountRow } from "@/lib/payments/accounts";
 import type { Locale } from "@/lib/i18n/config";
 import { CheckoutClient } from "./CheckoutClient";
 
@@ -18,5 +19,19 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   // 已开放国家（用于国家选择）
   const { data: countries } = await db.from("countries").select("code, currency").eq("enabled", true).order("sort");
 
-  return <CheckoutClient countries={(countries ?? []).map((c) => ({ code: c.code, currency: c.currency }))} />;
+  // 只有"真能收钱"的国家才允许下单：占位账户（PLACEHOLDER / 纯零账号）一律排除，
+  // 否则客户会拿到一个假账号去打款。真实账户导入后自动放行，不需要改代码。
+  const { data: accounts } = await db
+    .from("payment_accounts")
+    .select("country_code, type, account_name, account_no, qr_image_url, details")
+    .eq("is_active", true);
+  const payable = usableCountries((accounts ?? []) as unknown as AccountRow[]);
+
+  return (
+    <CheckoutClient
+      countries={(countries ?? [])
+        .filter((c) => payable.has(c.code))
+        .map((c) => ({ code: c.code, currency: c.currency }))}
+    />
+  );
 }

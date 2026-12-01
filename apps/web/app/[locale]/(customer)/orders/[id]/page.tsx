@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
+import { isUsableAccount, type AccountRow } from "@/lib/payments/accounts";
 import { requireArea } from "@/lib/auth/guard";
 import { requireStageAOpen } from "@/lib/stage/guard";
 import { asI18n } from "@/lib/i18n/pick";
@@ -33,12 +34,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     .eq("order_id", id)
     .order("created_at");
 
-  // 收款账户（按订单国家，启用中）
-  const { data: accounts } = await db
+  // 收款账户（按订单国家，启用中，且必须是真实账户——占位账户不给客户看）
+  const { data: accountsRaw } = await db
     .from("payment_accounts")
-    .select("id, type, label, account_name, account_no, currency, details")
+    .select("id, type, label, account_name, account_no, currency, details, qr_image_url, country_code")
     .eq("country_code", order.country_code)
     .eq("is_active", true);
+  const accounts = (accountsRaw ?? []).filter((a) => isUsableAccount(a as unknown as AccountRow));
 
   // 余额单只在定金（首付款）确认后才展示给客户
   const showBalance = order.payment_state !== "unpaid" && order.payment_state !== "first_review";
