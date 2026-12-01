@@ -24,6 +24,11 @@ const schema = z.object({
   GPS_PROVIDER: z.enum(["mock", "tive"]).default("mock"),
   GPS_API_KEY: z.string().optional(),
   GPS_WEBHOOK_SECRET: z.string().optional(),
+  // 电子面单（聚合平台）。凭证由快递100 后台下发，先留空，开通后填入即可生效。
+  LABEL_PROVIDER: z.enum(["mock", "kuaidi100"]).default("mock"),
+  KUAIDI100_KEY: z.string().optional(),
+  KUAIDI100_CUSTOMER: z.string().optional(),
+  KUAIDI100_SECRET: z.string().optional(),
   CRON_SECRET: z.string().optional(),
   PAYMENT_WEBHOOK_SECRET: z.string().optional(),
   CS_SIDEBAR_SIGNING_SECRET: z.string().optional(),
