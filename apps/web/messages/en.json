@@ -75,7 +75,8 @@
     "adminCountries": "Countries & languages",
     "adminUsers": "Users & roles",
     "adminAudit": "Audit log",
-    "uiPreview": "Component preview"
+    "uiPreview": "Component preview",
+    "csShipments": "Shipment progress"
   },
   "home": {
     "headline": "Fabrics straight from verified factories",
@@ -149,7 +150,7 @@
     "addRate": "Add rate",
     "effectiveAt": "Effective at",
     "errors": {
-    "service_unavailable": "Authentication is temporarily unavailable.",
+      "service_unavailable": "Authentication is temporarily unavailable.",
       "invalid_markup": "Invalid markup rate (must be ≥ 0)",
       "invalid_category": "Invalid category",
       "invalid_quote": "Invalid quote (CNY/VND/IDR only)",
@@ -264,6 +265,34 @@
     "notice": "Signal inside sea containers is weak. Updates depend on signal and reporting frequency, so gaps in the track are normal and do not mean a problem with your goods.",
     "tagStatus": {
       "signal_abnormal": "Signal abnormal"
+    }
+  },
+  "shipment": {
+    "title": "Shipment progress",
+    "hint": "Record milestones with the actual time. Customers see this timeline on their order page.",
+    "unavailable": "Service unavailable",
+    "loadFailed": "Failed to load. Refresh and try again.",
+    "noOrders": "No orders yet",
+    "noEvents": "No milestones yet",
+    "notStarted": "Not started",
+    "nodeLabel": "Milestone",
+    "occurredAt": "Occurred at",
+    "note": "Note (optional)",
+    "add": "Record",
+    "adding": "Recording…",
+    "added": "Recorded",
+    "node": {
+      "preparing": "Preparing goods",
+      "packing": "Packing",
+      "dispatched_cn": "Dispatched in China",
+      "export_customs": "Export customs",
+      "loading": "Container loading",
+      "departed": "Departed port",
+      "in_transit": "In transit",
+      "arrived": "Arrived at port",
+      "dest_customs": "Destination customs",
+      "out_for_delivery": "Out for delivery",
+      "delivered": "Delivered"
     }
   },
   "contact": {

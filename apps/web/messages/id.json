@@ -75,7 +75,8 @@
     "adminCountries": "Negara & bahasa",
     "adminUsers": "Pengguna & peran",
     "adminAudit": "Log audit",
-    "uiPreview": "Pratinjau komponen"
+    "uiPreview": "Pratinjau komponen",
+    "csShipments": "Progres pengiriman"
   },
   "home": {
     "headline": "Kain langsung dari pabrik terverifikasi",
@@ -149,7 +150,7 @@
     "addRate": "Tambah kurs",
     "effectiveAt": "Berlaku pada",
     "errors": {
-    "service_unavailable": "Layanan autentikasi untuk sementara tidak tersedia.",
+      "service_unavailable": "Layanan autentikasi untuk sementara tidak tersedia.",
       "invalid_markup": "Tingkat markup tidak valid (harus ≥ 0)",
       "invalid_category": "Kategori tidak valid",
       "invalid_quote": "Mata uang tidak valid (hanya CNY/VND/IDR)",
@@ -264,6 +265,34 @@
     "notice": "Sinyal di dalam kontainer laut lemah. Pembaruan lokasi bergantung pada sinyal dan frekuensi laporan, jadi jeda panjang pada rute itu normal dan tidak berarti ada masalah dengan barang Anda.",
     "tagStatus": {
       "signal_abnormal": "Sinyal tidak normal"
+    }
+  },
+  "shipment": {
+    "title": "Progres pengiriman",
+    "hint": "Catat tonggak dengan waktu sebenarnya. Pelanggan melihat linimasa ini di halaman pesanan.",
+    "unavailable": "Layanan tidak tersedia",
+    "loadFailed": "Gagal memuat. Muat ulang dan coba lagi.",
+    "noOrders": "Belum ada pesanan",
+    "noEvents": "Belum ada tonggak",
+    "notStarted": "Belum dimulai",
+    "nodeLabel": "Tonggak",
+    "occurredAt": "Waktu kejadian",
+    "note": "Catatan (opsional)",
+    "add": "Catat",
+    "adding": "Mencatat…",
+    "added": "Tercatat",
+    "node": {
+      "preparing": "Menyiapkan barang",
+      "packing": "Mengemas",
+      "dispatched_cn": "Dikirim dari Tiongkok",
+      "export_customs": "Bea cukai ekspor",
+      "loading": "Muat kontainer",
+      "departed": "Berangkat dari pelabuhan",
+      "in_transit": "Dalam perjalanan laut",
+      "arrived": "Tiba di pelabuhan",
+      "dest_customs": "Bea cukai tujuan",
+      "out_for_delivery": "Sedang dikirim",
+      "delivered": "Terkirim"
     }
   },
   "contact": {

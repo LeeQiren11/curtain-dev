@@ -17,6 +17,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   await requireArea(l, "customer", "/orders");
   const t = await getTranslations("order");
   const tp = await getTranslations("payment");
+  const tship = await getTranslations("shipment");
 
   const db = await createClient();
   const { data: order } = await db
@@ -42,6 +43,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     .eq("is_active", true);
   const accounts = (accountsRaw ?? []).filter((a) => isUsableAccount(a as unknown as AccountRow));
 
+  // 物流进度（人工登记，替代 GPS）
+  const { data: events } = await db
+    .from("shipment_events")
+    .select("node, occurred_at, note")
+    .eq("order_id", id)
+    .order("occurred_at", { ascending: true });
+
   // 余额单只在定金（首付款）确认后才展示给客户
   const showBalance = order.payment_state !== "unpaid" && order.payment_state !== "first_review";
   const visiblePayments = (payments ?? []).filter((p) => p.kind !== "balance" || showBalance);
@@ -55,6 +63,23 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         </p>
         <p className="text-sm tabular-nums">{tp(`state.${order.payment_state}`)}</p>
       </div>
+
+      {events && events.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <h2 className="border-b border-ink pb-2 text-lg font-medium">{tship("title")}</h2>
+          <ol className="flex flex-col gap-3 border-l border-gray-300 pl-4">
+            {events.map((e, i) => (
+              <li key={i} className="flex flex-col gap-0.5">
+                <span className="text-sm">{tship(`node.${e.node}`)}</span>
+                <span className="text-xs text-gray-500 tabular-nums">
+                  {new Date(e.occurred_at).toLocaleString()}
+                </span>
+                {e.note && <span className="text-xs text-gray-600">{e.note}</span>}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <PaymentSection
         payments={visiblePayments.map((p) => ({

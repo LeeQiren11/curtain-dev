@@ -8,6 +8,7 @@ const NAV = [
   { href: "/cs/inbox", titleKey: "csInbox" },
   { href: "/cs/quotes", titleKey: "csQuotes" },
   { href: "/cs/orders/new", titleKey: "csNewOrder" },
+  { href: "/cs/shipments", titleKey: "csShipments" },
 ];
 
 /** cs 端：进入任何页面前先校验角色（T04）。数据隔离仍以 RLS 为准。 */

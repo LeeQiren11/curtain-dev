@@ -75,7 +75,8 @@
     "adminCountries": "国家与语言",
     "adminUsers": "用户与角色",
     "adminAudit": "审计日志",
-    "uiPreview": "组件预览"
+    "uiPreview": "组件预览",
+    "csShipments": "物流进度"
   },
   "home": {
     "headline": "来自认证工厂的面料，一站选材",
@@ -149,7 +150,7 @@
     "addRate": "新增汇率",
     "effectiveAt": "生效时间",
     "errors": {
-    "service_unavailable": "登录服务暂时不可用。",
+      "service_unavailable": "登录服务暂时不可用。",
       "invalid_markup": "加价率无效（需 ≥ 0）",
       "invalid_category": "品类无效",
       "invalid_quote": "币种无效（仅 CNY/VND/IDR）",
@@ -264,6 +265,34 @@
     "notice": "海运柜内信号弱，位置更新取决于信号和上报频率，轨迹可能出现较长间隔，这不代表货物异常。",
     "tagStatus": {
       "signal_abnormal": "信号异常"
+    }
+  },
+  "shipment": {
+    "title": "物流进度登记",
+    "hint": "按实际发生时间登记节点。客户在订单页看到的就是这里的时间线。",
+    "unavailable": "服务暂不可用",
+    "loadFailed": "加载失败，请刷新重试",
+    "noOrders": "暂无订单",
+    "noEvents": "尚未登记进度",
+    "notStarted": "未开始",
+    "nodeLabel": "节点",
+    "occurredAt": "发生时间",
+    "note": "说明（可选）",
+    "add": "登记",
+    "adding": "登记中…",
+    "added": "已登记",
+    "node": {
+      "preparing": "备货中",
+      "packing": "打包中",
+      "dispatched_cn": "中国段已发货",
+      "export_customs": "出口报关",
+      "loading": "装柜",
+      "departed": "离港",
+      "in_transit": "海运中",
+      "arrived": "到港",
+      "dest_customs": "目的港清关",
+      "out_for_delivery": "派送中",
+      "delivered": "已签收"
     }
   },
   "contact": {

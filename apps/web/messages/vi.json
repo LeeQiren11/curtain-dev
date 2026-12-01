@@ -75,7 +75,8 @@
     "adminCountries": "Quốc gia & ngôn ngữ",
     "adminUsers": "Người dùng & vai trò",
     "adminAudit": "Nhật ký kiểm toán",
-    "uiPreview": "Xem trước thành phần"
+    "uiPreview": "Xem trước thành phần",
+    "csShipments": "Tiến độ vận chuyển"
   },
   "home": {
     "headline": "Vải trực tiếp từ các nhà máy đã xác minh",
@@ -149,7 +150,7 @@
     "addRate": "Thêm tỷ giá",
     "effectiveAt": "Hiệu lực lúc",
     "errors": {
-    "service_unavailable": "Dịch vụ xác thực hiện tạm thời không khả dụng.",
+      "service_unavailable": "Dịch vụ xác thực hiện tạm thời không khả dụng.",
       "invalid_markup": "Tỷ lệ tăng giá không hợp lệ (phải ≥ 0)",
       "invalid_category": "Danh mục không hợp lệ",
       "invalid_quote": "Đồng tiền không hợp lệ (chỉ CNY/VND/IDR)",
@@ -264,6 +265,34 @@
     "notice": "Tín hiệu trong container đường biển yếu. Việc cập nhật vị trí phụ thuộc vào tín hiệu và tần suất báo cáo, nên hành trình có thể bị gián đoạn lâu — điều này không có nghĩa hàng hóa gặp sự cố.",
     "tagStatus": {
       "signal_abnormal": "Tín hiệu bất thường"
+    }
+  },
+  "shipment": {
+    "title": "Tiến độ vận chuyển",
+    "hint": "Ghi nhận mốc theo thời gian thực tế. Khách hàng thấy dòng thời gian này ở trang đơn hàng.",
+    "unavailable": "Dịch vụ tạm thời không khả dụng",
+    "loadFailed": "Tải thất bại. Vui lòng làm mới và thử lại.",
+    "noOrders": "Chưa có đơn hàng",
+    "noEvents": "Chưa có mốc nào",
+    "notStarted": "Chưa bắt đầu",
+    "nodeLabel": "Mốc",
+    "occurredAt": "Thời điểm",
+    "note": "Ghi chú (không bắt buộc)",
+    "add": "Ghi nhận",
+    "adding": "Đang ghi…",
+    "added": "Đã ghi nhận",
+    "node": {
+      "preparing": "Đang chuẩn bị hàng",
+      "packing": "Đang đóng gói",
+      "dispatched_cn": "Đã gửi hàng tại Trung Quốc",
+      "export_customs": "Thông quan xuất khẩu",
+      "loading": "Đóng container",
+      "departed": "Rời cảng",
+      "in_transit": "Đang trên biển",
+      "arrived": "Đến cảng",
+      "dest_customs": "Thông quan nhập khẩu",
+      "out_for_delivery": "Đang giao hàng",
+      "delivered": "Đã giao"
     }
   },
   "contact": {
