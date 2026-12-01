@@ -21,9 +21,13 @@ const schema = z.object({
   DEEPSEEK_API_KEY: z.string().optional(),
   TRANSLATE_DAILY_LIMIT: z.coerce.number().int().positive().optional(),
   // 开发环境未填时用 mock；生产环境必须显式填写（A2，见 env.rules.ts）
-  GPS_PROVIDER: z.enum(["mock", "tive"]).default("mock"),
+  GPS_PROVIDER: z.enum(["mock", "tive", "kuaihuoyun"]).default("mock"),
   GPS_API_KEY: z.string().optional(),
   GPS_WEBHOOK_SECRET: z.string().optional(),
+  // 快货运 Open Api（13.1）。appid + secret 由对方销售/实施开通后下发，不写进仓库。
+  KHY_APPID: z.string().optional(),
+  KHY_SECRET: z.string().optional(),
+  KHY_BASE_URL: z.string().url().optional(),
   CRON_SECRET: z.string().optional(),
   PAYMENT_WEBHOOK_SECRET: z.string().optional(),
   CS_SIDEBAR_SIGNING_SECRET: z.string().optional(),
