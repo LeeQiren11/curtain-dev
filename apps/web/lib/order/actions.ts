@@ -49,7 +49,7 @@ export async function checkoutAction(
   if (error) {
     // fn_create_order 的异常消息即错误码（如 moq_not_met、country_not_open、qty_invalid）
     const msg = error.message.toLowerCase();
-    const code = msg.includes("moq") ? "moq_not_met" : msg.includes("country") ? "country_not_open" : msg.includes("qty") ? "qty_invalid" : msg.includes("cart") ? "cart_empty" : "invalid_order";
+    const code = msg.includes("country_no_payment_account") ? "country_no_payment_account" : msg.includes("moq") ? "moq_not_met" : msg.includes("country") ? "country_not_open" : msg.includes("qty") ? "qty_invalid" : msg.includes("cart") ? "cart_empty" : "invalid_order";
     return { ok: false, error: code };
   }
 

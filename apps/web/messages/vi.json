@@ -345,7 +345,8 @@
     "upload_too_large": "Tệp lớn hơn 10 MB.",
     "upload_type_not_allowed": "Chỉ chấp nhận tệp JPG, PNG, WebP hoặc PDF.",
     "proof_duplicate": "Chứng từ thanh toán này đã được sử dụng.",
-    "rate_limited": "Quá nhiều yêu cầu. Vui lòng đợi một chút."
+    "rate_limited": "Quá nhiều yêu cầu. Vui lòng đợi một chút.",
+    "country_no_payment_account": "Khu vực này tạm thời chưa mở đặt hàng. Vui lòng liên hệ bộ phận chăm sóc khách hàng."
   },
   "finance": {
     "title": "Thanh toán chờ duyệt",

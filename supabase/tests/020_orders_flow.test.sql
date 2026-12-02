@@ -23,6 +23,11 @@ update profiles set role = 'finance' where id = '0000000a-0000-0000-0000-0000000
 update profiles set role = 'cs', agent_countries = '{VN}', agent_languages = '{vi}' where id = '0000000a-0000-0000-0000-000000000007';
 update profiles set role = 'admin' where id = '0000000a-0000-0000-0000-00000000000a';
 
+-- 收款账户闸门（0013）：种子里的 VN 账户是占位，下单会被 country_no_payment_account 拒。
+-- 夹具插入一条合格银行账户，让下单流程走到各自预期的检查点（moq / 上架 / 收货信息等）。
+insert into payment_accounts (country_code, type, label, account_name, account_no, currency, details, is_active) values
+  ('VN', 'bank', '{"en":"Fixture bank","vi":"Fixture bank","zh":"测试银行"}', 'Veluno Test Account', '1900123456789', 'VND', '{"bank":"TestBank"}', true);
+
 -- 测试用的 ID 暂存表与辅助函数（以所有者身份写入，供各角色会话使用）
 create temp table t_ids (k text primary key, v uuid);
 create or replace function pg_temp.remember(p_k text, p_v uuid) returns void

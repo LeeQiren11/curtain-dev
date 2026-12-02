@@ -20,6 +20,10 @@ update profiles set role = 'warehouse' where id = '0000000a-0000-0000-0000-00000
 update profiles set role = 'finance' where id = '0000000a-0000-0000-0000-000000000006';
 update profiles set role = 'admin' where id = '0000000a-0000-0000-0000-00000000000a';
 
+-- 收款账户闸门（0013）：paid_full_order 夹具会走 fn_create_order 下单，需一条合格银行账户。
+insert into payment_accounts (country_code, type, label, account_name, account_no, currency, details, is_active) values
+  ('VN', 'bank', '{"en":"Fixture bank","vi":"Fixture bank","zh":"测试银行"}', 'Veluno Test Account', '1900123456789', 'VND', '{"bank":"TestBank"}', true);
+
 insert into gps_tags (tag_code, provider, status) values ('MOCK-T1', 'mock', 'in_stock'), ('MOCK-T2', 'mock', 'in_stock');
 
 create temp table t_ids (k text primary key, v uuid);
