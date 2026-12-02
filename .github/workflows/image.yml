@@ -2,7 +2,7 @@
 # 好处：小内存服务器不必自己编译（避免与 Chatwoot 抢内存），服务器只需 docker compose pull。
 # 触发：手动运行，或推送 v* 标签。
 # 需要在仓库 Settings → Secrets and variables → Actions 中设置（按环境区分 staging / production）：
-#   Variables：NEXT_PUBLIC_SUPABASE_URL、NEXT_PUBLIC_CHATWOOT_URL
+#   Variables：NEXT_PUBLIC_SUPABASE_URL、NEXT_PUBLIC_CHATWOOT_URL、NEXT_PUBLIC_STAGE_B_OPEN（不设即保持阶段 A 入口关闭）
 #   Secrets：  NEXT_PUBLIC_SUPABASE_ANON_KEY、NEXT_PUBLIC_CHATWOOT_WEBSITE_TOKEN
 # 服务端密钥不进入镜像构建，只在服务器 infra/server/.env 中配置。
 name: image
@@ -44,5 +44,6 @@ jobs:
             NEXT_PUBLIC_SUPABASE_ANON_KEY=${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
             NEXT_PUBLIC_CHATWOOT_URL=${{ vars.NEXT_PUBLIC_CHATWOOT_URL }}
             NEXT_PUBLIC_CHATWOOT_WEBSITE_TOKEN=${{ secrets.NEXT_PUBLIC_CHATWOOT_WEBSITE_TOKEN }}
+            NEXT_PUBLIC_STAGE_B_OPEN=${{ vars.NEXT_PUBLIC_STAGE_B_OPEN }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
