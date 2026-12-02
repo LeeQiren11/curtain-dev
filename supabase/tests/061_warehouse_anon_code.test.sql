@@ -44,6 +44,11 @@ begin
   perform set_config('request.jwt.claim.sub', p_uid::text, true);
   execute 'set local role authenticated';
 end $$;
+-- 以所有者身份读取订单代号：仓库角色读不到 orders（RLS），但视图对比需要订单的真实代号
+create or replace function pg_temp.order_code(p_k text) returns text
+language sql security definer set search_path = pg_temp, public as $$
+  select o.recipient_code from orders o where o.id = pg_temp.id(p_k)
+$$;
 
 -- =====================================================================
 -- 一、fn_create_order 下单自动带代号，且两个订单代号不同
@@ -78,7 +83,7 @@ insert into sub_order_links (sub_order_id, order_id) values
 select pg_temp.as_user('0000000f-0000-0000-0000-000000000002');
 select is(
   (select recipient_code from v_warehouse_pick where sub_order_id = '0000000f-0000-0000-0000-000000000010'),
-  (select recipient_code from orders where id = pg_temp.id('o1')),
+  pg_temp.order_code('o1'),
   '仓库经视图拿到的代号等于订单代号');
 reset role;
 
