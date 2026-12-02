@@ -184,14 +184,20 @@ select pg_temp.as_user('00000010-0000-0000-0000-000000000001');
 select throws_ok($$insert into shipment_events (order_id, node) values (pg_temp.id('o_vn'), 'packing')$$,
   '42501', null, 'customer 直接 insert 被拒');
 reset role;
+
+-- warehouse 的 UPDATE/DELETE：RLS 有 SELECT 策略但无 UPDATE/DELETE 策略，
+-- 因此 UPDATE/DELETE 用 SELECT 策略过滤行，warehouse 看不到行 → 影响 0 行（不报错）
 select pg_temp.as_user('00000010-0000-0000-0000-000000000006');
-select ok(
-  (with updated as (update shipment_events set note = 'hacked' returning id) select count(*) = 0 from updated),
-  'warehouse 直接 update 影响 0 行（RLS 看不到行，不报错）');
-select ok(
-  (with deleted as (delete from shipment_events returning id) select count(*) = 0 from deleted),
-  'warehouse 直接 delete 影响 0 行（RLS 看不到行，不报错）');
+update shipment_events set note = 'hacked';
 reset role;
+select ok(not exists (select 1 from shipment_events where note = 'hacked'),
+  'warehouse 直接 update 影响 0 行（RLS 看不到行）');
+
+select pg_temp.as_user('00000010-0000-0000-0000-000000000006');
+delete from shipment_events;
+reset role;
+select ok((select count(*) from shipment_events) > 0,
+  'warehouse 直接 delete 影响 0 行（事件仍在）');
 
 -- =====================================================================
 -- 九、读取可见性（select 策略 fn_order_visible）
