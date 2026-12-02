@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
-import { setFlag, type FlagKind } from "@/app/[locale]/(admin)/admin/actions";
+import { setFlag, type FlagKind } from "@/app/[locale]/(admin)/admin/(staff)/(manage)/actions";
 
 /**
  * 后台的单个开关按钮（厂家公开 / 用户启用 / 国家启用）。

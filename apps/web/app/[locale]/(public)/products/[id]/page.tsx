@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/site/PageHero";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -28,6 +29,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const { locale, id } = await params;
   const l = locale as Locale;
   setRequestLocale(locale);
+  const tsite = await getTranslations("site");
   const tcatalog = await getTranslations("catalog");
   const tc = await getTranslations("category");
 
@@ -48,6 +50,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
 
   return (
     <div className="flex flex-col gap-8">
+      <Breadcrumbs crumbs={[{ href: "/", label: tsite("nav.home") }, { href: "/factories", label: tsite("nav.catalog") }, ...(sku.factory_code ? [{ href: `/factories/${sku.factory_code}`, label: sku.factory_code }] : []), { label: sku.sku_code ?? "" }]} />
       <div className="grid gap-8 tablet:grid-cols-2">
         {/* 图集 */}
         <div className="flex flex-col gap-2">

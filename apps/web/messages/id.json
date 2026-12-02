@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Platform Pemilihan Bahan Gorden & Soft Furnishing",
-    "description": "Kain gorden dan pelapis langsung dari pabrik, harga sudah termasuk pajak."
+    "title": "Veluno Fabrics",
+    "description": "Kain gorden premium dan blackout proyek hotel dari pabrik Tiongkok teraudit."
   },
   "common": {
     "taxIncluded": "Termasuk pajak",
@@ -79,10 +79,79 @@
     "csShipments": "Progres pengiriman"
   },
   "home": {
-    "headline": "Kain langsung dari pabrik terverifikasi",
-    "subline": "Lihat katalog pabrik, harga termasuk pajak, pesan dengan uang muka.",
-    "browseFactories": "Lihat pabrik",
-    "categories": "Kategori"
+    "headline": "Kain gorden pilihan untuk hotel dan interior premium",
+    "subline": "Blackout, sheer, beludru, dan kain tahan api dari pabrik teraudit, harga transparan termasuk pajak.",
+    "browseFactories": "Lihat katalog",
+    "categories": "Pilih berdasarkan kegunaan",
+    "introEyebrow": "Platform Veluno",
+    "stats": {
+      "mills": {
+        "label": "Langsung dari sentra tekstil utama Tiongkok",
+        "value": "Dari pabrik"
+      },
+      "qc": {
+        "label": "Setiap lot diperiksa, difoto, dan ditimbang",
+        "value": "100% QC"
+      },
+      "offices": {
+        "label": "Vietnam · Malaysia · Indonesia · Thailand",
+        "value": "4 kantor"
+      }
+    },
+    "collectionsEyebrow": "Koleksi",
+    "collections": {
+      "blackout": {
+        "title": "Blackout hotel",
+        "desc": "Tenun tiga lapis dan coating untuk kamar tamu"
+      },
+      "sheer": {
+        "title": "Sheer",
+        "desc": "Voile tekstur linen, bordir, dan chenille"
+      },
+      "velvet": {
+        "title": "Beludru & jacquard",
+        "desc": "Jatuh mewah untuk lobi dan suite"
+      },
+      "fr": {
+        "title": "Tahan api",
+        "desc": "Memenuhi standar kebakaran hotel dan ruang publik"
+      }
+    },
+    "millsTitle": "Pabrik unggulan",
+    "flowEyebrow": "Satu pesanan, dari awal hingga akhir",
+    "flowTitle": "Satu nomor pesanan dari checkout hingga label karton",
+    "flowDesc": "Pelanggan, layanan, keuangan, dan gudang memakai nomor pesanan yang sama.",
+    "flow": {
+      "order": {
+        "title": "Pesan",
+        "desc": "Nomor pesanan terbit"
+      },
+      "review": {
+        "title": "Ditinjau tim",
+        "desc": "Spesifikasi, jumlah, waktu"
+      },
+      "pay": {
+        "title": "Detail pembayaran",
+        "desc": "Detail XTransfer terbit bersama pesanan"
+      },
+      "verify": {
+        "title": "Verifikasi keuangan",
+        "desc": "Pesanan aktif setelah dana diterima"
+      },
+      "produce": {
+        "title": "Produksi & QC",
+        "desc": "Pabrik produksi, gudang memeriksa"
+      },
+      "deliver": {
+        "title": "Kemas & kirim",
+        "desc": "Label karton memuat nomor yang sama"
+      }
+    },
+    "flowSample": "Contoh nomor pesanan: SO261202-0001",
+    "exhibitionsTeaser": "Temui kami di pameran",
+    "showroomsTeaser": "Sentuh kain di showroom kami",
+    "galleryEyebrow": "Galeri",
+    "galleryTitle": "Proyek hotel & interior"
   },
   "category": {
     "curtain": "Kain gorden",
@@ -333,7 +402,15 @@
     "forgotLink": "Lupa kata sandi?",
     "sendReset": "Kirim tautan atur ulang",
     "resetSent": "Jika email tersebut terdaftar, tautan atur ulang telah dikirim. Silakan periksa kotak masuk.",
-    "backToSignIn": "Kembali ke masuk"
+    "backToSignIn": "Kembali ke masuk",
+    "staffTitle": "Masuk back office",
+    "staffSubtitle": "Untuk pabrik, gudang, keuangan, layanan, dan admin.",
+    "signInSubtitle": "Masuk untuk melihat pesanan, pembayaran, dan pengiriman.",
+    "customerHint": "Anda pelanggan?",
+    "customerLoginLink": "Login pelanggan",
+    "staffHint": "Staf internal?",
+    "staffLoginLink": "Masuk back office",
+    "pending": "Mohon tunggu…"
   },
   "errors": {
     "unknown_error": "Terjadi kesalahan. Silakan coba lagi.",
@@ -351,7 +428,22 @@
     "upload_type_not_allowed": "Hanya berkas JPG, PNG, WebP, atau PDF.",
     "proof_duplicate": "Bukti pembayaran ini sudah pernah digunakan.",
     "rate_limited": "Terlalu banyak permintaan. Mohon tunggu sebentar.",
-    "country_no_payment_account": "Pemesanan di wilayah ini belum dibuka. Silakan hubungi layanan pelanggan."
+    "country_no_payment_account": "Pemesanan di wilayah ini belum dibuka. Silakan hubungi layanan pelanggan.",
+    "service_unavailable": "Layanan sementara tidak tersedia.",
+    "staff_only": "Khusus staf. Pelanggan silakan login di halaman pelanggan.",
+    "order_not_reviewed": "Pesanan masih ditinjau; unggah bukti bayar setelah disetujui.",
+    "account_required": "Pilih rekening penerima.",
+    "account_invalid": "Rekening tidak dapat digunakan.",
+    "note_required": "Mohon isi alasan.",
+    "order_state_invalid": "Status pesanan tidak mengizinkan tindakan ini.",
+    "decision_invalid": "Keputusan tidak valid.",
+    "order_not_found": "Pesanan tidak ditemukan.",
+    "forbidden_role": "Akun Anda tidak berwenang.",
+    "invalid_input": "Ada isian yang tidak valid.",
+    "save_failed": "Gagal menyimpan.",
+    "file_type_invalid": "Hanya JPG, PNG, WebP, SVG.",
+    "file_too_large": "Gambar maksimal 10 MB.",
+    "upload_failed": "Unggah gambar gagal."
   },
   "finance": {
     "title": "Pembayaran menunggu peninjauan",
@@ -583,5 +675,374 @@
     "inboxHint": "Pertanyaan dan pesan pelanggan akan muncul di sini.",
     "inboxComingSoon": "Kotak masuk sedang dikembangkan",
     "goShipments": "Ke pelacakan pengiriman"
+  },
+  "site": {
+    "topbar": "Kain gorden premium · Blackout proyek hotel · Layanan lokal di 4 negara",
+    "staffLogin": "Login staf",
+    "backoffice": "Back office",
+    "viewAll": "Lihat semua",
+    "backTo": "Kembali ke {page}",
+    "breadcrumb": "Navigasi",
+    "emptyItems": "Konten segera hadir.",
+    "openMap": "Buka peta",
+    "learnMore": "Selengkapnya",
+    "millsList": "Katalog pabrik",
+    "supportTitle": "Tim layanan",
+    "nav": {
+      "home": "Beranda",
+      "catalog": "Katalog kain",
+      "aboutGroup": "Tentang kami",
+      "about": "Tentang Veluno",
+      "manufacturers": "Pabrik mitra",
+      "exhibitions": "Pameran",
+      "showrooms": "Showroom",
+      "offices": "Kantor regional",
+      "service": "Layanan & pembayaran"
+    },
+    "carousel": {
+      "prev": "Slide sebelumnya",
+      "next": "Slide berikutnya",
+      "cta": "Jelajahi",
+      "goTo": "Ke slide {n}",
+      "region": "Kain unggulan"
+    },
+    "footer": {
+      "partnersEyebrow": "Proyek perhotelan",
+      "partnersTitle": "Mitra hotel",
+      "tagline": "Platform adalah satu-satunya penjual: pemilihan bahan, pembayaran, QC, konsolidasi, dan ekspor.",
+      "explore": "Jelajahi",
+      "rights": "Hak cipta dilindungi.",
+      "customerLogin": "Login pelanggan"
+    },
+    "meta": {
+      "country_code": "Negara",
+      "city": "Kota",
+      "date": "Tanggal",
+      "booth": "Booth",
+      "phone": "Telepon",
+      "email": "Email",
+      "hours": "Jam buka"
+    },
+    "countries": {
+      "VN": "Vietnam",
+      "MY": "Malaysia",
+      "ID": "Indonesia",
+      "TH": "Thailand"
+    },
+    "account": "Akun saya"
+  },
+  "backoffice": {
+    "title": "BACK OFFICE",
+    "signedInAs": "Masuk sebagai",
+    "menu": "Menu",
+    "backToSite": "Kembali ke situs",
+    "signOut": "Keluar",
+    "loginTagline": "Layanan, keuangan, pabrik, dan gudang bekerja bersama dengan satu nomor pesanan.",
+    "roles": {
+      "customer": "Pelanggan",
+      "factory": "Pabrik",
+      "warehouse": "Gudang",
+      "finance": "Keuangan",
+      "cs": "Layanan pelanggan",
+      "cs_lead": "Kepala layanan",
+      "admin": "Administrator"
+    },
+    "nav": {
+      "dashboard": "Dasbor",
+      "csReview": "Tinjau pesanan",
+      "whLabels": "Label karton",
+      "adminContent": "Konten situs",
+      "adminBanners": "Slide utama",
+      "adminGallery": "Galeri",
+      "adminPartners": "Logo mitra hotel",
+      "adminCatalog": "Produk & harga",
+      "adminPaymentAccounts": "Rekening penerima (XTransfer)",
+      "adminSupport": "Kanal layanan",
+      "adminPricing": "Aturan markup"
+    },
+    "dashboard": {
+      "title": "Dasbor",
+      "intro": {
+        "factory": "Order produksi yang perlu diterima dan diproduksi.",
+        "warehouse": "Barang untuk diterima dan dikemas; label dicetak per nomor pesanan.",
+        "finance": "Pembayaran menunggu verifikasi.",
+        "cs": "Tinjau pesanan baru; persetujuan menerbitkan detail XTransfer.",
+        "cs_lead": "Tinjau pesanan semua negara dan pantau pengiriman.",
+        "admin": "Ringkasan seluruh alur."
+      },
+      "myTasks": "Antrean saya",
+      "open": "Buka",
+      "pipeline": "Alur pesanan",
+      "pipelineDesc": "Setiap nomor pesanan melewati tahap berikut."
+    },
+    "stages": {
+      "csReview": {
+        "title": "Menunggu tinjauan",
+        "desc": "Pesanan baru"
+      },
+      "awaitPayment": {
+        "title": "Menunggu pembayaran",
+        "desc": "Detail terbit, menunggu bukti"
+      },
+      "finReview": {
+        "title": "Cek keuangan",
+        "desc": "Bukti telah dikirim"
+      },
+      "production": {
+        "title": "Diproduksi",
+        "desc": "Pabrik menerima dan memproduksi"
+      },
+      "inbound": {
+        "title": "Masuk gudang",
+        "desc": "Dikirim pabrik ke gudang"
+      },
+      "packing": {
+        "title": "Pengemasan",
+        "desc": "Diperiksa; kemas dan label per nomor"
+      },
+      "transit": {
+        "title": "Dalam perjalanan",
+        "desc": "Pengiriman internasional & bea cukai"
+      },
+      "delivered": {
+        "title": "Terkirim",
+        "desc": "Diterima pelanggan"
+      }
+    }
+  },
+  "csReview": {
+    "title": "Tinjau pesanan",
+    "intro": "Periksa pesanan lalu pilih rekening penerima, atau tolak dengan alasan.",
+    "tabs": {
+      "pending": "Perlu ditinjau",
+      "approved": "Disetujui",
+      "rejected": "Ditolak",
+      "all": "Semua"
+    },
+    "loadFailed": "Gagal memuat pesanan.",
+    "empty": "Tidak ada pesanan.",
+    "source": {
+      "web": "Situs",
+      "cs_assisted": "Dibantu CS",
+      "sales_onsite": "Langsung",
+      "exhibition": "Pameran"
+    },
+    "state": {
+      "pending": "Menunggu tinjauan",
+      "approved": "Disetujui, detail pembayaran terbit",
+      "rejected": "Ditolak"
+    },
+    "items": "Barang",
+    "qty": "Jumlah",
+    "lineTotal": "Subtotal (termasuk pajak)",
+    "consignee": "Penerima",
+    "name": "Nama",
+    "phone": "Telepon",
+    "address": "Alamat",
+    "country": "Negara",
+    "recipientCode": "Kode gudang anonim",
+    "customerNote": "Catatan pelanggan",
+    "rejectedWith": "Alasan penolakan",
+    "locked": "Detail pembayaran terkunci.",
+    "decision": {
+      "approve": "Setujui",
+      "reject": "Tolak"
+    },
+    "chooseAccount": "Pilih rekening penerima (XTransfer)",
+    "noAccounts": "Belum ada rekening untuk negara ini.",
+    "regenerateHint": "Dapat ganti rekening sebelum pelanggan membayar.",
+    "approveHint": "Setelah disetujui, pelanggan langsung melihat detail pembayaran.",
+    "rejectReason": "Alasan (terlihat pelanggan)",
+    "noteOptional": "Catatan (opsional)",
+    "done": "Tersimpan.",
+    "submitting": "Mengirim…",
+    "regenerate": "Buat ulang detail pembayaran",
+    "approveSubmit": "Setujui dan terbitkan detail",
+    "rejectSubmit": "Konfirmasi penolakan",
+    "customerPending": "Pesanan diterima; tim sedang meninjau. Detail pembayaran tampil setelah disetujui.",
+    "customerRejected": "Pesanan tidak disetujui"
+  },
+  "payInfo": {
+    "bank": "Transfer bank",
+    "title": "Detail pembayaran pesanan ini",
+    "accountLabel": "Metode",
+    "currency": "Mata uang",
+    "detail": {
+      "bank_name": "Bank",
+      "bank_address": "Alamat bank",
+      "swift": "SWIFT / BIC",
+      "branch": "Cabang",
+      "beneficiary_address": "Alamat penerima",
+      "remark": "Catatan"
+    },
+    "qrAlt": "Kode QR pembayaran",
+    "payOnline": "Bayar online",
+    "reference": "Referensi (tulis di catatan transfer)",
+    "hint": "Setelah bayar, unggah bukti di bawah; pesanan aktif setelah keuangan memverifikasi.",
+    "generatedAt": "Diterbitkan"
+  },
+  "progress": {
+    "title": "Progres pesanan",
+    "steps": {
+      "placed": "Dipesan",
+      "review": "Ditinjau",
+      "pay": "Pembayaran",
+      "verify": "Terverifikasi",
+      "produce": "Produksi",
+      "ship": "Pengiriman",
+      "deliver": "Terkirim"
+    },
+    "state": {
+      "done": "selesai",
+      "active": "berjalan",
+      "todo": "menunggu"
+    },
+    "cancelled": "Pesanan dibatalkan"
+  },
+  "labels": {
+    "title": "Label karton",
+    "intro": "Cetak label per nomor pesanan; tanpa data pribadi atau harga.",
+    "loadFailed": "Gagal memuat.",
+    "empty": "Belum ada pesanan di gudang.",
+    "recipient": "Kode penerima",
+    "dest": "Tujuan",
+    "subOrders": "Sub-order",
+    "ready": "Lunas, boleh dirilis",
+    "notReady": "Sisa belum dikonfirmasi, tahan",
+    "printHint": "Satu label per karton.",
+    "cartons": "Jumlah karton",
+    "update": "Perbarui",
+    "print": "Cetak label",
+    "notReadyWarn": "Sisa belum dikonfirmasi: boleh cetak label tetapi jangan rilis.",
+    "carton": "Karton",
+    "orderNo": "No. pesanan",
+    "subOrder": "Sub-order",
+    "qty": "Jml"
+  },
+  "cmsAdmin": {
+    "saving": "Menyimpan…",
+    "saved": "Tersimpan.",
+    "save": "Simpan",
+    "create": "Buat",
+    "delete": "Hapus",
+    "addNew": "Tambah baru",
+    "confirmDelete": "Hapus? Tidak bisa dibatalkan.",
+    "active": "Aktif",
+    "inactive": "Nonaktif",
+    "loadFailed": "Gagal memuat.",
+    "contentIntro": "Ubah konten halaman; langsung aktif saat disimpan.",
+    "pagesTitle": "Halaman",
+    "itemsTitle": "Item",
+    "kinds": {
+      "banner": {
+        "title": "Slide beranda",
+        "desc": "Judul, gambar, tautan"
+      },
+      "office": {
+        "title": "Kantor regional",
+        "desc": "Alamat, telepon, email"
+      },
+      "partner": {
+        "title": "Logo mitra hotel",
+        "desc": "Hanya unggah logo berizin"
+      },
+      "exhibition": {
+        "title": "Pameran",
+        "desc": "Nama, kota, tanggal, booth"
+      },
+      "showroom": {
+        "title": "Showroom",
+        "desc": "Alamat, jam, peta"
+      },
+      "gallery": {
+        "title": "Galeri",
+        "desc": "Gambar galeri proyek di beranda"
+      },
+      "support": {
+        "title": "Tim layanan",
+        "desc": "Kartu tim di halaman Layanan"
+      }
+    },
+    "viewOnSite": "Lihat di situs",
+    "fields": {
+      "title": "Judul",
+      "summary": "Ringkasan",
+      "body": "Isi",
+      "hero": "Gambar header",
+      "subtitle": "Subjudul",
+      "address": "Alamat",
+      "link": "Tautan",
+      "sort": "Urutan",
+      "image": "Gambar",
+      "logo": "Logo (berizin)",
+      "active": "Aktif (tampil)"
+    },
+    "bodyHint": "Beri baris kosong antar paragraf.",
+    "clearImage": "Hapus gambar",
+    "meta": {
+      "tone": "Nada kain",
+      "country_code": "Kode negara",
+      "phone": "Telepon",
+      "email": "Email",
+      "hours": "Jam buka",
+      "map_url": "Tautan peta",
+      "city": "Kota",
+      "date": "Tanggal",
+      "booth": "Booth",
+      "category": "Kategori",
+      "channel": "Kanal"
+    },
+    "toneHint": "charcoal / champagne / ivory / sage / navy / taupe",
+    "linkHint": "Halaman internal pakai /factories",
+    "partnerNotice": "Logo merek hotel adalah merek dagang terdaftar; unggah hanya dengan izin tertulis.",
+    "pay": {
+      "country": "Negara",
+      "type": "Jenis",
+      "typeBank": "Rekening",
+      "typeQr": "Kode QR",
+      "currency": "Mata uang",
+      "provider": "Penyedia",
+      "label": "Nama tampilan",
+      "accountName": "Nama rekening",
+      "accountNo": "Nomor rekening",
+      "bankName": "Nama bank",
+      "bankAddress": "Alamat bank",
+      "beneficiaryAddress": "Alamat penerima",
+      "remark": "Catatan untuk pelanggan",
+      "qr": "Gambar kode QR",
+      "intro": "Masukkan rekening/kode QR dari XTransfer.",
+      "mode": "Mode",
+      "modeManual": "Manual",
+      "modeHint": "Setelah API XTransfer tersedia, atur XTRANSFER_MODE=api.",
+      "usable": "Dapat dipakai",
+      "notUsable": "Tidak dapat dipakai"
+    },
+    "support": {
+      "channel": "Kanal",
+      "value": "Tautan",
+      "valueHint": "mis. https://wa.me/62...",
+      "wechatQr": "QR WeChat",
+      "intro": "Kanal pada tombol kontak mengambang."
+    },
+    "catalog": {
+      "intro": "Ubah gambar, nama, deskripsi; harga jual dihitung ulang.",
+      "empty": "Belum ada produk.",
+      "status": {
+        "draft": "Draf",
+        "pending_review": "Menunggu tinjauan",
+        "published": "Terbit",
+        "hidden": "Tersembunyi"
+      },
+      "name": "Nama produk",
+      "description": "Deskripsi",
+      "cover": "Gambar sampul",
+      "statusLabel": "Status",
+      "saveSku": "Simpan SKU",
+      "sellPrice": "Harga jual saat ini",
+      "factoryPrice": "Harga pabrik (CNY)",
+      "moq": "MOQ",
+      "leadTime": "Waktu (hari)",
+      "addImage": "Tambah gambar"
+    }
   }
 }

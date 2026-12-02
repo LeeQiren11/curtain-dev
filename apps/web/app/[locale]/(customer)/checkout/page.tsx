@@ -1,4 +1,5 @@
-import { setRequestLocale } from "next-intl/server";
+import { Breadcrumbs } from "@/components/site/PageHero";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { requireArea } from "@/lib/auth/guard";
 import { requireStageAOpen } from "@/lib/stage/guard";
@@ -12,6 +13,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   const l = locale as Locale;
   setRequestLocale(locale);
+  const tsite = await getTranslations("site");
   requireStageAOpen(locale);
   await requireArea(l, "customer", "/checkout");
 
@@ -27,11 +29,15 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     .eq("is_active", true);
   const payable = usableCountries((accounts ?? []) as unknown as AccountRow[]);
 
+  const tp = await getTranslations("page");
   return (
+    <div className="flex flex-col gap-4">
+    <Breadcrumbs crumbs={[{ href: "/", label: tsite("nav.home") }, { href: "/cart", label: tp("cart") }, { label: tp("checkout") }]} />
     <CheckoutClient
       countries={(countries ?? [])
         .filter((c) => payable.has(c.code))
         .map((c) => ({ code: c.code, currency: c.currency }))}
     />
+    </div>
   );
 }

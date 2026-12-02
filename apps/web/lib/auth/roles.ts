@@ -14,14 +14,15 @@ export const AREA_ROLES = {
 export type Area = keyof typeof AREA_ROLES;
 
 /** 登录后按角色跳转的入口（T04） */
+// 内部角色登录后先进后台工作台（/admin），工作台按角色列出各自待办并链接到对应页面
 export const ROLE_HOME: Record<Role, string> = {
   customer: "/orders",
-  factory: "/factory/dispatches",
-  warehouse: "/warehouse/inbound",
-  finance: "/finance/payments",
-  cs: "/cs/inbox",
-  cs_lead: "/cs/inbox",
-  admin: "/admin/factories",
+  factory: "/admin",
+  warehouse: "/admin",
+  finance: "/admin",
+  cs: "/admin",
+  cs_lead: "/admin",
+  admin: "/admin",
 };
 
 /** 需要登录的路径前缀（不含语言前缀），proxy.ts 只对这些路径刷新会话 */

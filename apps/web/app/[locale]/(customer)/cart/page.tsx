@@ -1,4 +1,5 @@
-import { setRequestLocale } from "next-intl/server";
+import { Breadcrumbs } from "@/components/site/PageHero";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireStageAOpen } from "@/lib/stage/guard";
 import { CartClient } from "./CartClient";
 
@@ -7,6 +8,13 @@ import { CartClient } from "./CartClient";
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const tsite = await getTranslations("site");
   requireStageAOpen(locale);
-  return <CartClient />;
+  const tp = await getTranslations("page");
+  return (
+    <div className="flex flex-col gap-4">
+      <Breadcrumbs crumbs={[{ href: "/", label: tsite("nav.home") }, { href: "/factories", label: tsite("nav.catalog") }, { label: tp("cart") }]} />
+      <CartClient />
+    </div>
+  );
 }

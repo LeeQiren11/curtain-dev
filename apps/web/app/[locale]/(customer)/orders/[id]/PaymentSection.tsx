@@ -60,6 +60,7 @@ export function PaymentSection({ payments, accounts }: {
 function PaymentCard({ payment, accounts }: { payment: Payment; accounts: Account[] }) {
   const t = useTranslations("payment");
   const tc = useTranslations("common");
+  const te = useTranslations("errors");
   const locale = useLocale() as Locale;
   const [state, formAction, pending] = useActionState(submitPaymentAction, initial);
   const [file, setFile] = useState<{ url: string; hash: string } | null>(null);
@@ -79,13 +80,13 @@ function PaymentCard({ payment, accounts }: { payment: Payment; accounts: Accoun
       fd.append("purpose", "paymentProofs");
       const res = await fetch("/api/upload", { method: "POST", body: fd });
       if (!res.ok) {
-        setUploadError(tc("unknown_error"));
+        setUploadError(te("unknown_error"));
         return;
       }
       const json = (await res.json()) as { path: string; hash: string };
       setFile({ url: json.path, hash: json.hash });
     } catch {
-      setUploadError(tc("unknown_error"));
+      setUploadError(te("unknown_error"));
     } finally {
       setUploading(false);
     }
@@ -154,11 +155,8 @@ function PaymentCard({ payment, accounts }: { payment: Payment; accounts: Accoun
             {t("submitProof")}
           </Button>
 
-          {!state.ok && state.error !== "proof_duplicate" && (
-            <p className="text-sm text-gray-700">{state.error}</p>
-          )}
-          {!state.ok && state.error === "proof_duplicate" && (
-            <p className="text-sm text-gray-700">proof_duplicate</p>
+          {!state.ok && state.error && (
+            <p role="alert" className="text-sm text-gray-700">■ {te.has(state.error) ? te(state.error) : te("unknown_error")}</p>
           )}
         </form>
       )}

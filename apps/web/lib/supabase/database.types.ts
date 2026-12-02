@@ -173,6 +173,54 @@ export type Database = {
           },
         ]
       }
+      cms_items: {
+        Row: {
+          body: Json
+          created_at: string
+          id: string
+          image_url: string | null
+          is_active: boolean
+          kind: string
+          link_url: string | null
+          meta: Json
+          sort: number
+          subtitle: Json
+          title: Json
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          body?: Json
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          kind: string
+          link_url?: string | null
+          meta?: Json
+          sort?: number
+          subtitle?: Json
+          title?: Json
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          body?: Json
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          kind?: string
+          link_url?: string | null
+          meta?: Json
+          sort?: number
+          subtitle?: Json
+          title?: Json
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       contact_channels: {
         Row: {
           channel: string
@@ -744,12 +792,17 @@ export type Database = {
           country_code: string
           created_at: string
           created_by: string | null
+          cs_note: string | null
+          cs_review: string
+          cs_reviewed_at: string | null
+          cs_reviewed_by: string | null
           customer_id: string
           display_currency: string
           exhibition_id: string | null
           fx_usd_to_local: number
           id: string
           note: string | null
+          payment_instructions: Json | null
           order_no: string
           payment_state: Database["public"]["Enums"]["payment_state"]
           plan: Database["public"]["Enums"]["payment_plan"]
@@ -765,12 +818,17 @@ export type Database = {
           country_code: string
           created_at?: string
           created_by?: string | null
+          cs_note?: string | null
+          cs_review?: string
+          cs_reviewed_at?: string | null
+          cs_reviewed_by?: string | null
           customer_id: string
           display_currency: string
           exhibition_id?: string | null
           fx_usd_to_local: number
           id?: string
           note?: string | null
+          payment_instructions?: Json | null
           order_no: string
           payment_state?: Database["public"]["Enums"]["payment_state"]
           plan: Database["public"]["Enums"]["payment_plan"]
@@ -786,12 +844,17 @@ export type Database = {
           country_code?: string
           created_at?: string
           created_by?: string | null
+          cs_note?: string | null
+          cs_review?: string
+          cs_reviewed_at?: string | null
+          cs_reviewed_by?: string | null
           customer_id?: string
           display_currency?: string
           exhibition_id?: string | null
           fx_usd_to_local?: number
           id?: string
           note?: string | null
+          payment_instructions?: Json | null
           order_no?: string
           payment_state?: Database["public"]["Enums"]["payment_state"]
           plan?: Database["public"]["Enums"]["payment_plan"]
@@ -1524,6 +1587,36 @@ export type Database = {
           },
         ]
       }
+      site_pages: {
+        Row: {
+          body: Json
+          hero_url: string | null
+          slug: string
+          summary: Json
+          title: Json
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          body?: Json
+          hero_url?: string | null
+          slug: string
+          summary?: Json
+          title?: Json
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          body?: Json
+          hero_url?: string | null
+          slug?: string
+          summary?: Json
+          title?: Json
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       skus: {
         Row: {
           color: Json | null
@@ -2130,6 +2223,16 @@ export type Database = {
           p_plan: Database["public"]["Enums"]["payment_plan"]
         }
         Returns: string
+      }
+      fn_cs_review_order: {
+        Args: {
+          p_account_id?: string
+          p_decision: string
+          p_extra?: Json
+          p_note?: string
+          p_order_id: string
+        }
+        Returns: Json
       }
       fn_dispatch_order: { Args: { p_order_id: string }; Returns: number }
       fn_expire_unpaid_orders: { Args: never; Returns: number }

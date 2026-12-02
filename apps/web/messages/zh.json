@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "窗帘软装共享选材平台",
-    "description": "工厂直供窗帘与软装面料，含税价公开。"
+    "title": "Veluno 高端窗帘面料",
+    "description": "连接中国认证面料工厂与东南亚酒店工程的一站式选材平台：遮光布、纱帘、丝绒、阻燃面料。"
   },
   "common": {
     "taxIncluded": "含税",
@@ -79,10 +79,79 @@
     "csShipments": "物流进度"
   },
   "home": {
-    "headline": "来自认证工厂的面料，一站选材",
-    "subline": "浏览厂家图册，查看含税价，支持定金下单。",
-    "browseFactories": "浏览厂家",
-    "categories": "品类"
+    "headline": "为酒店与高端空间甄选窗帘面料",
+    "subline": "来自认证工厂的遮光布、纱帘、丝绒与阻燃面料，含税价公开透明。",
+    "browseFactories": "浏览面料图册",
+    "categories": "按用途选面料",
+    "introEyebrow": "Veluno 选材平台",
+    "stats": {
+      "mills": {
+        "label": "中国核心面料产业带直采",
+        "value": "产业带直供"
+      },
+      "qc": {
+        "label": "每批到仓质检、拍照、称重",
+        "value": "100% 质检"
+      },
+      "offices": {
+        "label": "越南 · 马来西亚 · 印尼 · 泰国",
+        "value": "4 国办公室"
+      }
+    },
+    "collectionsEyebrow": "面料系列",
+    "collections": {
+      "blackout": {
+        "title": "酒店遮光布",
+        "desc": "三层织造与涂层遮光，客房安睡首选"
+      },
+      "sheer": {
+        "title": "纱帘",
+        "desc": "麻感、刺绣与雪尼尔纱，柔化自然光"
+      },
+      "velvet": {
+        "title": "丝绒与提花",
+        "desc": "厚重垂坠，大堂与套房的质感之选"
+      },
+      "fr": {
+        "title": "阻燃工程面料",
+        "desc": "满足酒店与公共空间消防要求"
+      }
+    },
+    "millsTitle": "精选合作工厂",
+    "flowEyebrow": "一单到底",
+    "flowTitle": "同一个订单号，从下单一直印到外箱标签",
+    "flowDesc": "客户、客服、财务、仓库看到的都是同一个订单号，进度随时可查。",
+    "flow": {
+      "order": {
+        "title": "提交订单",
+        "desc": "系统生成订单号"
+      },
+      "review": {
+        "title": "客服审核",
+        "desc": "核对规格、数量、交期"
+      },
+      "pay": {
+        "title": "专属收款",
+        "desc": "XTransfer 收款信息随订单生成"
+      },
+      "verify": {
+        "title": "财务核实",
+        "desc": "确认到账后订单生效"
+      },
+      "produce": {
+        "title": "生产质检",
+        "desc": "工厂生产，仓库验收"
+      },
+      "deliver": {
+        "title": "包装送达",
+        "desc": "外箱标签印同一订单号"
+      }
+    },
+    "flowSample": "示例订单号：SO261202-0001",
+    "exhibitionsTeaser": "在展会上看样、洽谈",
+    "showroomsTeaser": "到展厅触摸实物面料",
+    "galleryEyebrow": "图册",
+    "galleryTitle": "酒店与空间项目"
   },
   "category": {
     "curtain": "窗帘布",
@@ -333,7 +402,15 @@
     "forgotLink": "忘记密码？",
     "sendReset": "发送重置链接",
     "resetSent": "如果该邮箱已注册，重置链接已发送，请查收邮箱。",
-    "backToSignIn": "返回登录"
+    "backToSignIn": "返回登录",
+    "staffTitle": "后台登录",
+    "staffSubtitle": "工厂、仓库、财务、客服与管理员从这里登录。",
+    "signInSubtitle": "登录后可查看订单、付款与物流进度。",
+    "customerHint": "您是客户？",
+    "customerLoginLink": "前往客户登录",
+    "staffHint": "内部员工？",
+    "staffLoginLink": "从后台登录",
+    "pending": "请稍候…"
   },
   "errors": {
     "unknown_error": "操作失败，请重试。",
@@ -351,7 +428,22 @@
     "upload_type_not_allowed": "仅支持 JPG、PNG、WebP 或 PDF。",
     "proof_duplicate": "该付款凭证已被使用。",
     "rate_limited": "请求过于频繁，请稍后再试。",
-    "country_no_payment_account": "该地区暂未开放下单，请联系客服。"
+    "country_no_payment_account": "该地区暂未开放下单，请联系客服。",
+    "service_unavailable": "服务暂时不可用，请稍后再试。",
+    "staff_only": "该入口仅限内部员工，客户请从前台登录。",
+    "order_not_reviewed": "订单还在客服审核中，审核通过后才能提交付款凭证。",
+    "account_required": "请选择收款账户。",
+    "account_invalid": "收款账户不可用（停用、占位或不属于该国家）。",
+    "note_required": "请填写原因。",
+    "order_state_invalid": "订单当前状态不允许此操作。",
+    "decision_invalid": "审核结果无效。",
+    "order_not_found": "找不到该订单。",
+    "forbidden_role": "当前账号没有权限执行此操作。",
+    "invalid_input": "填写内容有误，请检查。",
+    "save_failed": "保存失败，请重试。",
+    "file_type_invalid": "只支持 JPG、PNG、WebP、SVG 图片。",
+    "file_too_large": "图片不能超过 10MB。",
+    "upload_failed": "图片上传失败。"
   },
   "finance": {
     "title": "待审核付款",
@@ -583,5 +675,374 @@
     "inboxHint": "客户的咨询和消息会显示在这里。",
     "inboxComingSoon": "收件箱功能开发中",
     "goShipments": "去登记物流进度"
+  },
+  "site": {
+    "topbar": "高端窗帘面料 · 酒店工程遮光面料 · 东南亚四国就近服务",
+    "staffLogin": "员工后台登录",
+    "backoffice": "进入后台",
+    "viewAll": "查看全部",
+    "backTo": "返回{page}",
+    "breadcrumb": "页面路径",
+    "emptyItems": "内容即将更新。",
+    "openMap": "查看地图",
+    "learnMore": "了解更多",
+    "millsList": "公开厂家图册",
+    "supportTitle": "客服团队",
+    "nav": {
+      "home": "首页",
+      "catalog": "面料图册",
+      "aboutGroup": "关于我们",
+      "about": "平台介绍",
+      "manufacturers": "厂家介绍",
+      "exhibitions": "展会信息",
+      "showrooms": "展厅信息",
+      "offices": "海外办公室",
+      "service": "客服与付款"
+    },
+    "carousel": {
+      "prev": "上一张",
+      "next": "下一张",
+      "cta": "了解详情",
+      "goTo": "切换到第 {n} 张",
+      "region": "精选面料轮播"
+    },
+    "footer": {
+      "partnersEyebrow": "酒店项目",
+      "partnersTitle": "合作酒店",
+      "tagline": "平台是唯一销售方：选材、收款、质检、拼柜、出口一站完成。",
+      "explore": "浏览",
+      "rights": "保留所有权利。",
+      "customerLogin": "客户登录"
+    },
+    "meta": {
+      "country_code": "国家",
+      "city": "城市",
+      "date": "日期",
+      "booth": "展位",
+      "phone": "电话",
+      "email": "邮箱",
+      "hours": "营业时间"
+    },
+    "countries": {
+      "VN": "越南",
+      "MY": "马来西亚",
+      "ID": "印度尼西亚",
+      "TH": "泰国"
+    },
+    "account": "我的账户"
+  },
+  "backoffice": {
+    "title": "运营后台",
+    "signedInAs": "当前登录",
+    "menu": "后台菜单",
+    "backToSite": "返回网站",
+    "signOut": "退出登录",
+    "loginTagline": "客服、财务、工厂、仓库协同作业，同一个订单号贯穿始终。",
+    "roles": {
+      "customer": "客户",
+      "factory": "工厂",
+      "warehouse": "仓库",
+      "finance": "财务",
+      "cs": "客服",
+      "cs_lead": "客服主管",
+      "admin": "管理员"
+    },
+    "nav": {
+      "dashboard": "工作台",
+      "csReview": "订单审核",
+      "whLabels": "包装标签",
+      "adminContent": "网站内容",
+      "adminBanners": "轮播图",
+      "adminGallery": "图册",
+      "adminPartners": "合作酒店 logo",
+      "adminCatalog": "产品图片与价格",
+      "adminPaymentAccounts": "收款账户（XTransfer）",
+      "adminSupport": "客服渠道",
+      "adminPricing": "加价规则"
+    },
+    "dashboard": {
+      "title": "工作台",
+      "intro": {
+        "factory": "这里显示待接单与生产中的备货单。备货单只含规格、数量与交期，不含客户信息。",
+        "warehouse": "这里显示待收货、待打包的货物。外箱标签按平台订单号打印。",
+        "finance": "这里显示待核实的付款。确认到账后订单生效并自动派给工厂。",
+        "cs": "新订单先由你审核，通过后系统生成 XTransfer 收款信息给客户。",
+        "cs_lead": "你可以审核所有国家的订单，并跟进物流进度。",
+        "admin": "全流程总览。网站内容、图册、价格、收款账户、客服渠道都在左侧“运营后台”里修改。"
+      },
+      "myTasks": "我的待办",
+      "open": "去处理",
+      "pipeline": "订单全流程",
+      "pipelineDesc": "同一个订单号依次经过以下环节，每个环节由对应角色处理后自动流转到下一环节。"
+    },
+    "stages": {
+      "csReview": {
+        "title": "待客服审核",
+        "desc": "新订单，审核后生成收款信息"
+      },
+      "awaitPayment": {
+        "title": "待客户付款",
+        "desc": "已生成收款信息，等待客户上传凭证"
+      },
+      "finReview": {
+        "title": "待财务核实",
+        "desc": "客户已提交付款凭证"
+      },
+      "production": {
+        "title": "生产中",
+        "desc": "工厂接单与生产"
+      },
+      "inbound": {
+        "title": "待到仓收货",
+        "desc": "工厂已发货到仓库"
+      },
+      "packing": {
+        "title": "待打包放行",
+        "desc": "已验收，按订单号打包贴标"
+      },
+      "transit": {
+        "title": "运输中",
+        "desc": "国际运输与清关"
+      },
+      "delivered": {
+        "title": "已送达",
+        "desc": "客户已收货"
+      }
+    }
+  },
+  "csReview": {
+    "title": "订单审核",
+    "intro": "核对订单后选择收款账户，系统会把收款信息与订单一起生成给客户；也可以填写原因驳回。",
+    "tabs": {
+      "pending": "待审核",
+      "approved": "已通过",
+      "rejected": "已驳回",
+      "all": "全部"
+    },
+    "loadFailed": "订单加载失败。",
+    "empty": "暂无订单。",
+    "source": {
+      "web": "网站下单",
+      "cs_assisted": "代客下单",
+      "sales_onsite": "现场销售",
+      "exhibition": "展会"
+    },
+    "state": {
+      "pending": "待客服审核",
+      "approved": "已审核，收款信息已生成",
+      "rejected": "已驳回"
+    },
+    "items": "商品明细",
+    "qty": "数量",
+    "lineTotal": "小计（含税）",
+    "consignee": "收货信息",
+    "name": "收货人",
+    "phone": "电话",
+    "address": "地址",
+    "country": "国家",
+    "recipientCode": "仓库匿名代号",
+    "customerNote": "客户备注",
+    "rejectedWith": "驳回原因",
+    "locked": "客户已提交付款或订单已进入后续环节，收款信息不能再修改。",
+    "decision": {
+      "approve": "审核通过",
+      "reject": "驳回订单"
+    },
+    "chooseAccount": "选择收款账户（XTransfer）",
+    "noAccounts": "该国家还没有可用的收款账户，请管理员在“收款账户”里添加。",
+    "regenerateHint": "客户提交付款前可以更换账户并重新生成收款信息。",
+    "approveHint": "通过后客户在订单页立即看到收款账户、收款码、付款备注码和金额。",
+    "rejectReason": "驳回原因（客户可见）",
+    "noteOptional": "备注（可选）",
+    "done": "已保存。",
+    "submitting": "提交中…",
+    "regenerate": "重新生成收款信息",
+    "approveSubmit": "通过并生成收款信息",
+    "rejectSubmit": "确认驳回",
+    "customerPending": "订单已提交，客服正在审核规格、数量与交期。审核通过后，本页会显示专属收款信息。",
+    "customerRejected": "订单未通过审核"
+  },
+  "payInfo": {
+    "bank": "银行转账",
+    "title": "本订单收款信息",
+    "accountLabel": "收款方式",
+    "currency": "币种",
+    "detail": {
+      "bank_name": "开户行",
+      "bank_address": "银行地址",
+      "swift": "SWIFT / BIC",
+      "branch": "支行",
+      "beneficiary_address": "收款人地址",
+      "remark": "说明"
+    },
+    "qrAlt": "收款码",
+    "payOnline": "在线付款",
+    "reference": "付款备注码（转账时请填入备注）",
+    "hint": "付款后请在下方上传凭证；财务核实到账后订单才会生效。",
+    "generatedAt": "生成时间"
+  },
+  "progress": {
+    "title": "订单进度",
+    "steps": {
+      "placed": "已下单",
+      "review": "客服审核",
+      "pay": "付款",
+      "verify": "财务核实",
+      "produce": "生产质检",
+      "ship": "运输",
+      "deliver": "送达"
+    },
+    "state": {
+      "done": "已完成",
+      "active": "进行中",
+      "todo": "待处理"
+    },
+    "cancelled": "订单已取消"
+  },
+  "labels": {
+    "title": "包装标签",
+    "intro": "按平台订单号打印外箱标签，订单号与客户、客服、财务看到的完全一致；标签不含客户姓名、电话、地址与价格。",
+    "loadFailed": "加载失败。",
+    "empty": "仓库里暂时没有可打包的订单。",
+    "recipient": "收件代号",
+    "dest": "目的国",
+    "subOrders": "备货单",
+    "ready": "已付清，可放行",
+    "notReady": "尾款未确认，暂不放行",
+    "printHint": "每箱一张，打印后贴在外箱侧面。",
+    "cartons": "箱数",
+    "update": "更新",
+    "print": "打印标签",
+    "notReadyWarn": "该订单尾款尚未确认，可以先打印标签，但不能放行出库。",
+    "carton": "箱",
+    "orderNo": "订单号",
+    "subOrder": "备货单号",
+    "qty": "数量"
+  },
+  "cmsAdmin": {
+    "saving": "保存中…",
+    "saved": "已保存，网站已更新。",
+    "save": "保存",
+    "create": "新增",
+    "delete": "删除",
+    "addNew": "新增一条",
+    "confirmDelete": "确定删除？此操作不能撤销。",
+    "active": "已启用",
+    "inactive": "已停用",
+    "loadFailed": "加载失败，请确认数据库迁移已执行。",
+    "contentIntro": "修改网站各页面的文字、头图和条目，保存后立即生效。",
+    "pagesTitle": "页面",
+    "itemsTitle": "条目",
+    "kinds": {
+      "banner": {
+        "title": "首页轮播图",
+        "desc": "标题、副标题、图片、链接；没有图片时显示面料图形"
+      },
+      "office": {
+        "title": "海外办公室",
+        "desc": "越南、马来西亚、印尼、泰国的地址、电话、邮箱"
+      },
+      "partner": {
+        "title": "合作酒店 logo",
+        "desc": "页尾 logo 墙；只上传已获授权的 logo"
+      },
+      "exhibition": {
+        "title": "展会信息",
+        "desc": "展会名称、城市、日期、展位"
+      },
+      "showroom": {
+        "title": "展厅信息",
+        "desc": "展厅地址、开放时间、地图链接"
+      },
+      "gallery": {
+        "title": "图册",
+        "desc": "首页“酒店与空间项目”图片"
+      },
+      "support": {
+        "title": "客服介绍",
+        "desc": "“客服与付款”页的客服说明"
+      }
+    },
+    "viewOnSite": "在网站上查看",
+    "fields": {
+      "title": "标题",
+      "summary": "摘要",
+      "body": "正文",
+      "hero": "页面头图",
+      "subtitle": "副标题",
+      "address": "地址",
+      "link": "链接",
+      "sort": "排序（小的在前）",
+      "image": "图片",
+      "logo": "logo 图片（已获授权）",
+      "active": "启用（在网站上显示）"
+    },
+    "bodyHint": "正文中空一行即分段。",
+    "clearImage": "移除当前图片",
+    "meta": {
+      "tone": "面料色调",
+      "country_code": "国家代码",
+      "phone": "电话",
+      "email": "邮箱",
+      "hours": "营业时间",
+      "map_url": "地图链接",
+      "city": "城市",
+      "date": "日期",
+      "booth": "展位号",
+      "category": "分类",
+      "channel": "渠道"
+    },
+    "toneHint": "charcoal / champagne / ivory / sage / navy / taupe",
+    "linkHint": "站内页面写 /factories，站外写完整网址",
+    "partnerNotice": "酒店品牌 logo 属于注册商标，必须取得该品牌书面授权后才能上传展示；未授权前请保留中性占位文字。",
+    "pay": {
+      "country": "国家",
+      "type": "类型",
+      "typeBank": "收款账户",
+      "typeQr": "收款码",
+      "currency": "币种",
+      "provider": "收款渠道",
+      "label": "显示名称",
+      "accountName": "户名",
+      "accountNo": "账号",
+      "bankName": "开户行",
+      "bankAddress": "银行地址",
+      "beneficiaryAddress": "收款人地址",
+      "remark": "给客户的说明",
+      "qr": "收款码图片",
+      "intro": "在这里录入 XTransfer 为你开通的收款账户或收款码。客服审核订单时从中选择，系统把它和订单一起生成给客户。账户不删除，停用即可。",
+      "mode": "模式",
+      "modeManual": "手动（使用下方账户）",
+      "modeHint": "拿到 XTransfer 商户 API 后，设置 XTRANSFER_MODE=api 及密钥即可自动生成收款链接；到账仍需财务确认。",
+      "usable": "可用于收款",
+      "notUsable": "不可用（占位或信息不全）"
+    },
+    "support": {
+      "channel": "渠道",
+      "value": "链接",
+      "valueHint": "如 https://wa.me/84xxxxxxxx；微信上传二维码",
+      "wechatQr": "微信二维码（仅微信）",
+      "intro": "网站右下角“联系我们”按钮的渠道，按客户所选国家显示。客服人员介绍在"
+    },
+    "catalog": {
+      "intro": "修改产品图片、名称、说明与上架状态；修改出厂价后，售价按加价规则自动重算。",
+      "empty": "还没有产品。",
+      "status": {
+        "draft": "草稿",
+        "pending_review": "待审核",
+        "published": "已上架",
+        "hidden": "已下架"
+      },
+      "name": "产品名称",
+      "description": "产品说明",
+      "cover": "封面图",
+      "statusLabel": "状态",
+      "saveSku": "保存 SKU",
+      "sellPrice": "当前含税售价",
+      "factoryPrice": "出厂价（CNY）",
+      "moq": "起订量",
+      "leadTime": "交期（天）",
+      "addImage": "新增图片"
+    }
   }
 }

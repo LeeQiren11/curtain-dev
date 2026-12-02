@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { cookies } from "next/headers";
 import { setRequestLocale } from "next-intl/server";
-import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { FloatingContact } from "@/components/ui/FloatingContact";
 import { getContactChannels } from "@/lib/contact/channels";
 import { COUNTRY_COOKIE } from "@/lib/i18n/config";
@@ -17,7 +18,8 @@ export default async function Layout({ children, params }: { children: ReactNode
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto w-full max-w-6xl px-4 py-6">{children}</main>
+      <main className="mx-auto w-full max-w-6xl px-4 py-8">{children}</main>
+      <SiteFooter />
       <FloatingContact channels={channels} country={country} />
     </>
   );

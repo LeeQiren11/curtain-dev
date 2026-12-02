@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Curtain & Soft Furnishing Sourcing",
-    "description": "Factory-direct curtain and upholstery fabrics, tax-included prices."
+    "title": "Veluno Fabrics",
+    "description": "Premium curtain and hotel-project blackout fabrics from audited Chinese mills, for Southeast Asia."
   },
   "common": {
     "taxIncluded": "Tax included",
@@ -79,10 +79,79 @@
     "csShipments": "Shipment progress"
   },
   "home": {
-    "headline": "Fabrics straight from verified factories",
-    "subline": "Browse factory catalogs, see tax-included prices, order with a deposit.",
-    "browseFactories": "Browse factories",
-    "categories": "Categories"
+    "headline": "Curtain fabrics curated for hotels and fine interiors",
+    "subline": "Blackout, sheers, velvet and FR fabrics from audited mills, with transparent tax-inclusive prices.",
+    "browseFactories": "Browse the catalog",
+    "categories": "Shop by application",
+    "introEyebrow": "The Veluno platform",
+    "stats": {
+      "mills": {
+        "label": "Direct from China's core textile clusters",
+        "value": "Mill-direct"
+      },
+      "qc": {
+        "label": "Every lot inspected, photographed and weighed",
+        "value": "100% QC"
+      },
+      "offices": {
+        "label": "Vietnam · Malaysia · Indonesia · Thailand",
+        "value": "4 offices"
+      }
+    },
+    "collectionsEyebrow": "Collections",
+    "collections": {
+      "blackout": {
+        "title": "Hotel blackout",
+        "desc": "Triple-weave and coated blackout for guest rooms"
+      },
+      "sheer": {
+        "title": "Sheers",
+        "desc": "Linen-look, embroidered and chenille voiles"
+      },
+      "velvet": {
+        "title": "Velvet & jacquard",
+        "desc": "Rich drape for lobbies and suites"
+      },
+      "fr": {
+        "title": "Flame-retardant",
+        "desc": "Meets fire codes for hotels and public spaces"
+      }
+    },
+    "millsTitle": "Featured mills",
+    "flowEyebrow": "One order, end to end",
+    "flowTitle": "One order number, from checkout to the carton label",
+    "flowDesc": "Customers, service, finance and warehouse all work on the same order number, so progress is always clear.",
+    "flow": {
+      "order": {
+        "title": "Place order",
+        "desc": "Order number issued"
+      },
+      "review": {
+        "title": "Team review",
+        "desc": "Spec, quantity, lead time"
+      },
+      "pay": {
+        "title": "Payment details",
+        "desc": "XTransfer details issued with the order"
+      },
+      "verify": {
+        "title": "Finance check",
+        "desc": "Order confirmed after receipt"
+      },
+      "produce": {
+        "title": "Production & QC",
+        "desc": "Mill produces, warehouse inspects"
+      },
+      "deliver": {
+        "title": "Pack & deliver",
+        "desc": "Carton label carries the same number"
+      }
+    },
+    "flowSample": "Sample order no.: SO261202-0001",
+    "exhibitionsTeaser": "Meet us at trade fairs",
+    "showroomsTeaser": "Touch the fabrics in our showrooms",
+    "galleryEyebrow": "Gallery",
+    "galleryTitle": "Hotel & interior projects"
   },
   "category": {
     "curtain": "Curtain",
@@ -333,7 +402,15 @@
     "forgotLink": "Forgot password?",
     "sendReset": "Send reset link",
     "resetSent": "If that email exists, a reset link has been sent. Please check your inbox.",
-    "backToSignIn": "Back to sign in"
+    "backToSignIn": "Back to sign in",
+    "staffTitle": "Back office sign in",
+    "staffSubtitle": "For mills, warehouse, finance, service and admin staff.",
+    "signInSubtitle": "Sign in to see your orders, payments and shipping.",
+    "customerHint": "Are you a customer?",
+    "customerLoginLink": "Customer sign in",
+    "staffHint": "Staff member?",
+    "staffLoginLink": "Sign in to back office",
+    "pending": "Please wait…"
   },
   "errors": {
     "unknown_error": "Something went wrong. Please try again.",
@@ -351,7 +428,22 @@
     "upload_type_not_allowed": "Only JPG, PNG, WebP or PDF files are allowed.",
     "proof_duplicate": "This payment proof has already been used.",
     "rate_limited": "Too many requests. Please wait a moment.",
-    "country_no_payment_account": "Ordering is not yet available in this region. Please contact customer service."
+    "country_no_payment_account": "Ordering is not yet available in this region. Please contact customer service.",
+    "service_unavailable": "Service temporarily unavailable. Please try again later.",
+    "staff_only": "This sign-in is for staff only. Customers please use the customer sign-in.",
+    "order_not_reviewed": "Your order is still under review. You can upload payment proof once it is approved.",
+    "account_required": "Please choose a collection account.",
+    "account_invalid": "This account cannot be used (inactive, placeholder or wrong country).",
+    "note_required": "Please enter a reason.",
+    "order_state_invalid": "This action is not allowed in the order's current state.",
+    "decision_invalid": "Invalid decision.",
+    "order_not_found": "Order not found.",
+    "forbidden_role": "Your account is not allowed to do this.",
+    "invalid_input": "Some fields are invalid. Please check.",
+    "save_failed": "Could not save. Please try again.",
+    "file_type_invalid": "Only JPG, PNG, WebP or SVG images are allowed.",
+    "file_too_large": "Images must be 10 MB or smaller.",
+    "upload_failed": "Image upload failed."
   },
   "finance": {
     "title": "Pending payment review",
@@ -583,5 +675,374 @@
     "inboxHint": "Customer inquiries and messages will appear here.",
     "inboxComingSoon": "Inbox is under development",
     "goShipments": "Go to shipment tracking"
+  },
+  "site": {
+    "topbar": "Premium curtain fabrics · Hotel-project blackout · Local service in four countries",
+    "staffLogin": "Staff login",
+    "backoffice": "Back office",
+    "viewAll": "View all",
+    "backTo": "Back to {page}",
+    "breadcrumb": "Breadcrumb",
+    "emptyItems": "Content coming soon.",
+    "openMap": "Open map",
+    "learnMore": "Learn more",
+    "millsList": "Mill catalogs",
+    "supportTitle": "Our service team",
+    "nav": {
+      "home": "Home",
+      "catalog": "Fabric catalog",
+      "aboutGroup": "About",
+      "about": "About Veluno",
+      "manufacturers": "Our mills",
+      "exhibitions": "Exhibitions",
+      "showrooms": "Showrooms",
+      "offices": "Regional offices",
+      "service": "Service & payment"
+    },
+    "carousel": {
+      "prev": "Previous slide",
+      "next": "Next slide",
+      "cta": "Discover",
+      "goTo": "Go to slide {n}",
+      "region": "Featured fabrics"
+    },
+    "footer": {
+      "partnersEyebrow": "Hospitality projects",
+      "partnersTitle": "Hotel partners",
+      "tagline": "The platform is the sole seller: sourcing, payment, QC, consolidation and export in one place.",
+      "explore": "Explore",
+      "rights": "All rights reserved.",
+      "customerLogin": "Customer login"
+    },
+    "meta": {
+      "country_code": "Country",
+      "city": "City",
+      "date": "Dates",
+      "booth": "Booth",
+      "phone": "Phone",
+      "email": "Email",
+      "hours": "Hours"
+    },
+    "countries": {
+      "VN": "Vietnam",
+      "MY": "Malaysia",
+      "ID": "Indonesia",
+      "TH": "Thailand"
+    },
+    "account": "My account"
+  },
+  "backoffice": {
+    "title": "BACK OFFICE",
+    "signedInAs": "Signed in as",
+    "menu": "Menu",
+    "backToSite": "Back to website",
+    "signOut": "Sign out",
+    "loginTagline": "Service, finance, mills and warehouse working as one, on one order number.",
+    "roles": {
+      "customer": "Customer",
+      "factory": "Mill",
+      "warehouse": "Warehouse",
+      "finance": "Finance",
+      "cs": "Customer service",
+      "cs_lead": "Service lead",
+      "admin": "Administrator"
+    },
+    "nav": {
+      "dashboard": "Dashboard",
+      "csReview": "Order review",
+      "whLabels": "Carton labels",
+      "adminContent": "Website content",
+      "adminBanners": "Hero slides",
+      "adminGallery": "Gallery",
+      "adminPartners": "Hotel partner logos",
+      "adminCatalog": "Products & prices",
+      "adminPaymentAccounts": "Collection accounts (XTransfer)",
+      "adminSupport": "Service channels",
+      "adminPricing": "Markup rules"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "intro": {
+        "factory": "Your dispatch orders to accept and produce. They contain specs, quantities and due dates only.",
+        "warehouse": "Goods to receive and pack. Carton labels are printed by platform order number.",
+        "finance": "Payments waiting for verification. Confirming receipt activates the order and dispatches it to mills.",
+        "cs": "Review new orders first; approval issues XTransfer payment details to the customer.",
+        "cs_lead": "Review orders for all countries and follow up on shipping.",
+        "admin": "Full pipeline overview. Edit website content, gallery, prices, collection accounts and service channels from the admin menu."
+      },
+      "myTasks": "My queue",
+      "open": "Open",
+      "pipeline": "Order pipeline",
+      "pipelineDesc": "Each order number moves through these stages; each role hands off to the next."
+    },
+    "stages": {
+      "csReview": {
+        "title": "Awaiting review",
+        "desc": "New orders; approval issues payment details"
+      },
+      "awaitPayment": {
+        "title": "Awaiting payment",
+        "desc": "Payment details issued; waiting for proof"
+      },
+      "finReview": {
+        "title": "Finance check",
+        "desc": "Proof submitted by customer"
+      },
+      "production": {
+        "title": "In production",
+        "desc": "Mills accepting and producing"
+      },
+      "inbound": {
+        "title": "Inbound",
+        "desc": "Shipped by mill to warehouse"
+      },
+      "packing": {
+        "title": "Packing",
+        "desc": "Inspected; pack and label by order number"
+      },
+      "transit": {
+        "title": "In transit",
+        "desc": "International shipping & customs"
+      },
+      "delivered": {
+        "title": "Delivered",
+        "desc": "Received by customer"
+      }
+    }
+  },
+  "csReview": {
+    "title": "Order review",
+    "intro": "Check the order, then choose a collection account; payment details are issued to the customer with the order. Or reject with a reason.",
+    "tabs": {
+      "pending": "To review",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "all": "All"
+    },
+    "loadFailed": "Could not load orders.",
+    "empty": "No orders.",
+    "source": {
+      "web": "Website",
+      "cs_assisted": "Assisted",
+      "sales_onsite": "On-site",
+      "exhibition": "Exhibition"
+    },
+    "state": {
+      "pending": "Awaiting review",
+      "approved": "Approved, payment details issued",
+      "rejected": "Rejected"
+    },
+    "items": "Items",
+    "qty": "Qty",
+    "lineTotal": "Subtotal (tax incl.)",
+    "consignee": "Consignee",
+    "name": "Name",
+    "phone": "Phone",
+    "address": "Address",
+    "country": "Country",
+    "recipientCode": "Warehouse code",
+    "customerNote": "Customer note",
+    "rejectedWith": "Rejection reason",
+    "locked": "Payment has been submitted or the order has moved on; payment details are locked.",
+    "decision": {
+      "approve": "Approve",
+      "reject": "Reject"
+    },
+    "chooseAccount": "Choose collection account (XTransfer)",
+    "noAccounts": "No usable account for this country yet. Ask an admin to add one under Collection accounts.",
+    "regenerateHint": "You can switch account and regenerate details until the customer submits payment.",
+    "approveHint": "After approval the customer immediately sees the account, QR code, payment reference and amount.",
+    "rejectReason": "Reason (shown to customer)",
+    "noteOptional": "Note (optional)",
+    "done": "Saved.",
+    "submitting": "Submitting…",
+    "regenerate": "Regenerate payment details",
+    "approveSubmit": "Approve and issue payment details",
+    "rejectSubmit": "Confirm rejection",
+    "customerPending": "Order received. Our team is reviewing specs, quantities and lead time. Payment details will appear here once approved.",
+    "customerRejected": "Your order was not approved"
+  },
+  "payInfo": {
+    "bank": "Bank transfer",
+    "title": "Payment details for this order",
+    "accountLabel": "Method",
+    "currency": "Currency",
+    "detail": {
+      "bank_name": "Bank",
+      "bank_address": "Bank address",
+      "swift": "SWIFT / BIC",
+      "branch": "Branch",
+      "beneficiary_address": "Beneficiary address",
+      "remark": "Notes"
+    },
+    "qrAlt": "Payment QR code",
+    "payOnline": "Pay online",
+    "reference": "Payment reference (put it in the transfer note)",
+    "hint": "After paying, upload your proof below. The order takes effect once finance verifies receipt.",
+    "generatedAt": "Issued at"
+  },
+  "progress": {
+    "title": "Order progress",
+    "steps": {
+      "placed": "Placed",
+      "review": "Reviewed",
+      "pay": "Payment",
+      "verify": "Verified",
+      "produce": "Production",
+      "ship": "Shipping",
+      "deliver": "Delivered"
+    },
+    "state": {
+      "done": "done",
+      "active": "in progress",
+      "todo": "pending"
+    },
+    "cancelled": "This order was cancelled"
+  },
+  "labels": {
+    "title": "Carton labels",
+    "intro": "Print carton labels by platform order number, identical to what the customer, service and finance see. Labels carry no customer name, phone, address or price.",
+    "loadFailed": "Could not load.",
+    "empty": "No orders in the warehouse yet.",
+    "recipient": "Recipient code",
+    "dest": "Destination",
+    "subOrders": "Sub-orders",
+    "ready": "Fully paid, release allowed",
+    "notReady": "Balance not confirmed, hold",
+    "printHint": "One label per carton; stick it on the side of each carton.",
+    "cartons": "Cartons",
+    "update": "Update",
+    "print": "Print labels",
+    "notReadyWarn": "Balance not yet confirmed: you may print labels but must not release the goods.",
+    "carton": "Carton",
+    "orderNo": "Order no.",
+    "subOrder": "Sub-order",
+    "qty": "Qty"
+  },
+  "cmsAdmin": {
+    "saving": "Saving…",
+    "saved": "Saved. The website is updated.",
+    "save": "Save",
+    "create": "Create",
+    "delete": "Delete",
+    "addNew": "Add new",
+    "confirmDelete": "Delete this? This cannot be undone.",
+    "active": "Active",
+    "inactive": "Inactive",
+    "loadFailed": "Could not load. Check that the database migration has run.",
+    "contentIntro": "Edit page text, header images and items. Changes go live on save.",
+    "pagesTitle": "Pages",
+    "itemsTitle": "Items",
+    "kinds": {
+      "banner": {
+        "title": "Home hero slides",
+        "desc": "Title, subtitle, image and link; fabric artwork shows when no image"
+      },
+      "office": {
+        "title": "Regional offices",
+        "desc": "Addresses, phones and emails in VN, MY, ID, TH"
+      },
+      "partner": {
+        "title": "Hotel partner logos",
+        "desc": "Footer logo wall; upload only authorised logos"
+      },
+      "exhibition": {
+        "title": "Exhibitions",
+        "desc": "Fair name, city, dates, booth"
+      },
+      "showroom": {
+        "title": "Showrooms",
+        "desc": "Address, hours, map link"
+      },
+      "gallery": {
+        "title": "Gallery",
+        "desc": "Images for the home page project gallery"
+      },
+      "support": {
+        "title": "Service team",
+        "desc": "Service team cards on the Service page"
+      }
+    },
+    "viewOnSite": "View on website",
+    "fields": {
+      "title": "Title",
+      "summary": "Summary",
+      "body": "Body",
+      "hero": "Header image",
+      "subtitle": "Subtitle",
+      "address": "Address",
+      "link": "Link",
+      "sort": "Order (lower first)",
+      "image": "Image",
+      "logo": "Logo image (authorised)",
+      "active": "Active (shown on website)"
+    },
+    "bodyHint": "Leave a blank line between paragraphs.",
+    "clearImage": "Remove current image",
+    "meta": {
+      "tone": "Fabric tone",
+      "country_code": "Country code",
+      "phone": "Phone",
+      "email": "Email",
+      "hours": "Hours",
+      "map_url": "Map link",
+      "city": "City",
+      "date": "Dates",
+      "booth": "Booth",
+      "category": "Category",
+      "channel": "Channel"
+    },
+    "toneHint": "charcoal / champagne / ivory / sage / navy / taupe",
+    "linkHint": "Use /factories for site pages or a full URL",
+    "partnerNotice": "Hotel brand logos are registered trademarks. Upload only with the brand's written permission; keep the neutral placeholder until then.",
+    "pay": {
+      "country": "Country",
+      "type": "Type",
+      "typeBank": "Bank account",
+      "typeQr": "QR code",
+      "currency": "Currency",
+      "provider": "Provider",
+      "label": "Display name",
+      "accountName": "Account name",
+      "accountNo": "Account number",
+      "bankName": "Bank name",
+      "bankAddress": "Bank address",
+      "beneficiaryAddress": "Beneficiary address",
+      "remark": "Notes for customer",
+      "qr": "QR code image",
+      "intro": "Enter the collection accounts or QR codes XTransfer issued to you. Service picks one when approving an order, and the system issues it to the customer with the order. Deactivate instead of deleting.",
+      "mode": "Mode",
+      "modeManual": "Manual (accounts below)",
+      "modeHint": "Once you have XTransfer merchant API access, set XTRANSFER_MODE=api and the keys to generate payment links automatically; finance still confirms receipt.",
+      "usable": "Usable",
+      "notUsable": "Not usable (placeholder or incomplete)"
+    },
+    "support": {
+      "channel": "Channel",
+      "value": "Link",
+      "valueHint": "e.g. https://wa.me/84xxxxxxxx; for WeChat upload a QR",
+      "wechatQr": "WeChat QR (WeChat only)",
+      "intro": "Channels behind the floating contact button, shown by the visitor's country. Service team cards are under"
+    },
+    "catalog": {
+      "intro": "Edit product images, names, descriptions and status; selling prices are recalculated from factory price and markup rules.",
+      "empty": "No products yet.",
+      "status": {
+        "draft": "Draft",
+        "pending_review": "Pending review",
+        "published": "Published",
+        "hidden": "Hidden"
+      },
+      "name": "Product name",
+      "description": "Description",
+      "cover": "Cover image",
+      "statusLabel": "Status",
+      "saveSku": "Save SKU",
+      "sellPrice": "Current selling price (tax incl.)",
+      "factoryPrice": "Factory price (CNY)",
+      "moq": "MOQ",
+      "leadTime": "Lead time (days)",
+      "addImage": "Add image"
+    }
   }
 }

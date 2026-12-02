@@ -1,7 +1,9 @@
 import type { Config } from "tailwindcss";
 
 /**
- * 设计系统：黑白灰，点线面（手册第 10 章）。
+ * 设计系统：点线面（手册第 10 章），2026-12-02 按负责人要求改为“高端窗帘面料 / 酒店工程”风格：
+ * 暖白底、深炭色文字、香槟铜点缀色（accent）、衬线标题字体（display）。
+ * 字号在 10.3 的六级之外新增 3xl（56px）只用于首页轮播大标题。
  * 颜色只引用 globals.css 中的 CSS 变量，组件里不写死色值。
  * 字号只允许 12 / 14 / 16 / 20 / 28 / 40（10.3），因此整体覆盖 fontSize。
  */
@@ -11,8 +13,12 @@ const config: Config = {
     colors: {
       transparent: "transparent",
       current: "currentColor",
+      black: "#000000",
+      white: "#ffffff",
       ink: "var(--ink)",
       paper: "var(--paper)",
+      sand: "var(--sand)",
+      accent: { DEFAULT: "var(--accent)", deep: "var(--accent-deep)", soft: "var(--accent-soft)" },
       gray: {
         50: "var(--gray-50)",
         100: "var(--gray-100)",
@@ -28,6 +34,7 @@ const config: Config = {
       lg: ["20px", { lineHeight: "1.5" }],
       xl: ["28px", { lineHeight: "1.4" }],
       "2xl": ["40px", { lineHeight: "1.3" }],
+      "3xl": ["56px", { lineHeight: "1.15" }],
     },
     borderRadius: {
       none: "0px",
@@ -41,6 +48,7 @@ const config: Config = {
     },
     extend: {
       fontFamily: {
+        display: ["'Cormorant Garamond'", "'Songti SC'", "'Noto Serif SC'", "STSong", "serif"],
         sans: [
           "'Inter Variable'",
           "Inter",

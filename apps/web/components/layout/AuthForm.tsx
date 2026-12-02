@@ -16,21 +16,27 @@ export function AuthForm({
   action,
   mode,
   showFullName,
+  variant = "customer",
 }: {
   action: (prev: AuthActionResult, formData: FormData) => Promise<AuthActionResult>;
   mode: "signIn" | "signUp" | "forgot";
   showFullName?: boolean;
+  /** staff：后台登录页，不显示注册入口，改为提示客户去前台登录 */
+  variant?: "customer" | "staff";
 }) {
   const t = useTranslations("auth");
   const te = useTranslations("errors");
   const [state, formAction, pending] = useActionState<AuthActionResult, FormData>(action, { error: "" });
 
-  const title = mode === "signIn" ? t("signInTitle") : mode === "signUp" ? t("signUpTitle") : t("forgotTitle");
+  const title = variant === "staff" ? t("staffTitle") : mode === "signIn" ? t("signInTitle") : mode === "signUp" ? t("signUpTitle") : t("forgotTitle");
   const submit = mode === "signIn" ? t("signIn") : mode === "signUp" ? t("signUp") : t("sendReset");
 
   return (
     <section className="mx-auto flex w-full max-w-sm flex-col gap-6 py-8">
-      <h1 className="text-xl font-medium">{title}</h1>
+      <div className="flex flex-col gap-2">
+        <h1 className="font-display text-2xl font-medium">{title}</h1>
+        <p className="text-sm text-gray-700">{variant === "staff" ? t("staffSubtitle") : mode === "signIn" ? t("signInSubtitle") : null}</p>
+      </div>
 
       <form action={formAction} className="flex flex-col gap-4" noValidate>
         {showFullName && (
@@ -63,7 +69,7 @@ export function AuthForm({
         ) : null}
 
         <Button type="submit" disabled={pending}>
-          {pending ? te("rate_limited") : submit}
+          {pending ? t("pending") : submit}
         </Button>
       </form>
 
@@ -72,7 +78,16 @@ export function AuthForm({
           <Link href="/forgot-password" className="inline-flex min-h-touch items-center underline-offset-4 hover:underline">
             {t("forgotLink")}
           </Link>
-          {!ENTRY_LOCKDOWN && (
+          {variant === "staff" ? (
+            <p className="text-gray-700">
+              {t("customerHint")} <Link href="/login" className="underline-offset-4 underline">{t("customerLoginLink")}</Link>
+            </p>
+          ) : (
+            <p className="text-gray-700">
+              {t("staffHint")} <Link href="/admin/login" className="underline-offset-4 underline">{t("staffLoginLink")}</Link>
+            </p>
+          )}
+          {variant !== "staff" && !ENTRY_LOCKDOWN && (
             <p className="text-gray-700">
               {t("noAccount")} <Link href="/register" className="underline-offset-4 underline">{t("signUpLink")}</Link>
             </p>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AREA_ROLES, ROLES, ROLE_HOME, isRole } from "@/lib/auth/roles";
+import { STAFF_ROLES, navFor } from "@/lib/backoffice/nav";
 
 describe("角色清单（手册第 5 章）", () => {
   it("7 种角色齐全，无多余", () => {
@@ -50,19 +51,24 @@ describe("登录后跳转入口（ROLE_HOME，T04）", () => {
     }
     // 入口路径与其所属端前缀一致
     expect(ROLE_HOME.customer).toBe("/orders");
-    expect(ROLE_HOME.factory).toBe("/factory/dispatches");
-    expect(ROLE_HOME.warehouse).toBe("/warehouse/inbound");
-    expect(ROLE_HOME.finance).toBe("/finance/payments");
-    expect(ROLE_HOME.cs).toBe("/cs/inbox");
-    expect(ROLE_HOME.cs_lead).toBe("/cs/inbox");
-    expect(ROLE_HOME.admin).toBe("/admin/factories");
+    // 2026-12-02：内部角色统一先进后台工作台 /admin（负责人要求“客户以外的角色从后台登录”）
+    for (const role of ["factory", "warehouse", "finance", "cs", "cs_lead", "admin"] as const) {
+      expect(ROLE_HOME[role]).toBe("/admin");
+    }
   });
 
-  it("内部角色入口都带有端前缀，能被 requireArea 守卫", () => {
-    expect(ROLE_HOME.factory).toMatch(/^\/factory\//);
-    expect(ROLE_HOME.warehouse).toMatch(/^\/warehouse\//);
-    expect(ROLE_HOME.finance).toMatch(/^\/finance\//);
-    expect(ROLE_HOME.cs).toMatch(/^\/cs\//);
-    expect(ROLE_HOME.admin).toMatch(/^\/admin\//);
+  it("内部角色入口是后台工作台，由 (staff) 布局按内部角色守卫", () => {
+    expect(STAFF_ROLES).not.toContain("customer");
+    for (const role of STAFF_ROLES) expect(ROLE_HOME[role]).toBe("/admin");
+  });
+
+  it("后台导航：admin 看到运营管理，其他角色只看到自己的区块", () => {
+    const areas = (r: Parameters<typeof navFor>[0]) => navFor(r).map((s) => s.area);
+    expect(areas("admin")).toContain("admin");
+    expect(areas("finance")).toEqual(["home", "finance"]);
+    expect(areas("warehouse")).toEqual(["home", "warehouse"]);
+    expect(areas("factory")).toEqual(["home", "factory"]);
+    expect(areas("cs")).toEqual(["home", "cs"]);
+    expect(areas("cs_lead")).toEqual(["home", "cs"]);
   });
 });

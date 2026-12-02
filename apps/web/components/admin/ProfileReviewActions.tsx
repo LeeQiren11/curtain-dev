@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useToast } from "@/components/ui/Toast";
-import { reviewProfile } from "@/app/[locale]/(admin)/admin/products/actions";
+import { reviewProfile } from "@/app/[locale]/(admin)/admin/(staff)/(manage)/products/actions";
 
 /**
  * 运营审核厂家资料。驳回必须填原因——数据库要求 reject_reason_required，

@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/site/PageHero";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -26,6 +27,7 @@ export default async function FactoryPage({ params }: { params: Promise<{ locale
   const { locale, code } = await params;
   const l = locale as Locale;
   setRequestLocale(locale);
+  const tsite = await getTranslations("site");
   const tcatalog = await getTranslations("catalog");
 
   if (!isSupabaseConfigured()) return <EmptyState title={tcatalog("unavailable")} />;
@@ -43,6 +45,7 @@ export default async function FactoryPage({ params }: { params: Promise<{ locale
   return (
     <div className="flex flex-col gap-8">
       <section className="flex flex-col gap-3">
+        <Breadcrumbs crumbs={[{ href: "/", label: tsite("nav.home") }, { href: "/factories", label: tsite("nav.catalog") }, { label: pick(asI18n(factory.name), l) }]} />
         <p className="text-sm text-gray-700">{factory.code}</p>
         <h1 className="text-xl font-medium">{pick(asI18n(factory.name), l)}</h1>
         {factory.intro && <p className="max-w-2xl text-base text-gray-700">{pick(asI18n(factory.intro), l)}</p>}
