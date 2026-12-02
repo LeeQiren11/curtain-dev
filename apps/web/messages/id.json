@@ -518,7 +518,23 @@
   "warehouse": {
     "inboundTitle": "Barang masuk",
     "inboundHint": "Terima pesanan produksi dari pabrik dan masukkan ke gudang.",
-    "inboundComingSoon": "Fitur penerimaan sedang dikembangkan"
+    "unavailable": "Layanan tidak tersedia",
+    "loadFailed": "Gagal memuat. Muat ulang dan coba lagi.",
+    "noInbound": "Tidak ada pesanan produksi yang sedang dikirim ke gudang.",
+    "pendingCount": "{count} menunggu diterima",
+    "expectedArrival": "Perkiraan tiba {date}",
+    "expectedArrivalLabel": "Perkiraan tiba",
+    "noExpectedArrival": "Belum ada perkiraan tanggal tiba",
+    "carrier": "Ekspedisi domestik",
+    "trackingNo": "No. resi",
+    "detailTitle": "Pesanan produksi {ref}",
+    "linesTitle": "Daftar barang",
+    "sku": "SKU",
+    "qty": "Jumlah",
+    "totalQty": "Jumlah total",
+    "dataAnomaly": "Masalah data: barang untuk pesanan produksi ini tidak ditemukan. Hubungi administrator. Barang tidak dapat diterima sampai masalah ini diperbaiki.",
+    "receiveComingSoon": "Penerimaan barang tersedia di versi berikutnya. Saat ini hanya bisa dilihat.",
+    "backToList": "Kembali ke barang masuk"
   },
   "cs": {
     "inboxTitle": "Kotak masuk",

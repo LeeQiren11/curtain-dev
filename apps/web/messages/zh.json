@@ -518,7 +518,23 @@
   "warehouse": {
     "inboundTitle": "入库",
     "inboundHint": "接收工厂发来的备货单并办理入库。",
-    "inboundComingSoon": "收货功能开发中"
+    "unavailable": "服务暂时不可用",
+    "loadFailed": "加载失败，请刷新重试。",
+    "noInbound": "目前没有正在发往仓库的备货单。",
+    "pendingCount": "共 {count} 张待收货",
+    "expectedArrival": "预计到仓 {date}",
+    "expectedArrivalLabel": "预计到仓",
+    "noExpectedArrival": "未填预计到仓日期",
+    "carrier": "国内物流",
+    "trackingNo": "运单号",
+    "detailTitle": "备货单 {ref}",
+    "linesTitle": "货品明细",
+    "sku": "SKU",
+    "qty": "数量",
+    "totalQty": "合计数量",
+    "dataAnomaly": "数据异常：找不到这张备货单的货品明细，请联系管理员。在问题解决前不能办理收货。",
+    "receiveComingSoon": "收货操作将在下一版上线，目前只能查看。",
+    "backToList": "返回入库列表"
   },
   "cs": {
     "inboxTitle": "收件箱",
