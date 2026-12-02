@@ -187,7 +187,12 @@
       "customer": "客户取消",
       "admin": "平台取消",
       "payment_timeout": "超时未付款，已自动取消"
-    }
+    },
+    "ordersTitle": "我的订单",
+    "noOrders": "还没有订单",
+    "browseFactories": "去看看厂家",
+    "unavailable": "服务暂时不可用",
+    "loadFailed": "加载失败"
   },
   "payment": {
     "state": {
@@ -430,7 +435,9 @@
       "en": "英文",
       "vi": "越南语",
       "id": "印尼语"
-    }
+    },
+    "dispatchesTitle": "备货单",
+    "noDispatches": "暂无备货单"
   },
   "review": {
     "title": "审核队列",
@@ -507,5 +514,16 @@
     "deactivate": "停用",
     "active": "正常",
     "inactive": "已停用"
+  },
+  "warehouse": {
+    "inboundTitle": "入库",
+    "inboundHint": "接收工厂发来的备货单并办理入库。",
+    "inboundComingSoon": "收货功能开发中"
+  },
+  "cs": {
+    "inboxTitle": "收件箱",
+    "inboxHint": "客户的咨询和消息会显示在这里。",
+    "inboxComingSoon": "收件箱功能开发中",
+    "goShipments": "去登记物流进度"
   }
 }
