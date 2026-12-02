@@ -518,7 +518,23 @@
   "warehouse": {
     "inboundTitle": "Nhập kho",
     "inboundHint": "Nhận hàng từ nhà máy và nhập kho.",
-    "inboundComingSoon": "Tính năng nhận hàng đang được phát triển"
+    "unavailable": "Dịch vụ tạm thời không khả dụng",
+    "loadFailed": "Tải thất bại. Vui lòng làm mới và thử lại.",
+    "noInbound": "Hiện không có đơn sản xuất nào đang được gửi đến kho.",
+    "pendingCount": "{count} đơn chờ nhận",
+    "expectedArrival": "Dự kiến đến kho {date}",
+    "expectedArrivalLabel": "Dự kiến đến kho",
+    "noExpectedArrival": "Chưa có ngày dự kiến đến kho",
+    "carrier": "Đơn vị vận chuyển nội địa",
+    "trackingNo": "Mã vận đơn",
+    "detailTitle": "Đơn sản xuất {ref}",
+    "linesTitle": "Danh sách hàng",
+    "sku": "SKU",
+    "qty": "Số lượng",
+    "totalQty": "Tổng số lượng",
+    "dataAnomaly": "Lỗi dữ liệu: không tìm thấy hàng của đơn sản xuất này. Vui lòng liên hệ quản trị viên. Chưa thể nhận hàng cho đến khi lỗi được xử lý.",
+    "receiveComingSoon": "Chức năng nhận hàng sẽ có trong phiên bản tới. Hiện chỉ xem được.",
+    "backToList": "Quay lại danh sách nhập kho"
   },
   "cs": {
     "inboxTitle": "Hộp thư",

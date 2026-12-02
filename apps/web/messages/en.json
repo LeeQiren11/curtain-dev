@@ -518,7 +518,23 @@
   "warehouse": {
     "inboundTitle": "Inbound",
     "inboundHint": "Receive production orders from factories and put them into the warehouse.",
-    "inboundComingSoon": "Receiving is under development"
+    "unavailable": "Service unavailable",
+    "loadFailed": "Failed to load. Refresh and try again.",
+    "noInbound": "No production orders are on their way to the warehouse.",
+    "pendingCount": "{count} awaiting receipt",
+    "expectedArrival": "Expected {date}",
+    "expectedArrivalLabel": "Expected arrival",
+    "noExpectedArrival": "No expected arrival date",
+    "carrier": "Domestic carrier",
+    "trackingNo": "Tracking no.",
+    "detailTitle": "Production order {ref}",
+    "linesTitle": "Items",
+    "sku": "SKU",
+    "qty": "Quantity",
+    "totalQty": "Total quantity",
+    "dataAnomaly": "Data problem: no items were found for this production order. Contact an administrator. It cannot be received until this is fixed.",
+    "receiveComingSoon": "Receiving will be available in the next release. View only for now.",
+    "backToList": "Back to inbound"
   },
   "cs": {
     "inboxTitle": "Inbox",
