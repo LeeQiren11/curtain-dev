@@ -71,6 +71,7 @@ update orders set payment_state = 'fully_paid', status = 'in_fulfillment' where 
 -- o_id：customer ID 的订单（直接插入，用于客服非负责国家 / cs_lead 任意国家场景）
 insert into orders (id, order_no, customer_id, country_code, display_currency, fx_usd_to_local, total_usd, plan, status, payment_state, consignee) values
   ('00000011-0000-0000-0000-000000000002', 'SO-SHIP-ID', '00000010-0000-0000-0000-000000000002', 'ID', 'IDR', 16000, 100, 'full', 'in_fulfillment', 'fully_paid', '{"name":"B","phone":"0901","address":"JKT 1"}');
+select pg_temp.remember('o_id', '00000011-0000-0000-0000-000000000002');
 
 -- =====================================================================
 -- 一、允许的角色：cs（负责国家）、cs_lead（任意国家）、admin
@@ -184,10 +185,12 @@ select throws_ok($$insert into shipment_events (order_id, node) values (pg_temp.
   '42501', null, 'customer 直接 insert 被拒');
 reset role;
 select pg_temp.as_user('00000010-0000-0000-0000-000000000006');
-select throws_ok($$update shipment_events set note = 'x' where order_id = pg_temp.id('o_vn')$$,
-  '42501', null, 'warehouse 直接 update 被拒');
-select throws_ok($$delete from shipment_events where order_id = pg_temp.id('o_vn')$$,
-  '42501', null, 'warehouse 直接 delete 被拒');
+select ok(
+  (with updated as (update shipment_events set note = 'hacked' returning id) select count(*) = 0 from updated),
+  'warehouse 直接 update 影响 0 行（RLS 看不到行，不报错）');
+select ok(
+  (with deleted as (delete from shipment_events returning id) select count(*) = 0 from deleted),
+  'warehouse 直接 delete 影响 0 行（RLS 看不到行，不报错）');
 reset role;
 
 -- =====================================================================
