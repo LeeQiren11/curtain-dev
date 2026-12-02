@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
+import { getSession } from "@/lib/auth/session";
 import { isSupabaseConfigured } from "@/lib/env.public";
 import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -10,15 +11,18 @@ import { dispatchTone } from "@/lib/order/tone";
 import { uuidLike } from "@/lib/validation/order";
 import {
   INBOUND_LINE_COLUMNS,
+  INBOUND_STATUS,
   INBOUND_SUB_ORDER_COLUMNS,
   resolveInboundDetail,
   type InboundLine,
   type InboundSubOrder,
 } from "@/lib/warehouse/inbound";
 import type { Locale } from "@/lib/i18n/config";
+import { ReceiveForm } from "./ReceiveForm";
 
-// whInboundItem — 备货单入库详情（只读）。本版不提供收货操作，任何角色都看不到操作按钮。
-// 明细只从 v_warehouse_pick 取 sku_code 与 qty（不取订单号与匿名代号）；查不到明细视为数据异常。
+// whInboundItem — 备货单入库详情与收货。
+// 明细只从 v_warehouse_pick 取 sku_code 与 qty（不取订单号与匿名代号）；查不到明细视为数据异常，不能收货。
+// 收货表单只对 warehouse 显示，且只在备货单处于"已发往仓库"时显示；管理员只读（fn_wh_receive 只允许仓库）。
 export default async function Page({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
   const l = locale as Locale;
@@ -43,6 +47,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     );
   }
 
+  const session = await getSession();
   const db = await createClient();
   const sub = await db.from("sub_orders").select(INBOUND_SUB_ORDER_COLUMNS).eq("id", id).maybeSingle();
   const subOrder = (sub.data ?? null) as unknown as InboundSubOrder | null;
@@ -125,7 +130,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         </table>
       )}
 
-      {state.kind === "ok" && <p className="text-sm text-gray-500">{t("receiveComingSoon")}</p>}
+      {state.kind === "ok" && subOrder.status === INBOUND_STATUS && session?.role === "warehouse" && (
+        <ReceiveForm subOrderId={subOrder.id} refNo={subOrder.ref_no} userId={session.userId} />
+      )}
+      {state.kind === "ok" && subOrder.status === INBOUND_STATUS && session?.role !== "warehouse" && (
+        <p className="text-sm text-gray-500">{t("receiveWarehouseOnly")}</p>
+      )}
     </div>
   );
 }
