@@ -3,6 +3,10 @@ name: Veluno Medusa staging
 on:
   push:
     branches: [deploy/veluno-medusa-staging]
+    # 网站部署工作流也放在本分支；只改动它时不重新部署 Medusa
+    paths-ignore:
+      - ".github/workflows/cloudflare-web.yml"
+      - ".github/workflows/veluno-cloudflare-staging.yml"
   workflow_dispatch:
 
 permissions:
