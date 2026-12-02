@@ -2,9 +2,11 @@
 
 网站（apps/web）用 OpenNext 构建，部署为 Cloudflare Worker `velunofabrics-web`，绑定域名 velunofabrics.com。
 
-## 自动部署
-- main 有新提交且改动了 `apps/web/**` 时，GitHub Actions 工作流 `cloudflare-web` 自动构建并部署，部署后检查 workers.dev 地址上的几个关键页面。
-- Cloudflare 凭据沿用 GitHub 环境 `veluno-medusa-staging` 的 `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`。
+## 怎么发布
+- 部署工作流 `cloudflare-web.yml` 放在分支 `deploy/veluno-medusa-staging` 上，因为 Cloudflare 凭据所在的 GitHub 环境 `veluno-medusa-staging` 只允许这个分支部署。
+- 工作流每次构建的是 **main 的最新代码**。要发布：在 `deploy/veluno-medusa-staging` 分支上改一下 `cloudflare-web.yml` 里的 `DEPLOY_NOTE`（写上日期和原因）并推送。
+- 只改动这两个工作流文件时，Medusa 的部署工作流不会运行。
+- 部署后工作流会检查 workers.dev 地址上的关键页面，结果在这次运行的注释里。
 
 ## 配置
 - 公开变量（构建时写入页面）：`NEXT_PUBLIC_SUPABASE_URL`、`NEXT_PUBLIC_SUPABASE_ANON_KEY`，写在工作流里。
