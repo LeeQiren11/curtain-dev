@@ -96,11 +96,10 @@ select lives_ok($$select fn_add_shipment_event(pg_temp.id('o_vn'), 'departed', n
   'admin 登记成功');
 reset role;
 
--- 注意：warehouse 虽在角色允许列表里，但 fn_order_visible 未把 warehouse 纳入可见角色，
--- 导致 warehouse 登记被 forbidden_role 拒绝（与函数注释「仓库可登记」不符，见汇报）。
+-- warehouse 经 0015 放行登记（只放行登记，不扩大订单可见性）
 select pg_temp.as_user('00000010-0000-0000-0000-000000000006');
-select throws_ok($$select fn_add_shipment_event(pg_temp.id('o_vn'), 'packing', now(), null)$$,
-  'P0001', 'forbidden_role', 'warehouse 登记被拒（实际行为，见汇报）');
+select lives_ok($$select fn_add_shipment_event(pg_temp.id('o_vn'), 'packing', now(), null)$$,
+  'warehouse 登记成功（0015 放行登记，不扩大订单可见性）');
 reset role;
 
 -- =====================================================================
