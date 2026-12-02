@@ -345,7 +345,8 @@
     "upload_too_large": "Berkas lebih dari 10 MB.",
     "upload_type_not_allowed": "Hanya berkas JPG, PNG, WebP, atau PDF.",
     "proof_duplicate": "Bukti pembayaran ini sudah pernah digunakan.",
-    "rate_limited": "Terlalu banyak permintaan. Mohon tunggu sebentar."
+    "rate_limited": "Terlalu banyak permintaan. Mohon tunggu sebentar.",
+    "country_no_payment_account": "Pemesanan di wilayah ini belum dibuka. Silakan hubungi layanan pelanggan."
   },
   "finance": {
     "title": "Pembayaran menunggu peninjauan",

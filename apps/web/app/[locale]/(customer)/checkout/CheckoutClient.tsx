@@ -18,6 +18,7 @@ const initial: CheckoutActionResult = { ok: false, error: "cart_empty" };
 export function CheckoutClient({ countries }: { countries: Country[] }) {
   const t = useTranslations("cart");
   const tp = useTranslations("payment");
+  const te = useTranslations("errors");
   const locale = useLocale() as Locale;
   const router = useRouter();
   const [cart] = useState<CartItem[]>(() => getCart());
@@ -85,7 +86,9 @@ export function CheckoutClient({ countries }: { countries: Country[] }) {
         </section>
 
         {!state.ok && state.error !== "cart_empty" && (
-          <p className="text-sm text-gray-700">{t("invalidQty")}: {state.error}</p>
+          <p className="text-sm text-gray-700">
+            {state.error === "country_no_payment_account" ? te("country_no_payment_account") : `${t("invalidQty")}: ${state.error}`}
+          </p>
         )}
 
         <Button type="submit" disabled={pending}>
