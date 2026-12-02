@@ -754,6 +754,7 @@ export type Database = {
           payment_state: Database["public"]["Enums"]["payment_state"]
           plan: Database["public"]["Enums"]["payment_plan"]
           quote_id: string | null
+          recipient_code: string
           source: Database["public"]["Enums"]["order_source"]
           status: Database["public"]["Enums"]["order_status"]
           total_usd: number
@@ -774,6 +775,7 @@ export type Database = {
           payment_state?: Database["public"]["Enums"]["payment_state"]
           plan: Database["public"]["Enums"]["payment_plan"]
           quote_id?: string | null
+          recipient_code?: string
           source?: Database["public"]["Enums"]["order_source"]
           status?: Database["public"]["Enums"]["order_status"]
           total_usd: number
@@ -794,6 +796,7 @@ export type Database = {
           payment_state?: Database["public"]["Enums"]["payment_state"]
           plan?: Database["public"]["Enums"]["payment_plan"]
           quote_id?: string | null
+          recipient_code?: string
           source?: Database["public"]["Enums"]["order_source"]
           status?: Database["public"]["Enums"]["order_status"]
           total_usd?: number
@@ -1985,14 +1988,10 @@ export type Database = {
       }
       v_warehouse_pick: {
         Row: {
-          consignee_address: string | null
-          consignee_city: string | null
-          consignee_name: string | null
-          consignee_phone: string | null
-          consignee_postal_code: string | null
           dest_country: string | null
           order_no: string | null
           qty: number | null
+          recipient_code: string | null
           ref_no: string | null
           release_ready: boolean | null
           sku_code: string | null

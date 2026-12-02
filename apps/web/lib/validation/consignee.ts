@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /**
  * orders.consignee（jsonb）的结构。前后端共用（第 3 章：react-hook-form + zod）。
- * v_warehouse_pick 只输出装箱标签需要的 name/phone/address/city/postal_code，不输出 tax_id。
+ * v_warehouse_pick 只输出匿名代号 recipient_code，不输出客户资料（name/phone/address/city/postal_code，见 0014）。
  * TODO(question): consignee 的字段清单手册未逐项列出，此为框架默认，请项目负责人确认。
  */
 export const consigneeSchema = z.object({
