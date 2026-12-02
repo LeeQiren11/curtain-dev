@@ -7,6 +7,8 @@ import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Link } from "@/lib/i18n/navigation";
 import { formatMoney, formatDate } from "@/lib/i18n/format";
+import { orderLocalAmount } from "@/lib/order/money";
+import { orderTone } from "@/lib/order/tone";
 import type { Locale } from "@/lib/i18n/config";
 
 type Row = {
@@ -15,18 +17,8 @@ type Row = {
   status: string;
   total_usd: number;
   display_currency: string;
+  fx_usd_to_local: number;
   created_at: string;
-};
-
-const ORDER_TONE: Record<string, "done" | "active" | "todo" | "alert"> = {
-  delivered: "done",
-  completed: "done",
-  cancelled: "todo",
-  pending_payment: "active",
-  payment_review: "active",
-  confirmed: "active",
-  in_fulfillment: "active",
-  shipped: "active",
 };
 
 // orders — 客户订单列表（最小真实页）。只列出本人订单（RLS 保证），倒序；空状态引导去看厂家。
@@ -43,7 +35,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const db = await createClient();
   const { data, error } = await db
     .from("orders")
-    .select("id, order_no, status, total_usd, display_currency, created_at")
+    .select("id, order_no, status, total_usd, display_currency, fx_usd_to_local, created_at")
     .order("created_at", { ascending: false });
 
   if (error) return <EmptyState title={t("loadFailed")} />;
@@ -72,8 +64,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                   <span className="text-xs text-gray-500 tabular-nums">{formatDate(row.created_at, l)}</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-sm tabular-nums">{formatMoney(row.total_usd, row.display_currency, l)}</span>
-                  <Badge tone={ORDER_TONE[row.status] ?? "active"}>{t(`status.${row.status}`)}</Badge>
+                  <span className="text-sm tabular-nums">{formatMoney(orderLocalAmount(row.total_usd, row.display_currency, row.fx_usd_to_local), row.display_currency, l)}</span>
+                  <Badge tone={orderTone(row.status)}>{t(`status.${row.status}`)}</Badge>
                 </div>
               </Link>
             </li>

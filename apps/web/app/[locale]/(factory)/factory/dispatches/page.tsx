@@ -4,6 +4,7 @@ import { isSupabaseConfigured } from "@/lib/env.public";
 import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { formatDate } from "@/lib/i18n/format";
+import { dispatchTone } from "@/lib/order/tone";
 import type { Locale } from "@/lib/i18n/config";
 
 type Row = {
@@ -12,18 +13,6 @@ type Row = {
   status: string;
   due_date: string | null;
   created_at: string;
-};
-
-const DISPATCH_TONE: Record<string, "done" | "active" | "todo" | "alert"> = {
-  received: "done",
-  batched: "done",
-  closed: "done",
-  qc_failed: "alert",
-  dispatched: "active",
-  accepted: "active",
-  in_production: "active",
-  shipped_to_warehouse: "active",
-  ready_for_batch: "active",
 };
 
 // factoryDispatches — 工厂备货单列表（最小真实页）。只看到本厂备货单（RLS 保证），页面不做过滤。
@@ -61,7 +50,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                   {row.due_date ? formatDate(row.due_date, l) : formatDate(row.created_at, l)}
                 </span>
               </div>
-              <Badge tone={DISPATCH_TONE[row.status] ?? "active"}>{ts(`status.${row.status}`)}</Badge>
+              <Badge tone={dispatchTone(row.status)}>{ts(`status.${row.status}`)}</Badge>
             </li>
           ))}
         </ul>
