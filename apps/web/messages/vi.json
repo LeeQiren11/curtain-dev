@@ -187,7 +187,12 @@
       "customer": "Khách hàng đã hủy",
       "admin": "Nền tảng đã hủy",
       "payment_timeout": "Đã hủy: không gửi thanh toán đúng hạn"
-    }
+    },
+    "ordersTitle": "Đơn hàng của tôi",
+    "noOrders": "Chưa có đơn hàng nào",
+    "browseFactories": "Xem các nhà máy",
+    "unavailable": "Dịch vụ tạm thời không khả dụng",
+    "loadFailed": "Không tải được dữ liệu"
   },
   "payment": {
     "state": {
@@ -430,7 +435,9 @@
       "en": "Tiếng Anh",
       "vi": "Tiếng Việt",
       "id": "Tiếng Indonesia"
-    }
+    },
+    "dispatchesTitle": "Đơn sản xuất",
+    "noDispatches": "Chưa có đơn sản xuất nào"
   },
   "review": {
     "title": "Hàng đợi duyệt",
@@ -507,5 +514,16 @@
     "deactivate": "Vô hiệu hóa",
     "active": "Hoạt động",
     "inactive": "Đã vô hiệu"
+  },
+  "warehouse": {
+    "inboundTitle": "Nhập kho",
+    "inboundHint": "Nhận hàng từ nhà máy và nhập kho.",
+    "inboundComingSoon": "Tính năng nhận hàng đang được phát triển"
+  },
+  "cs": {
+    "inboxTitle": "Hộp thư",
+    "inboxHint": "Thắc mắc và tin nhắn của khách hàng sẽ hiển thị ở đây.",
+    "inboxComingSoon": "Hộp thư đang được phát triển",
+    "goShipments": "Đến đăng ký tiến độ vận chuyển"
   }
 }

@@ -187,7 +187,12 @@
       "customer": "Dibatalkan oleh pelanggan",
       "admin": "Dibatalkan oleh platform",
       "payment_timeout": "Dibatalkan: pembayaran tidak dikirim tepat waktu"
-    }
+    },
+    "ordersTitle": "Pesanan saya",
+    "noOrders": "Belum ada pesanan",
+    "browseFactories": "Lihat pabrik",
+    "unavailable": "Layanan sementara tidak tersedia",
+    "loadFailed": "Gagal memuat"
   },
   "payment": {
     "state": {
@@ -430,7 +435,9 @@
       "en": "Inggris",
       "vi": "Vietnam",
       "id": "Indonesia"
-    }
+    },
+    "dispatchesTitle": "Pesanan produksi",
+    "noDispatches": "Belum ada pesanan produksi"
   },
   "review": {
     "title": "Antrean tinjauan",
@@ -507,5 +514,16 @@
     "deactivate": "Nonaktifkan",
     "active": "Aktif",
     "inactive": "Nonaktif"
+  },
+  "warehouse": {
+    "inboundTitle": "Barang masuk",
+    "inboundHint": "Terima pesanan produksi dari pabrik dan masukkan ke gudang.",
+    "inboundComingSoon": "Fitur penerimaan sedang dikembangkan"
+  },
+  "cs": {
+    "inboxTitle": "Kotak masuk",
+    "inboxHint": "Pertanyaan dan pesan pelanggan akan muncul di sini.",
+    "inboxComingSoon": "Kotak masuk sedang dikembangkan",
+    "goShipments": "Ke pelacakan pengiriman"
   }
 }

@@ -187,7 +187,12 @@
       "customer": "Cancelled by customer",
       "admin": "Cancelled by platform",
       "payment_timeout": "Cancelled: payment not submitted in time"
-    }
+    },
+    "ordersTitle": "My orders",
+    "noOrders": "No orders yet",
+    "browseFactories": "Browse factories",
+    "unavailable": "Service is temporarily unavailable",
+    "loadFailed": "Failed to load"
   },
   "payment": {
     "state": {
@@ -430,7 +435,9 @@
       "en": "English",
       "vi": "Vietnamese",
       "id": "Indonesian"
-    }
+    },
+    "dispatchesTitle": "Production orders",
+    "noDispatches": "No production orders yet"
   },
   "review": {
     "title": "Review queue",
@@ -507,5 +514,16 @@
     "deactivate": "Deactivate",
     "active": "Active",
     "inactive": "Inactive"
+  },
+  "warehouse": {
+    "inboundTitle": "Inbound",
+    "inboundHint": "Receive production orders from factories and put them into the warehouse.",
+    "inboundComingSoon": "Receiving is under development"
+  },
+  "cs": {
+    "inboxTitle": "Inbox",
+    "inboxHint": "Customer inquiries and messages will appear here.",
+    "inboxComingSoon": "Inbox is under development",
+    "goShipments": "Go to shipment tracking"
   }
 }
