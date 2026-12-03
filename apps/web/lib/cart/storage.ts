@@ -37,8 +37,31 @@ export function subscribeCart(onChange: () => void): () => void {
   };
 }
 
+// useSyncExternalStore 要求同一份数据返回同一个引用，否则 React 会无限重渲染并整页报错
+// （"This page couldn't load"）。按 localStorage 原文缓存快照，原文不变就返回同一个数组。
+const EMPTY: CartItem[] = [];
+let cachedRaw: string | null | undefined;
+let cachedItems: CartItem[] = EMPTY;
+
 export function getCartSnapshot(): CartItem[] {
-  return read();
+  if (typeof window === "undefined") return EMPTY;
+  let raw: string | null = null;
+  try {
+    raw = window.localStorage.getItem(KEY);
+  } catch {
+    raw = null;
+  }
+  if (raw !== cachedRaw) {
+    cachedRaw = raw;
+    const items = read();
+    cachedItems = items.length === 0 ? EMPTY : items;
+  }
+  return cachedItems;
+}
+
+/** 服务端渲染与首次水合时的快照：固定为空数组（同一引用）。 */
+export function getCartServerSnapshot(): CartItem[] {
+  return EMPTY;
 }
 
 export function getCart(): CartItem[] {

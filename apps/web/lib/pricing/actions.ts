@@ -33,11 +33,19 @@ export async function upsertPricingRule(_prev: PricingActionResult, formData: Fo
   }
 
   const supabase = await createClient();
-  // 唯一约束：pricing_rules_scope_uk 保证同一 (factory_id, category) 只有一条，冲突时更新
-  const { error } = await supabase.from("pricing_rules").upsert(
-    { factory_id: factoryId, category, markup_rate: markupRate },
-    { onConflict: "factory_id,category" },
-  );
+  // 唯一约束 pricing_rules_scope_uk 是表达式索引（coalesce(factory_id), coalesce(category)），
+  // PostgREST 的 upsert(onConflict) 只能匹配普通列约束，会报
+  // "there is no unique or exclusion constraint matching the ON CONFLICT specification"。
+  // 所以先按同一范围查出已有规则：有则更新，无则新增。
+  let find = supabase.from("pricing_rules").select("id").limit(1);
+  find = factoryId ? find.eq("factory_id", factoryId) : find.is("factory_id", null);
+  find = category ? find.eq("category", category) : find.is("category", null);
+  const { data: existing, error: findError } = await find.maybeSingle();
+  if (findError) return { ok: false, error: findError.message };
+
+  const { error } = existing
+    ? await supabase.from("pricing_rules").update({ markup_rate: markupRate }).eq("id", existing.id)
+    : await supabase.from("pricing_rules").insert({ factory_id: factoryId, category, markup_rate: markupRate });
   if (error) return { ok: false, error: error.message };
   revalidatePath("/[locale]/admin/pricing", "page");
   return { ok: true };

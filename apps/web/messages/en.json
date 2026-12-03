@@ -224,8 +224,10 @@
       "invalid_category": "Invalid category",
       "invalid_quote": "Invalid quote (CNY/VND/IDR only)",
       "invalid_rate": "Invalid rate (must be > 0)",
-      "invalid_id": "Invalid record"
-    }
+      "invalid_id": "Invalid record",
+      "save_failed": "Could not save. Please try again."
+    },
+    "saved": "Saved. Selling prices were recalculated."
   },
   "country": {
     "selectTitle": "Where are you buying from?",

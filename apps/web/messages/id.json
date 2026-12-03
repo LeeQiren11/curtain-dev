@@ -224,8 +224,10 @@
       "invalid_category": "Kategori tidak valid",
       "invalid_quote": "Mata uang tidak valid (hanya CNY/VND/IDR)",
       "invalid_rate": "Kurs tidak valid (harus > 0)",
-      "invalid_id": "Catatan tidak valid"
-    }
+      "invalid_id": "Catatan tidak valid",
+      "save_failed": "Gagal menyimpan. Silakan coba lagi."
+    },
+    "saved": "Tersimpan. Harga jual sudah dihitung ulang."
   },
   "country": {
     "selectTitle": "Anda membeli dari negara mana?",

@@ -42,6 +42,9 @@ export function PricingForm({ factories = [], id, deleteOnly, fxOnly }: {
     initial,
   );
 
+  const errorText = (code: string) => (t.has(`errors.${code}`) ? t(`errors.${code}`) : t("errors.save_failed"));
+  const submitted = pending === false && state !== initial;
+
   if (deleteOnly) {
     return (
       <form action={formAction} className="inline">
@@ -67,7 +70,7 @@ export function PricingForm({ factories = [], id, deleteOnly, fxOnly }: {
         />
         <Input name="rate" label={t("rate")} type="number" step="0.000001" min="0" />
         <Button type="submit" disabled={pending}>{t("addRate")}</Button>
-        {!state.ok && <span className="text-sm text-gray-700">{t(`errors.${state.error}`)}</span>}
+        {!state.ok && <span className="text-sm text-gray-700">{errorText(state.error)}</span>}
       </form>
     );
   }
@@ -89,7 +92,8 @@ export function PricingForm({ factories = [], id, deleteOnly, fxOnly }: {
       />
       <Input name="markupRate" label={t("markupRate")} type="number" step="0.0001" min="0" placeholder="0.12" />
       <Button type="submit" disabled={pending}>{t("addRule")}</Button>
-      {!state.ok && <span className="text-sm text-gray-700">{t(`errors.${state.error}`)}</span>}
+      {submitted && state.ok && <span className="text-sm text-gray-700">{t("saved")}</span>}
+      {!state.ok && <span className="text-sm text-gray-700">{errorText(state.error)}</span>}
     </form>
   );
 }

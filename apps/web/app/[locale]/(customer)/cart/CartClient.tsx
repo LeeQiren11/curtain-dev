@@ -4,7 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/lib/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { getCartSnapshot, removeFromCart, setQty, subscribeCart } from "@/lib/cart/storage";
+import { getCartServerSnapshot, getCartSnapshot, removeFromCart, setQty, subscribeCart } from "@/lib/cart/storage";
 import { asI18n, pick } from "@/lib/i18n/pick";
 import { PriceTag } from "@/components/ui/PriceTag";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -25,7 +25,7 @@ type Sku = {
 export function CartClient() {
   const t = useTranslations("cart");
   const locale = useLocale() as Locale;
-  const items = useSyncExternalStore(subscribeCart, getCartSnapshot, getCartSnapshot);
+  const items = useSyncExternalStore(subscribeCart, getCartSnapshot, getCartServerSnapshot);
   const [skus, setSkus] = useState<Record<string, Sku>>({});
 
   useEffect(() => {

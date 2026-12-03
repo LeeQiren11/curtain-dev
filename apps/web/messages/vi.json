@@ -224,8 +224,10 @@
       "invalid_category": "Danh mục không hợp lệ",
       "invalid_quote": "Đồng tiền không hợp lệ (chỉ CNY/VND/IDR)",
       "invalid_rate": "Tỷ giá không hợp lệ (phải > 0)",
-      "invalid_id": "Bản ghi không hợp lệ"
-    }
+      "invalid_id": "Bản ghi không hợp lệ",
+      "save_failed": "Không lưu được. Vui lòng thử lại."
+    },
+    "saved": "Đã lưu. Giá bán đã được tính lại."
   },
   "country": {
     "selectTitle": "Bạn mua hàng từ quốc gia nào?",
