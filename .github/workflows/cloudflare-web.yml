@@ -2,7 +2,7 @@
 # 触发：main 有新提交时自动部署；也可手动运行。
 # Cloudflare 凭据沿用 GitHub 环境 veluno-medusa-staging 里已有的 CLOUDFLARE_API_TOKEN 与 CLOUDFLARE_ACCOUNT_ID。
 # NEXT_PUBLIC_* 是公开信息（Supabase 地址与 anon key），构建时写入页面；服务端密钥只用 wrangler secret 设置，不进仓库。
-# NEXT_PUBLIC_STAGE_B_OPEN 故意不设：注册、购物车、结算、订单入口保持关闭。
+# NEXT_PUBLIC_STAGE_B_OPEN=true：负责人 2026-12-02 要求开放注册、购物车、结算、订单（客服审核后才生成收款信息）。
 name: cloudflare-web
 
 # 环境 veluno-medusa-staging 只允许本分支部署，所以这个工作流放在本分支上运行，构建的是 main 的代码。
@@ -30,7 +30,8 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       WRANGLER_SEND_METRICS: "false"
-      DEPLOY_NOTE: "2026-12-03 first deploy from main"
+      DEPLOY_NOTE: "2026-12-03 storefront redesign + CS review (PR #19)"
+      NEXT_PUBLIC_STAGE_B_OPEN: "true"
       NEXT_PUBLIC_SUPABASE_URL: https://xzfsljtotirtuzqmnrry.supabase.co
       NEXT_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh6ZnNsanRvdGlydHV6cW1ucnJ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NDc0NjIsImV4cCI6MjExMTQyMzQ2Mn0.vduKpOsnYzvRaaDwA8vVPn5RJTxUjH5a0CHl6sUiBYc
     steps:
