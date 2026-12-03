@@ -1,9 +1,9 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useSyncExternalStore } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link, useRouter } from "@/lib/i18n/navigation";
-import { getCart, clearCart, type CartItem } from "@/lib/cart/storage";
+import { clearCart, getCartServerSnapshot, getCartSnapshot, subscribeCart } from "@/lib/cart/storage";
 import { checkoutAction, type CheckoutActionResult } from "@/lib/order/actions";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -21,7 +21,7 @@ export function CheckoutClient({ countries }: { countries: Country[] }) {
   const te = useTranslations("errors");
   const locale = useLocale() as Locale;
   const router = useRouter();
-  const [cart] = useState<CartItem[]>(() => getCart());
+  const cart = useSyncExternalStore(subscribeCart, getCartSnapshot, getCartServerSnapshot);
   const [state, formAction, pending] = useActionState(
     (_prev: CheckoutActionResult, fd: FormData) => checkoutAction(locale, _prev, fd),
     initial,

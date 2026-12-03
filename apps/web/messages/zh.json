@@ -224,8 +224,10 @@
       "invalid_category": "品类无效",
       "invalid_quote": "币种无效（仅 CNY/VND/IDR）",
       "invalid_rate": "汇率无效（需 > 0）",
-      "invalid_id": "无效的记录"
-    }
+      "invalid_id": "无效的记录",
+      "save_failed": "保存失败，请稍后再试"
+    },
+    "saved": "已保存，售价已按新规则重算"
   },
   "country": {
     "selectTitle": "请选择您所在的国家",
