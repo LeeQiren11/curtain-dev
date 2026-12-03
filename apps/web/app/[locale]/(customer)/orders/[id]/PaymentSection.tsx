@@ -42,7 +42,7 @@ type Account = {
 };
 
 /** 可选付款方式：bank_transfer 与已在后台配置好的在线方式 */
-export type MethodOption = { method: string; feePercent: number; feeFixedUsd: number; online: boolean };
+export type MethodOption = { method: string; feePercent: number; feeFixedUsd: number; online: boolean; chargeCurrency?: "local" | "USD" };
 
 const initial: SubmitPaymentResult = { ok: true };
 
@@ -203,6 +203,14 @@ function PaymentCard({ payment, accounts, methods, fx }: { payment: Payment; acc
               </label>
             ))}
           </div>
+          {sel?.online && sel.chargeCurrency === "USD" && payment.currency !== "USD" && fx > 0 && (
+            <p className="text-xs text-gray-700">
+              {tm("chargedInUsd", {
+                amount: formatMoney(Math.round(((previewLocal - payment.actual_amount) / fx) * 100) / 100, "USD", locale),
+                local: formatMoney(previewLocal - payment.actual_amount, payment.currency, locale),
+              })}
+            </p>
+          )}
           {sel?.online && (
             <Button type="button" onClick={payOnline} disabled={starting}>
               {starting ? tc("loading") : tm("payNow", { amount: formatMoney(previewLocal, payment.currency, locale) })}

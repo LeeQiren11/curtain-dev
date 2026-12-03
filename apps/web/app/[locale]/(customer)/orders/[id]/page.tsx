@@ -80,9 +80,12 @@ export default async function Page({ params, searchParams }: {
   const { data: feeRows } = await db.from("payment_method_fees").select("method, fee_percent, fee_fixed_usd, sort").order("sort");
   const fees = new Map((feeRows ?? []).map((f: { method: string; fee_percent: number; fee_fixed_usd: number }) => [f.method, f]));
   let online: string[] = [];
+  const chargeOf = new Map<string, "local" | "USD">();
   if (order.cs_review === "approved") {
     try {
-      online = [...availableMethods(await loadGatewayConfigs(), order.country_code).keys()];
+      const avail = availableMethods(await loadGatewayConfigs(), order.country_code);
+      for (const [m, cfg] of avail) chargeOf.set(m, cfg.chargeCurrency);
+      online = [...avail.keys()];
     } catch {
       online = []; // 服务端密钥未配置时只提供银行转账
     }
@@ -95,6 +98,7 @@ export default async function Page({ params, searchParams }: {
       online: m !== "bank_transfer",
       feePercent: Number(fees.get(m)?.fee_percent ?? 0),
       feeFixedUsd: Number(fees.get(m)?.fee_fixed_usd ?? 0),
+      chargeCurrency: chargeOf.get(m) ?? "local",
     }));
 
   // 收款信息里的金额以付款单当前金额为准（选择付款方式后手续费会改变应付金额）

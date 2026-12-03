@@ -16,7 +16,8 @@ async function hourToken(key: string): Promise<string> {
 type Ctx = { waitUntil(p: Promise<unknown>): void; passThroughOnException(): void };
 
 // GPS 同步（/api/cron/gps-sync）等接入真实 GPS 供应商（T21）后再加入：mock 供应商会生成模拟轨迹，不能在正式站运行
-const CRON_PATHS = ["/api/cron/payment-reminders"];
+// fx-rates：每日汇率（0023），数据库保证约 20 小时才写一条
+const CRON_PATHS = ["/api/cron/payment-reminders", "/api/cron/fx-rates"];
 
 export default {
   fetch: handler.fetch,

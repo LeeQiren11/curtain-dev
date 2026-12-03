@@ -184,7 +184,13 @@
     "submitOrder": "Buat pesanan",
     "orderCreated": "Pesanan dibuat, silakan selesaikan pembayaran",
     "viewOrder": "Lihat pesanan",
-    "invalidQty": "Jumlah tidak valid"
+    "invalidQty": "Jumlah tidak valid",
+    "fxNote": "Dikonversi dengan kurs hari ini 1 USD = {rate} {currency}, sebagai referensi",
+    "estimateTitle": "Perkiraan jumlah",
+    "goods": "Barang",
+    "totalLocal": "Total ({currency})",
+    "fxLockNote": "Dikonversi dengan kurs hari ini 1 USD = {rate} {currency}. Kurs dikunci saat Anda memesan, sehingga jumlah pembayaran tidak berubah mengikuti kurs. Biaya metode pembayaran ditambahkan saat membayar.",
+    "fxQuoteNote": "Dikonversi dengan kurs yang dikunci pada penawaran, 1 USD = {rate} {currency}, dan pesanan Anda memakai kurs ini. Biaya metode pembayaran ditambahkan saat membayar."
   },
   "catalog": {
     "unavailable": "Katalog untuk sementara tidak tersedia.",
@@ -230,7 +236,10 @@
       "invalid_id": "Catatan tidak valid",
       "save_failed": "Gagal menyimpan. Silakan coba lagi."
     },
-    "saved": "Tersimpan. Harga jual sudah dihitung ulang."
+    "saved": "Tersimpan. Harga jual sudah dihitung ulang.",
+    "fxAutoNote": "Kurs mata uang pelanggan (VND, IDR, THB, MYR, dll.) diperbarui setiap hari dari ExchangeRate-API. Kurs yang berbeda lebih dari 15% dari sebelumnya tidak diterapkan otomatis; masukkan secara manual. CNY hanya manual karena menentukan harga jual USD. Setiap pesanan dan penawaran mengunci kursnya saat dibuat.",
+    "fxSource": "Sumber",
+    "fxManual": "Manual"
   },
   "country": {
     "selectTitle": "Anda membeli dari negara mana?",
@@ -1273,7 +1282,8 @@
       "momo": "MoMo",
       "zalopay": "ZaloPay",
       "bank_transfer": "Transfer bank (XTransfer)"
-    }
+    },
+    "chargedInUsd": "Metode ini menagih dalam dolar AS: {amount} (dikonversi dari {local} dengan kurs pesanan yang dikunci). Bank atau dompet Anda dapat memakai kursnya sendiri, sehingga jumlah lokal yang didebit bisa sedikit berbeda."
   },
   "payAdmin": {
     "intro": "Penyedia pembayaran online, biaya per metode, dan tarif pajak per negara.",
@@ -1692,7 +1702,9 @@
     "cancelQuote": "Batalkan",
     "cancelConfirm": "Batalkan penawaran ini? Pelanggan tidak bisa memesan dari penawaran ini lagi.",
     "newOrderTitle": "Pesan untuk pelanggan",
-    "newOrderIntro": "Buat pesanan untuk pelanggan terdaftar. Total dihitung sistem; pelanggan melihat dan membayar di akunnya."
+    "newOrderIntro": "Buat pesanan untuk pelanggan terdaftar. Total dihitung sistem; pelanggan melihat dan membayar di akunnya.",
+    "localEstimate": "Sekitar {amount} (kurs hari ini 1 USD = {rate} {currency}, dikunci saat penawaran dibuat)",
+    "fxMissing": "Belum ada kurs {currency}, jadi penawaran belum bisa dibuat. Kurs diperbarui setiap hari, atau admin dapat memasukkannya di halaman Harga."
   },
   "quotePage": {
     "title": "Penawaran {no}",
@@ -1710,7 +1722,7 @@
     "qty": "Jumlah",
     "lineTotal": "Subtotal",
     "total": "Total",
-    "taxNote": "Harga dalam USD, belum termasuk pajak. Checkout menampilkan mata uang lokal dan menambahkan pajak negara Anda; jumlah akhir ditetapkan saat memesan.",
+    "taxNote": "Harga satuan ditetapkan dalam USD. Pajak mengikuti tarif negara Anda dan biaya metode pembayaran ditambahkan saat membayar; jumlah akhir tertera pada pesanan.",
     "closed": {
       "accepted": "Penawaran ini sudah dipesan. Lihat di Pesanan saya.",
       "expired": "Penawaran sudah kedaluwarsa. Hubungi kami untuk penawaran baru.",
@@ -1718,7 +1730,10 @@
       "draft": "Penawaran belum diterbitkan."
     },
     "order": "Pesan sesuai penawaran",
-    "orderHint": "Keranjang akan diganti dengan produk ini lalu menuju checkout."
+    "orderHint": "Keranjang akan diganti dengan produk ini lalu menuju checkout.",
+    "taxEstimate": "{label} {rate}% (perkiraan)",
+    "totalWithTax": "Total termasuk pajak",
+    "fxLocked": "Jumlah lokal memakai kurs tanggal penawaran ({date}), 1 USD = {rate} {currency}, dan dikunci; pesanan dari penawaran ini selama masih berlaku memakai kurs tersebut."
   },
   "csPanel": {
     "title": "Pelanggan",
