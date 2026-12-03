@@ -21,10 +21,11 @@ type Conv = {
   last_message_at: string;
   last_visitor_message_at: string | null;
   agent_read_at: string | null;
+  bot_active: boolean;
   created_at: string;
 };
 
-const COLS = "id, visitor_name, visitor_contact, country_code, locale, page_url, assigned_to, status, last_message_at, last_visitor_message_at, agent_read_at, created_at";
+const COLS = "id, visitor_name, visitor_contact, country_code, locale, page_url, assigned_to, status, last_message_at, last_visitor_message_at, agent_read_at, bot_active, created_at";
 
 function unread(c: Conv) {
   return !!c.last_visitor_message_at && (!c.agent_read_at || c.last_visitor_message_at > c.agent_read_at);
@@ -114,6 +115,7 @@ export default async function Page({ params, searchParams }: {
                     </span>
                     <span className="text-xs text-gray-500">
                       {c.country_code ? tc(`countries.${c.country_code}`) : t("unknownCountry")} · {owner(c)}
+                      {c.bot_active && <> · {t("botActive")}</>}
                     </span>
                   </Link>
                 </li>
@@ -158,9 +160,10 @@ export default async function Page({ params, searchParams }: {
               <div className="flex max-h-[60dvh] min-h-[320px] flex-1 flex-col-reverse gap-3 overflow-y-auto bg-gray-50 px-4 py-4">
                 {[...messages].reverse().map((m) => {
                   const mine = m.sender === "agent";
+                  const bot = m.sender === "bot";
                   return (
-                    <div key={m.id} className={`flex max-w-[80%] flex-col gap-1 ${mine ? "items-end self-end" : "items-start self-start"}`}>
-                      <div className={`flex flex-col gap-2 px-3 py-2 text-sm ${mine ? "bg-ink text-paper" : "border border-gray-100 bg-paper"}`}>
+                    <div key={m.id} className={`flex max-w-[80%] flex-col gap-1 ${mine || bot ? "items-end self-end" : "items-start self-start"}`}>
+                      <div className={`flex flex-col gap-2 px-3 py-2 text-sm ${mine ? "bg-ink text-paper" : bot ? "border border-accent-soft bg-sand" : "border border-gray-100 bg-paper"}`}>
                         {m.image && (
                           <a href={m.image} target="_blank" rel="noopener noreferrer">
                             {/* eslint-disable-next-line @next/next/no-img-element -- 对话图片为私有桶签名链接 */}
@@ -169,7 +172,7 @@ export default async function Page({ params, searchParams }: {
                         )}
                         {m.body && <p className="whitespace-pre-wrap break-words">{m.body}</p>}
                       </div>
-                      <span className="text-[11px] text-gray-500">{mine ? t("agent") : who(selected)} · {fmt(m.created_at)}</span>
+                      <span className="text-[11px] text-gray-500">{mine ? t("agent") : bot ? t("bot") : who(selected)} · {fmt(m.created_at)}</span>
                     </div>
                   );
                 })}

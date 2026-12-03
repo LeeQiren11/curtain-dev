@@ -405,8 +405,8 @@
     "copied": "Copied",
     "back": "Back",
     "close": "Close",
-    "greeting": "Hello and welcome to Veluno! How can we help?",
-    "greetingCountry": "Hello, this is the Veluno {country} team. How can we help?",
+    "greeting": "Hi, I am the Veluno assistant. Ask me about fabrics, ordering or shipping. Tap “Talk to a person” any time.",
+    "greetingCountry": "Hi, I am the Veluno {country} assistant. Ask me about fabrics, ordering or shipping. Tap “Talk to a person” any time.",
     "offlineHint": "Send text or photos. If we are offline we will reply as soon as possible — leave a contact so we can reach you.",
     "placeholder": "Type a message…",
     "send": "Send",
@@ -437,7 +437,10 @@
       "upload_failed": "Photo upload failed. Please try again.",
       "conversation_not_found": "Conversation not found, or you cannot handle it.",
       "forbidden_role": "Your account cannot do this."
-    }
+    },
+    "bot": "Assistant",
+    "handoffButton": "Talk to a person",
+    "handoffText": "Talk to a human agent"
   },
   "forbidden": {
     "title": "No access",
@@ -1024,6 +1027,10 @@
       "support": {
         "title": "Service team",
         "desc": "Service team cards on the Service page"
+      },
+      "faq": {
+        "title": "Chatbot knowledge base",
+        "desc": "The live-chat bot answers from these Q&As (title = question, body = answer, comma-separated keywords in any language). It hands off to a person when unsure."
       }
     },
     "viewOnSite": "View on website",
@@ -1053,7 +1060,9 @@
       "date": "Dates",
       "booth": "Booth",
       "category": "Category",
-      "channel": "Channel"
+      "channel": "Channel",
+      "keywords": "Keywords (comma separated)",
+      "topic": "Topic"
     },
     "toneHint": "charcoal / champagne / ivory / sage / navy / taupe",
     "linkHint": "Use /factories for site pages or a full URL",
@@ -1134,6 +1143,8 @@
     "sending": "Sending…",
     "attach": "Send a photo",
     "attached": "Photo selected: {name}",
-    "sendFailed": "Could not send. Please try again."
+    "sendFailed": "Could not send. Please try again.",
+    "bot": "Bot",
+    "botActive": "Bot handling"
   }
 }

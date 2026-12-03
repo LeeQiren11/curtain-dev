@@ -148,3 +148,9 @@
 - 管理员在“用户”页给客服设置负责国家（agent_countries）。
 - 后台所有页面自动显示返回上一级；注册、找回密码、403 页补了面包屑。
 - 迁移 0017_live_chat.sql；pgTAP 080。
+
+## 2026-12-03 在线咨询机器人（免费）
+
+- 访客在“在线咨询”发消息后，机器人先接待：优先用 Cloudflare Workers AI（wrangler.jsonc 的 `ai` 绑定）按知识库作答，每日最多 `BOT_AI_DAILY_LIMIT`（默认 150）次，远低于免费额度；不可用或超出时按关键词匹配知识库；答不了、访客要求人工、或只发图片时转人工（bot_active=false）。客服一回复机器人也停止。
+- 知识库 = 后台“网站内容 → 机器人知识库”（cms_items kind=faq），初始 25 条：窗帘面料、订单流程、海运常识。
+- 迁移 0018_chat_bot.sql；pgTAP 090；单测 tests/unit/bot-engine.test.ts。

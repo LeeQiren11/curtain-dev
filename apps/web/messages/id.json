@@ -405,8 +405,8 @@
     "copied": "Tersalin",
     "back": "Kembali",
     "close": "Tutup",
-    "greeting": "Halo, selamat datang di Veluno! Ada yang bisa kami bantu?",
-    "greetingCountry": "Halo, ini tim Veluno {country}. Ada yang bisa kami bantu?",
+    "greeting": "Halo, saya asisten Veluno. Tanyakan soal kain, pemesanan, atau pengiriman. Ketuk “Bicara dengan agen” kapan saja.",
+    "greetingCountry": "Halo, saya asisten Veluno {country}. Tanyakan soal kain, pemesanan, atau pengiriman. Ketuk “Bicara dengan agen” kapan saja.",
     "offlineHint": "Anda bisa kirim teks atau foto. Jika kami offline, kami balas secepatnya — tinggalkan kontak Anda.",
     "placeholder": "Tulis pesan…",
     "send": "Kirim",
@@ -437,7 +437,10 @@
       "upload_failed": "Gagal mengunggah foto, coba lagi.",
       "conversation_not_found": "Obrolan tidak ditemukan.",
       "forbidden_role": "Akun Anda tidak berwenang."
-    }
+    },
+    "bot": "Asisten",
+    "handoffButton": "Bicara dengan agen",
+    "handoffText": "Bicara dengan agen manusia"
   },
   "forbidden": {
     "title": "Tidak ada akses",
@@ -1024,6 +1027,10 @@
       "support": {
         "title": "Tim layanan",
         "desc": "Kartu tim di halaman Layanan"
+      },
+      "faq": {
+        "title": "Basis pengetahuan chatbot",
+        "desc": "Chatbot menjawab berdasarkan tanya jawab ini."
       }
     },
     "viewOnSite": "Lihat di situs",
@@ -1053,7 +1060,9 @@
       "date": "Tanggal",
       "booth": "Booth",
       "category": "Kategori",
-      "channel": "Kanal"
+      "channel": "Kanal",
+      "keywords": "Kata kunci",
+      "topic": "Topik"
     },
     "toneHint": "charcoal / champagne / ivory / sage / navy / taupe",
     "linkHint": "Halaman internal pakai /factories",
@@ -1134,6 +1143,8 @@
     "sending": "Mengirim…",
     "attach": "Kirim foto",
     "attached": "Foto dipilih: {name}",
-    "sendFailed": "Gagal mengirim."
+    "sendFailed": "Gagal mengirim.",
+    "bot": "Bot",
+    "botActive": "Bot menangani"
   }
 }

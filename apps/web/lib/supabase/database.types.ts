@@ -177,6 +177,7 @@ export type Database = {
         Row: {
           agent_read_at: string | null
           assigned_to: string | null
+          bot_active: boolean
           country_code: string | null
           created_at: string
           customer_id: string | null
@@ -194,6 +195,7 @@ export type Database = {
         Insert: {
           agent_read_at?: string | null
           assigned_to?: string | null
+          bot_active?: boolean
           country_code?: string | null
           created_at?: string
           customer_id?: string | null
@@ -211,6 +213,7 @@ export type Database = {
         Update: {
           agent_read_at?: string | null
           assigned_to?: string | null
+          bot_active?: boolean
           country_code?: string | null
           created_at?: string
           customer_id?: string | null

@@ -1,5 +1,5 @@
 /** 网页对话前后端共用的类型与限制（纯数据，可在客户端引用） */
-export type ChatSender = "visitor" | "agent" | "system";
+export type ChatSender = "visitor" | "agent" | "system" | "bot";
 
 export type ChatMessage = {
   id: number;

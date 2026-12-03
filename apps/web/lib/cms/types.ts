@@ -3,7 +3,7 @@ import type { I18nText } from "@/lib/i18n/pick";
 export const SITE_SLUGS = ["about", "manufacturers", "exhibitions", "showrooms", "offices", "service"] as const;
 export type SiteSlug = (typeof SITE_SLUGS)[number];
 
-export const CMS_KINDS = ["banner", "office", "partner", "exhibition", "showroom", "gallery", "support"] as const;
+export const CMS_KINDS = ["banner", "office", "partner", "exhibition", "showroom", "gallery", "support", "faq"] as const;
 export type CmsKind = (typeof CMS_KINDS)[number];
 
 /** 各类条目在后台可编辑的 meta 字段（自由文本）。 */
@@ -15,6 +15,7 @@ export const CMS_META_FIELDS: Record<CmsKind, readonly string[]> = {
   showroom: ["country_code", "phone", "hours", "map_url"],
   gallery: ["category"],
   support: ["channel", "hours"],
+  faq: ["keywords", "topic"],
 };
 
 export type SitePage = {
