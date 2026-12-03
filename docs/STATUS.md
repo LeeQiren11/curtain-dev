@@ -136,4 +136,5 @@
 | 合作酒店 logo | 无 | 页尾 logo 墙为后台可替换的**中性占位**。真实酒店品牌 logo 受商标保护，须取得授权后由管理员上传 | 商标风险，未按“随意生成知名品牌 logo”执行 |
 
 迁移：`0016_storefront_cms_cs_review.sql`。XTransfer：`lib/payments/xtransfer.ts`（当前手动模式，API 模式预留，见文件注释），到账通知 `/api/webhooks/xtransfer` 只校验密钥、不改数据（9.5）。
-未完成：0016 的 pgTAP 测试未编写；XTransfer 商户 API 未接（需负责人向 XTransfer 申请文档与沙箱）。
+测试：新增 `070_cs_review.test.sql`（26 条）；010 中“客服主管看不到未确认订单”与 020 超时起算两处断言按新规则更新，020/030/040/050/063 在事务内把新订单默认为已审核（这些文件测的是审核之后的规则）。本地 PostgreSQL 16 + pgTAP 从空库全部通过（501 条）。
+未完成：XTransfer 商户 API 未接（需负责人向 XTransfer 申请文档与沙箱）。

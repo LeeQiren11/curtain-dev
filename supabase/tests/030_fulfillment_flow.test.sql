@@ -3,6 +3,10 @@
 -- 对应手册 8.2、8.3、13.2、13.6、7.4、16.2（全款主流程、定金主流程、多厂家拆单）
 -- =====================================================================
 begin;
+-- 0016 起首付凭证须在客服审核通过后才能提交（fn_payments_require_cs_review）。
+-- 本文件验证的是审核之后的付款/履约规则，这里让本事务内新建订单默认视为已审核；
+-- 审核闸门本身由 070_cs_review.test.sql 覆盖。事务结束回滚，不影响其他文件。
+alter table orders alter column cs_review set default 'approved';
 set local search_path to extensions, public;
 
 select plan(90);
