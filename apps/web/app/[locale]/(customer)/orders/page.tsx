@@ -17,6 +17,7 @@ type Row = {
   order_no: string;
   status: string;
   total_usd: number;
+  tax_usd: number;
   display_currency: string;
   fx_usd_to_local: number;
   created_at: string;
@@ -37,7 +38,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const db = await createClient();
   const { data, error } = await db
     .from("orders")
-    .select("id, order_no, status, total_usd, display_currency, fx_usd_to_local, created_at")
+    .select("id, order_no, status, total_usd, tax_usd, display_currency, fx_usd_to_local, created_at")
     .order("created_at", { ascending: false });
 
   if (error) return <EmptyState title={t("loadFailed")} />;
@@ -67,7 +68,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                   <span className="text-xs text-gray-500 tabular-nums">{formatDate(row.created_at, l)}</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-sm tabular-nums">{formatMoney(orderLocalAmount(row.total_usd, row.display_currency, row.fx_usd_to_local), row.display_currency, l)}</span>
+                  <span className="text-sm tabular-nums">{formatMoney(orderLocalAmount(Number(row.total_usd) + Number(row.tax_usd ?? 0), row.display_currency, row.fx_usd_to_local), row.display_currency, l)}</span>
                   <Badge tone={orderTone(row.status)}>{t(`status.${row.status}`)}</Badge>
                 </div>
               </Link>
