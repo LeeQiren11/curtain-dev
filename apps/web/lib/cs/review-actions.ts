@@ -43,7 +43,7 @@ export async function reviewOrderAction(_prev: ReviewResult, formData: FormData)
   if (decision === "approve") {
     const { data: order } = await db
       .from("orders")
-      .select("order_no, country_code, display_currency, total_usd, fx_usd_to_local")
+      .select("order_no, country_code, display_currency, total_usd, tax_usd, fx_usd_to_local")
       .eq("id", orderId)
       .maybeSingle();
     if (!order) return { ok: false, code: "order_not_found" };
@@ -52,7 +52,7 @@ export async function reviewOrderAction(_prev: ReviewResult, formData: FormData)
       countryCode: order.country_code,
       currency: order.display_currency,
       referenceCode: "",
-      amountLocal: Math.round(Number(order.total_usd) * Number(order.fx_usd_to_local) * 100) / 100,
+      amountLocal: Math.round((Number(order.total_usd) + Number(order.tax_usd ?? 0)) * Number(order.fx_usd_to_local) * 100) / 100,
     });
     extra = { ...collection };
   }

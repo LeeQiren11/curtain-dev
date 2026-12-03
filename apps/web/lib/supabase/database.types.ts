@@ -345,6 +345,7 @@ export type Database = {
       }
       countries: {
         Row: {
+          tax_note: string | null
           code: string
           currency: string
           default_locale: string
@@ -357,6 +358,7 @@ export type Database = {
           timezone: string
         }
         Insert: {
+          tax_note?: string | null
           code: string
           currency: string
           default_locale: string
@@ -369,6 +371,7 @@ export type Database = {
           timezone: string
         }
         Update: {
+          tax_note?: string | null
           code?: string
           currency?: string
           default_locale?: string
@@ -874,6 +877,9 @@ export type Database = {
       }
       orders: {
         Row: {
+          tax_label: string | null
+          tax_rate: number
+          tax_usd: number
           cancel_reason: string | null
           consignee: Json
           country_code: string
@@ -900,6 +906,9 @@ export type Database = {
           total_usd: number
         }
         Insert: {
+          tax_label?: string | null
+          tax_rate?: number
+          tax_usd?: number
           cancel_reason?: string | null
           consignee: Json
           country_code: string
@@ -926,6 +935,9 @@ export type Database = {
           total_usd: number
         }
         Update: {
+          tax_label?: string | null
+          tax_rate?: number
+          tax_usd?: number
           cancel_reason?: string | null
           consignee?: Json
           country_code?: string
@@ -1087,8 +1099,146 @@ export type Database = {
           },
         ]
       }
+      payment_gateway_secrets: {
+        Row: {
+          provider: string
+          secrets: Json
+          updated_at: string
+        }
+        Insert: {
+          provider: string
+          secrets?: Json
+          updated_at?: string
+        }
+        Update: {
+          provider?: string
+          secrets?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      payment_gateway_sessions: {
+        Row: {
+          amount: number
+          checkout_url: string | null
+          completed_at: string | null
+          created_at: string
+          created_by: string | null
+          currency: string
+          external_id: string | null
+          id: string
+          method: string
+          payment_id: string
+          provider: string
+          provider_ref: string | null
+          result: Json | null
+          status: string
+        }
+        Insert: {
+          amount: number
+          checkout_url?: string | null
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          currency: string
+          external_id?: string | null
+          id?: string
+          method: string
+          payment_id: string
+          provider: string
+          provider_ref?: string | null
+          result?: Json | null
+          status?: string
+        }
+        Update: {
+          amount?: number
+          checkout_url?: string | null
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          external_id?: string | null
+          id?: string
+          method?: string
+          payment_id?: string
+          provider?: string
+          provider_ref?: string | null
+          result?: Json | null
+          status?: string
+        }
+        Relationships: []
+      }
+      payment_gateways: {
+        Row: {
+          charge_currency: string
+          countries: string[]
+          enabled: boolean
+          methods: string[]
+          mode: string
+          provider: string
+          public_config: Json
+          sort: number
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          charge_currency?: string
+          countries?: string[]
+          enabled?: boolean
+          methods?: string[]
+          mode?: string
+          provider: string
+          public_config?: Json
+          sort?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          charge_currency?: string
+          countries?: string[]
+          enabled?: boolean
+          methods?: string[]
+          mode?: string
+          provider?: string
+          public_config?: Json
+          sort?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      payment_method_fees: {
+        Row: {
+          fee_fixed_usd: number
+          fee_percent: number
+          method: string
+          note: string | null
+          sort: number
+          updated_at: string
+        }
+        Insert: {
+          fee_fixed_usd?: number
+          fee_percent?: number
+          method: string
+          note?: string | null
+          sort?: number
+          updated_at?: string
+        }
+        Update: {
+          fee_fixed_usd?: number
+          fee_percent?: number
+          method?: string
+          note?: string | null
+          sort?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       payments: {
         Row: {
+          method: string | null
+          method_fee_usd: number
+          tax_usd: number
           account_id: string | null
           account_snapshot: Json | null
           actual_amount: number
@@ -1117,6 +1267,9 @@ export type Database = {
           submitted_by: string | null
         }
         Insert: {
+          method?: string | null
+          method_fee_usd?: number
+          tax_usd?: number
           account_id?: string | null
           account_snapshot?: Json | null
           actual_amount?: number
@@ -1145,6 +1298,9 @@ export type Database = {
           submitted_by?: string | null
         }
         Update: {
+          method?: string | null
+          method_fee_usd?: number
+          tax_usd?: number
           account_id?: string | null
           account_snapshot?: Json | null
           actual_amount?: number
@@ -2370,6 +2526,29 @@ export type Database = {
           p_note?: string
           p_order_id: string
         }
+        Returns: Json
+      }
+      fn_admin_gateway_secret_keys: { Args: never; Returns: { keys: string[]; provider: string }[] }
+      fn_admin_save_gateway: {
+        Args: {
+          p_charge_currency: string
+          p_clear?: string[]
+          p_countries: string[]
+          p_enabled: boolean
+          p_methods: string[]
+          p_mode: string
+          p_provider: string
+          p_public: Json
+          p_secrets?: Json
+        }
+        Returns: Json
+      }
+      fn_gateway_payment_succeeded: {
+        Args: { p_amount: number; p_currency: string; p_provider_ref: string; p_result?: Json; p_session_id: string }
+        Returns: Json
+      }
+      fn_payment_start: {
+        Args: { p_method: string; p_payment_id: string; p_provider?: string }
         Returns: Json
       }
       fn_dispatch_order: { Args: { p_order_id: string }; Returns: number }

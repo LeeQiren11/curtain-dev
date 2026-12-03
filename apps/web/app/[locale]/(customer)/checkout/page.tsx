@@ -19,7 +19,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
   const db = await createClient();
   // 已开放国家（用于国家选择）
-  const { data: countries } = await db.from("countries").select("code, currency").eq("enabled", true).order("sort");
+  const { data: countries } = await db.from("countries").select("code, currency, tax_label, tax_rate").eq("enabled", true).order("sort");
 
   // 只有"真能收钱"的国家才允许下单：占位账户（PLACEHOLDER / 纯零账号）一律排除，
   // 否则客户会拿到一个假账号去打款。真实账户导入后自动放行，不需要改代码。
@@ -36,7 +36,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <CheckoutClient
       countries={(countries ?? [])
         .filter((c) => payable.has(c.code))
-        .map((c) => ({ code: c.code, currency: c.currency }))}
+        .map((c) => ({ code: c.code, currency: c.currency, taxLabel: c.tax_label, taxRate: Number(c.tax_rate ?? 0) }))}
     />
     </div>
   );
