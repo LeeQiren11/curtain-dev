@@ -237,7 +237,7 @@
       "save_failed": "Gagal menyimpan. Silakan coba lagi."
     },
     "saved": "Tersimpan. Harga jual sudah dihitung ulang.",
-    "fxAutoNote": "Kurs mata uang pelanggan (VND, IDR, THB, MYR, dll.) diperbarui setiap hari dari ExchangeRate-API. Kurs yang berbeda lebih dari 15% dari sebelumnya tidak diterapkan otomatis; masukkan secara manual. CNY hanya manual karena menentukan harga jual USD. Setiap pesanan dan penawaran mengunci kursnya saat dibuat.",
+    "fxAutoNote": "Kurs mata uang pelanggan (VND, IDR, THB, MYR, dll.) diperbarui otomatis setiap hari dari ExchangeRate-API; tidak perlu input manual. Jika kurs berubah lebih dari 15% dari hari sebelumnya, kurs ditahan dulu (untuk berjaga jika sumber data salah) dan diterapkan otomatis bila masih di level itu setelah 3 hari. CNY hanya manual karena menentukan harga jual USD. Setiap pesanan dan penawaran mengunci kursnya saat dibuat.",
     "fxSource": "Sumber",
     "fxManual": "Manual"
   },
@@ -1720,7 +1720,7 @@
     "newOrderTitle": "Pesan untuk pelanggan",
     "newOrderIntro": "Buat pesanan untuk pelanggan terdaftar. Total dihitung sistem; pelanggan melihat dan membayar di akunnya.",
     "localEstimate": "Sekitar {amount} (kurs hari ini 1 USD = {rate} {currency}, dikunci saat penawaran dibuat)",
-    "fxMissing": "Belum ada kurs {currency}, jadi penawaran belum bisa dibuat. Kurs diperbarui setiap hari, atau admin dapat memasukkannya di halaman Harga."
+    "fxMissing": "Belum ada kurs {currency}, jadi penawaran belum bisa dibuat. Kurs diperbarui otomatis setiap hari; silakan coba lagi nanti."
   },
   "quotePage": {
     "title": "Penawaran {no}",

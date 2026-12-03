@@ -5,7 +5,7 @@
  *   1. ExchangeRate-API 开放接口 https://open.er-api.com/v6/latest/USD（每天更新一次，需注明来源）
  *   2. 备用：fawazahmed0/exchange-api（jsDelivr CDN，每天更新）
  * 取到的汇率交给数据库 fn_fx_record_rates 写入：只写已开放国家的币种（不含 USD、CNY），
- * 距上一条不足 20 小时跳过，偏离上一条超过 15% 拒收。CNY 不自动更新（它决定 SKU 的 USD 售价）。
+ * 距上一条不足 20 小时跳过；与 72 小时内的自动汇率相差超过 15% 拒收（0024）。CNY 不自动更新（它决定 SKU 的 USD 售价）。
  *
  * 汇率含义统一为“1 USD = 多少本币”，与 fx_rates.rate、orders.fx_usd_to_local 一致。
  */
