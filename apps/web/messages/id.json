@@ -76,7 +76,9 @@
     "adminUsers": "Pengguna & peran",
     "adminAudit": "Log audit",
     "uiPreview": "Pratinjau komponen",
-    "csShipments": "Progres pengiriman"
+    "csShipments": "Progres pengiriman",
+    "factoryAlbums": "Katalog digital",
+    "adminAlbums": "Tinjau katalog digital"
   },
   "home": {
     "headline": "Kain gorden pilihan untuk hotel dan interior premium",
@@ -509,7 +511,17 @@
     "save_failed": "Gagal menyimpan.",
     "file_type_invalid": "Hanya JPG, PNG, WebP, SVG.",
     "file_too_large": "Gambar maksimal 10 MB.",
-    "upload_failed": "Unggah gambar gagal."
+    "upload_failed": "Unggah gambar gagal.",
+    "album_pages_required": "Katalog minimal satu halaman.",
+    "album_too_many_pages": "Katalog maksimal 300 halaman.",
+    "album_pdf_required": "Unggah file PDF.",
+    "album_file_invalid": "Tautan file tidak valid, unggah ulang.",
+    "album_not_found": "Katalog tidak ditemukan.",
+    "render_failed": "Halaman PDF gagal diubah. Coba file lain atau unggah gambar.",
+    "category_required": "Pilih kategori.",
+    "name_zh_required": "Isi nama dalam bahasa Mandarin.",
+    "upload_type_mismatch": "Jenis file tidak sesuai isinya.",
+    "upload_empty": "File kosong."
   },
   "finance": {
     "title": "Pembayaran menunggu peninjauan",
@@ -1148,5 +1160,70 @@
     "sendFailed": "Gagal mengirim.",
     "bot": "Bot",
     "botActive": "Bot menangani"
+  },
+  "albums": {
+    "publicTitle": "Katalog digital",
+    "unavailable": "Katalog sedang tidak tersedia",
+    "loadFailed": "Katalog gagal dimuat. Muat ulang halaman.",
+    "pages": "{n} halaman",
+    "pageAlt": "{title}, halaman {n}",
+    "prev": "Halaman sebelumnya",
+    "next": "Halaman berikutnya",
+    "fullscreen": "Layar penuh",
+    "zoom": "Lihat gambar besar",
+    "downloadPdf": "Unduh PDF",
+    "thumbnails": "Gambar kecil halaman",
+    "goToPage": "Ke halaman {n}",
+    "uploadTitle": "Unggah katalog digital",
+    "uploadIntro": "Unggah PDF brosur produk atau sekumpulan foto produk, sistem membuat katalog yang bisa dibalik. Setelah ditinjau, katalog tampil di kategori sampel yang sesuai.",
+    "uploadIntroAdmin": "Unggah katalog platform (PDF atau gambar), langsung terbit.",
+    "mode": "Cara unggah",
+    "modes": {
+      "pdf": "Unggah PDF",
+      "images": "Unggah gambar"
+    },
+    "pdfFile": "File PDF",
+    "imageFiles": "Gambar (pilih beberapa; urutan halaman sesuai pilihan, yang pertama jadi sampul)",
+    "pdfHint": "Maksimal 30 MB dan 300 halaman. Halaman diubah di browser Anda, file panjang butuh sedikit waktu. Jangan tutup halaman ini.",
+    "imagesHint": "JPG, PNG, atau WebP, maks. 10 MB per gambar dan 300 gambar, otomatis dikompres.",
+    "category": "Kategori sampel",
+    "categoryOther": "Lainnya",
+    "titleLabel": "Judul katalog (wajib bahasa Mandarin)",
+    "pickFiles": "Pilih file yang akan diunggah.",
+    "submit": "Kirim untuk ditinjau",
+    "submitAdmin": "Unggah dan terbitkan",
+    "uploading": "Mengunggah…",
+    "done": "Terkirim, menunggu tinjauan.",
+    "doneAdmin": "Sudah terbit",
+    "progress": {
+      "pdf": "Mengunggah PDF…",
+      "page": "Membuat halaman {n} dari {total}…",
+      "saving": "Menyimpan katalog…"
+    },
+    "factoryTitle": "Katalog digital",
+    "factoryIntro": "Unggah PDF atau foto produk untuk membuat katalog digital. Setelah ditinjau, pembeli bisa melihatnya di kategori sampel.",
+    "mine": "Katalog kami",
+    "adminTitle": "Tinjau katalog digital",
+    "adminIntro": "Tinjau katalog dari pabrik atau unggah katalog platform. Katalog terbit tampil di kategori sampel dan halaman pabrik.",
+    "pendingTitle": "Menunggu tinjauan ({n})",
+    "allTitle": "Semua katalog",
+    "empty": "Belum ada katalog",
+    "platform": "Platform",
+    "status": {
+      "pending_review": "Ditinjau",
+      "published": "Terbit",
+      "rejected": "Ditolak",
+      "archived": "Diturunkan"
+    },
+    "reviewNote": "Catatan tinjauan",
+    "view": "Lihat di situs",
+    "previewFirst": "Pratinjau halaman pertama",
+    "delete": "Hapus",
+    "deleteConfirm": "Hapus katalog ini?",
+    "publish": "Terbitkan",
+    "reject": "Tolak",
+    "rejectReason": "Alasan penolakan",
+    "archive": "Turunkan",
+    "archiveConfirm": "Turunkan katalog ini dari situs?"
   }
 }

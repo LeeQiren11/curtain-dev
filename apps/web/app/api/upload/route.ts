@@ -3,7 +3,7 @@ import { z } from "zod";
 import { getSession } from "@/lib/auth/session";
 import type { Role } from "@/lib/auth/roles";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { BUCKETS, type BucketKey } from "@/lib/storage/buckets";
+import { ALBUM_PDF_MAX_BYTES, BUCKETS, type BucketKey } from "@/lib/storage/buckets";
 import { checkUpload, sha256Hex } from "@/lib/security/upload";
 import { LIMITS, rateLimit } from "@/lib/security/rate-limit";
 import { badRequest, forbidden, tooMany, unauthorized } from "@/lib/security/http";
@@ -25,23 +25,29 @@ const WRITERS: Record<BucketKey, readonly Role[]> = {
   productImages: ["factory", "admin"],
   factoryImages: ["factory", "admin"],
   customsDocs: ["warehouse", "admin"],
+  catalogAlbums: ["factory", "admin"],
 };
+
+// 电子图册一次要传几十页图片，单独计数并放宽到每分钟 200 次
+const ALBUM_RATE = { limit: 200, windowMs: 60_000 };
 
 const purposeSchema = z.enum(Object.keys(BUCKETS) as [BucketKey, ...BucketKey[]]);
 
 export async function POST(req: Request) {
   const session = await getSession();
   if (!session) return unauthorized();
-  if (!rateLimit(`upload:${session.userId}`, LIMITS.upload.limit, LIMITS.upload.windowMs)) return tooMany();
 
   const form = await req.formData().catch(() => null);
   const file = form?.get("file");
   const purpose = purposeSchema.safeParse(form?.get("purpose"));
   if (!(file instanceof File) || !purpose.success) return badRequest();
+  const album = purpose.data === "catalogAlbums";
+  const rate = album ? ALBUM_RATE : LIMITS.upload;
+  if (!rateLimit(`upload:${album ? "album:" : ""}${session.userId}`, rate.limit, rate.windowMs)) return tooMany();
   if (!WRITERS[purpose.data].includes(session.role)) return forbidden();
 
   const bytes = new Uint8Array(await file.arrayBuffer());
-  const check = checkUpload(bytes, file.type);
+  const check = checkUpload(bytes, file.type, album ? { pdfMaxBytes: ALBUM_PDF_MAX_BYTES } : {});
   if (!check.ok) return badRequest(check.code);
 
   const hash = sha256Hex(bytes);
@@ -52,5 +58,7 @@ export async function POST(req: Request) {
     .upload(path, bytes, { contentType: check.mime, upsert: false });
   if (error && !/exists/i.test(error.message)) return NextResponse.json({ error: "upload_failed" }, { status: 500 });
 
-  return NextResponse.json({ bucket: bucket.id, path, hash });
+  // 公开桶直接给出公开地址（电子图册、产品图）；私有桶只返回路径，查看时另行签名
+  const url = bucket.public ? createAdminClient().storage.from(bucket.id).getPublicUrl(path).data.publicUrl : null;
+  return NextResponse.json({ bucket: bucket.id, path, hash, url });
 }

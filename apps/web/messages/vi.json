@@ -76,7 +76,9 @@
     "adminUsers": "Người dùng & vai trò",
     "adminAudit": "Nhật ký kiểm toán",
     "uiPreview": "Xem trước thành phần",
-    "csShipments": "Tiến độ vận chuyển"
+    "csShipments": "Tiến độ vận chuyển",
+    "factoryAlbums": "Catalogue điện tử",
+    "adminAlbums": "Duyệt catalogue điện tử"
   },
   "home": {
     "headline": "Vải rèm tuyển chọn cho khách sạn và không gian cao cấp",
@@ -509,7 +511,17 @@
     "save_failed": "Lưu thất bại.",
     "file_type_invalid": "Chỉ hỗ trợ JPG, PNG, WebP, SVG.",
     "file_too_large": "Ảnh tối đa 10MB.",
-    "upload_failed": "Tải ảnh thất bại."
+    "upload_failed": "Tải ảnh thất bại.",
+    "album_pages_required": "Catalogue cần ít nhất một trang.",
+    "album_too_many_pages": "Catalogue tối đa 300 trang.",
+    "album_pdf_required": "Vui lòng tải lên tệp PDF.",
+    "album_file_invalid": "Liên kết tệp không hợp lệ, vui lòng tải lại.",
+    "album_not_found": "Không tìm thấy catalogue.",
+    "render_failed": "Không chuyển đổi được trang PDF. Hãy thử tệp khác hoặc tải ảnh.",
+    "category_required": "Vui lòng chọn danh mục.",
+    "name_zh_required": "Vui lòng nhập tên tiếng Trung.",
+    "upload_type_mismatch": "Loại tệp không khớp với nội dung.",
+    "upload_empty": "Tệp trống."
   },
   "finance": {
     "title": "Thanh toán chờ duyệt",
@@ -1148,5 +1160,70 @@
     "sendFailed": "Gửi thất bại.",
     "bot": "Bot",
     "botActive": "Bot đang trả lời"
+  },
+  "albums": {
+    "publicTitle": "Catalogue điện tử",
+    "unavailable": "Catalogue tạm thời không khả dụng",
+    "loadFailed": "Không tải được catalogue. Vui lòng tải lại trang.",
+    "pages": "{n} trang",
+    "pageAlt": "{title}, trang {n}",
+    "prev": "Trang trước",
+    "next": "Trang sau",
+    "fullscreen": "Toàn màn hình",
+    "zoom": "Xem ảnh lớn",
+    "downloadPdf": "Tải PDF",
+    "thumbnails": "Ảnh thu nhỏ các trang",
+    "goToPage": "Đến trang {n}",
+    "uploadTitle": "Tải lên catalogue điện tử",
+    "uploadIntro": "Tải lên PDF catalogue sản phẩm hoặc một bộ ảnh sản phẩm, hệ thống tự tạo catalogue lật trang. Sau khi duyệt sẽ hiển thị trong danh mục mẫu tương ứng.",
+    "uploadIntroAdmin": "Tải lên catalogue của nền tảng (PDF hoặc ảnh), đăng ngay.",
+    "mode": "Cách tải lên",
+    "modes": {
+      "pdf": "Tải PDF",
+      "images": "Tải ảnh"
+    },
+    "pdfFile": "Tệp PDF",
+    "imageFiles": "Ảnh (chọn nhiều; thứ tự trang theo thứ tự chọn, ảnh đầu là bìa)",
+    "pdfHint": "Tối đa 30 MB và 300 trang. Các trang được chuyển đổi ngay trên trình duyệt, tệp dài cần chút thời gian. Vui lòng không đóng trang.",
+    "imagesHint": "JPG, PNG hoặc WebP, mỗi ảnh tối đa 10 MB, tối đa 300 ảnh, tự động nén.",
+    "category": "Danh mục mẫu",
+    "categoryOther": "Khác",
+    "titleLabel": "Tiêu đề (bắt buộc tiếng Trung)",
+    "pickFiles": "Vui lòng chọn tệp để tải lên.",
+    "submit": "Gửi duyệt",
+    "submitAdmin": "Tải lên và đăng",
+    "uploading": "Đang tải lên…",
+    "done": "Đã gửi, đang chờ duyệt.",
+    "doneAdmin": "Đã đăng",
+    "progress": {
+      "pdf": "Đang tải PDF…",
+      "page": "Đang tạo trang {n}/{total}…",
+      "saving": "Đang lưu catalogue…"
+    },
+    "factoryTitle": "Catalogue điện tử",
+    "factoryIntro": "Tải PDF hoặc ảnh sản phẩm để tạo catalogue điện tử. Sau khi duyệt, khách hàng xem được trong danh mục mẫu.",
+    "mine": "Catalogue của xưởng",
+    "adminTitle": "Duyệt catalogue điện tử",
+    "adminIntro": "Duyệt catalogue do xưởng gửi hoặc tải catalogue của nền tảng. Catalogue đã đăng hiển thị trong danh mục mẫu và trang nhà máy.",
+    "pendingTitle": "Chờ duyệt ({n})",
+    "allTitle": "Tất cả catalogue",
+    "empty": "Chưa có catalogue",
+    "platform": "Nền tảng",
+    "status": {
+      "pending_review": "Chờ duyệt",
+      "published": "Đã đăng",
+      "rejected": "Bị từ chối",
+      "archived": "Đã gỡ"
+    },
+    "reviewNote": "Ý kiến duyệt",
+    "view": "Xem trên web",
+    "previewFirst": "Xem trang đầu",
+    "delete": "Xóa",
+    "deleteConfirm": "Xóa catalogue này?",
+    "publish": "Đăng",
+    "reject": "Từ chối",
+    "rejectReason": "Lý do từ chối",
+    "archive": "Gỡ",
+    "archiveConfirm": "Gỡ catalogue này khỏi trang web?"
   }
 }

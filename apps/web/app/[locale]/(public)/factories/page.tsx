@@ -8,6 +8,7 @@ import { asI18n, pick } from "@/lib/i18n/pick";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { localeAlternates } from "@/lib/seo/alternates";
+import { AlbumCards, type PublicAlbum } from "@/components/albums/AlbumCards";
 import type { Locale } from "@/lib/i18n/config";
 
 const CATEGORIES = ["curtain", "sheer", "sofa"] as const;
@@ -34,13 +35,19 @@ export default async function FactoriesPage({
   const t = await getTranslations("page");
   const tc = await getTranslations("category");
   const tcatalog = await getTranslations("catalog");
+  const talbum = await getTranslations("albums");
 
   if (!isSupabaseConfigured()) return <EmptyState title={tcatalog("unavailable")} />;
 
   const db = await createClient();
-  const [{ data: factories }, { data: skus }] = await Promise.all([
+  const validCategory = category && CATEGORIES.includes(category as (typeof CATEGORIES)[number]) ? category : null;
+  let albumQuery = db.from("v_public_albums").select("id, title, cover_url, page_count, factory_code, source, category")
+    .order("sort").order("published_at", { ascending: false }).limit(24);
+  if (validCategory) albumQuery = albumQuery.eq("category", validCategory);
+  const [{ data: factories }, { data: skus }, { data: albums }] = await Promise.all([
     db.from("v_public_factories").select("id, code, name, intro, cover_url").order("code"),
     db.from("v_public_skus").select("factory_code, category"),
+    albumQuery,
   ]);
 
   // 构建 厂家 code → 品类集合 映射，用于品类筛选
@@ -79,6 +86,15 @@ export default async function FactoriesPage({
           </Link>
         ))}
       </nav>
+
+      {/* 电子图册：工厂上传的 PDF / 图片生成的翻页图册，按样本分类显示 */}
+      {(albums ?? []).length > 0 && (
+        <section className="flex flex-col gap-4" aria-labelledby="albums-heading">
+          <h2 id="albums-heading" className="font-display text-xl font-medium">{talbum("publicTitle")}</h2>
+          <AlbumCards albums={(albums ?? []) as PublicAlbum[]} locale={l} />
+          <h2 className="mt-4 font-display text-xl font-medium">{t("factories")}</h2>
+        </section>
+      )}
 
       {filtered.length === 0 ? (
         <EmptyState title={tcatalog("noProducts")} />

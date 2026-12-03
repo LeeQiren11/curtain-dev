@@ -76,7 +76,9 @@
     "adminUsers": "Users & roles",
     "adminAudit": "Audit log",
     "uiPreview": "Component preview",
-    "csShipments": "Shipment progress"
+    "csShipments": "Shipment progress",
+    "factoryAlbums": "E-catalogs",
+    "adminAlbums": "E-catalog review"
   },
   "home": {
     "headline": "Curtain fabrics curated for hotels and fine interiors",
@@ -509,7 +511,17 @@
     "save_failed": "Could not save. Please try again.",
     "file_type_invalid": "Only JPG, PNG, WebP or SVG images are allowed.",
     "file_too_large": "Images must be 10 MB or smaller.",
-    "upload_failed": "Image upload failed."
+    "upload_failed": "Image upload failed.",
+    "album_pages_required": "A catalog needs at least one page.",
+    "album_too_many_pages": "A catalog can have up to 300 pages.",
+    "album_pdf_required": "Please upload a PDF file.",
+    "album_file_invalid": "The file link is not valid. Please upload again.",
+    "album_not_found": "Catalog not found.",
+    "render_failed": "Could not convert the PDF pages. Try another file or upload images instead.",
+    "category_required": "Please choose a category.",
+    "name_zh_required": "Please enter the Chinese name.",
+    "upload_type_mismatch": "The file type does not match its content.",
+    "upload_empty": "The file is empty."
   },
   "finance": {
     "title": "Pending payment review",
@@ -1148,5 +1160,70 @@
     "sendFailed": "Could not send. Please try again.",
     "bot": "Bot",
     "botActive": "Bot handling"
+  },
+  "albums": {
+    "publicTitle": "E-catalogs",
+    "unavailable": "Catalogs are unavailable right now",
+    "loadFailed": "Could not load catalogs. Please refresh.",
+    "pages": "{n} pages",
+    "pageAlt": "{title}, page {n}",
+    "prev": "Previous page",
+    "next": "Next page",
+    "fullscreen": "Full screen",
+    "zoom": "Open large image",
+    "downloadPdf": "Download PDF",
+    "thumbnails": "Page thumbnails",
+    "goToPage": "Go to page {n}",
+    "uploadTitle": "Upload an e-catalog",
+    "uploadIntro": "Upload a product brochure PDF or a set of product photos and we turn it into a page-turning e-catalog. It is published in the matching sample category after review.",
+    "uploadIntroAdmin": "Upload a platform catalog (PDF or images). It is published immediately.",
+    "mode": "Upload type",
+    "modes": {
+      "pdf": "Upload PDF",
+      "images": "Upload images"
+    },
+    "pdfFile": "PDF file",
+    "imageFiles": "Images (select several; page order follows your selection, the first is the cover)",
+    "pdfHint": "Up to 30 MB and 300 pages. Pages are converted in your browser, which can take a moment for long files. Keep this page open.",
+    "imagesHint": "JPG, PNG or WebP, up to 10 MB each and 300 images. Images are resized automatically.",
+    "category": "Sample category",
+    "categoryOther": "Other",
+    "titleLabel": "Catalog title (Chinese required)",
+    "pickFiles": "Please choose a file to upload.",
+    "submit": "Submit for review",
+    "submitAdmin": "Upload and publish",
+    "uploading": "Uploading…",
+    "done": "Submitted. Waiting for review.",
+    "doneAdmin": "Published",
+    "progress": {
+      "pdf": "Uploading the PDF…",
+      "page": "Creating page {n} of {total}…",
+      "saving": "Saving the catalog…"
+    },
+    "factoryTitle": "E-catalogs",
+    "factoryIntro": "Upload PDF brochures or product photos to create e-catalogs. After review, buyers can browse them under the sample categories.",
+    "mine": "Our catalogs",
+    "adminTitle": "E-catalog review",
+    "adminIntro": "Review catalogs submitted by mills, or upload platform catalogs. Published catalogs appear in the sample categories and on mill pages.",
+    "pendingTitle": "Waiting for review ({n})",
+    "allTitle": "All catalogs",
+    "empty": "No catalogs yet",
+    "platform": "Platform",
+    "status": {
+      "pending_review": "In review",
+      "published": "Published",
+      "rejected": "Rejected",
+      "archived": "Unpublished"
+    },
+    "reviewNote": "Review note",
+    "view": "View on site",
+    "previewFirst": "Preview first page",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this catalog?",
+    "publish": "Publish",
+    "reject": "Reject",
+    "rejectReason": "Reason for rejection",
+    "archive": "Unpublish",
+    "archiveConfirm": "Remove this catalog from the site?"
   }
 }

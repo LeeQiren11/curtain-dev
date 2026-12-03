@@ -33,6 +33,7 @@ export const BACKOFFICE_NAV: NavSection[] = [
     items: [
       { href: "/factory/dispatches", key: "factoryDispatches" },
       { href: "/factory/products", key: "factoryProducts" },
+      { href: "/factory/albums", key: "factoryAlbums" },
       { href: "/factory/profile", key: "factoryProfile" },
     ],
   },
@@ -52,6 +53,7 @@ export const BACKOFFICE_NAV: NavSection[] = [
       { href: "/admin/cms/gallery", key: "adminGallery" },
       { href: "/admin/cms/partner", key: "adminPartners" },
       { href: "/admin/catalog", key: "adminCatalog" },
+      { href: "/admin/albums", key: "adminAlbums" },
       { href: "/admin/payment-accounts", key: "adminPaymentAccounts" },
       { href: "/admin/support", key: "adminSupport" },
       { href: "/admin/factories", key: "adminFactories" },

@@ -76,7 +76,9 @@
     "adminUsers": "用户与角色",
     "adminAudit": "审计日志",
     "uiPreview": "组件预览",
-    "csShipments": "物流进度"
+    "csShipments": "物流进度",
+    "factoryAlbums": "电子图册",
+    "adminAlbums": "电子图册审核"
   },
   "home": {
     "headline": "为酒店与高端空间甄选窗帘面料",
@@ -509,7 +511,17 @@
     "save_failed": "保存失败，请重试。",
     "file_type_invalid": "只支持 JPG、PNG、WebP、SVG 图片。",
     "file_too_large": "图片不能超过 10MB。",
-    "upload_failed": "图片上传失败。"
+    "upload_failed": "图片上传失败。",
+    "album_pages_required": "图册至少需要一页。",
+    "album_too_many_pages": "图册最多 300 页。",
+    "album_pdf_required": "请上传 PDF 文件。",
+    "album_file_invalid": "文件地址无效，请重新上传。",
+    "album_not_found": "找不到该图册。",
+    "render_failed": "PDF 页面转换失败，请换一个文件或改用图片上传。",
+    "category_required": "请选择分类。",
+    "name_zh_required": "请填写中文名称。",
+    "upload_type_mismatch": "文件类型与内容不符。",
+    "upload_empty": "文件是空的。"
   },
   "finance": {
     "title": "待审核付款",
@@ -1148,5 +1160,70 @@
     "sendFailed": "发送失败，请重试。",
     "bot": "机器人",
     "botActive": "机器人接待中"
+  },
+  "albums": {
+    "publicTitle": "电子图册",
+    "unavailable": "图册暂不可用",
+    "loadFailed": "图册加载失败，请刷新重试。",
+    "pages": "{n} 页",
+    "pageAlt": "{title} 第 {n} 页",
+    "prev": "上一页",
+    "next": "下一页",
+    "fullscreen": "全屏",
+    "zoom": "查看大图",
+    "downloadPdf": "下载 PDF",
+    "thumbnails": "页面缩略图",
+    "goToPage": "跳到第 {n} 页",
+    "uploadTitle": "上传电子图册",
+    "uploadIntro": "上传产品画册 PDF，或一组产品图片，系统自动生成可翻页的电子相册。提交后由平台审核，通过后显示在前台对应的样本分类里。",
+    "uploadIntroAdmin": "上传平台图册（PDF 或图片），提交后直接发布到前台样本分类。",
+    "mode": "上传方式",
+    "modes": {
+      "pdf": "上传 PDF",
+      "images": "上传图片"
+    },
+    "pdfFile": "PDF 文件",
+    "imageFiles": "图片（可多选，按选择顺序排页，第一张为封面）",
+    "pdfHint": "不超过 30 MB，最多 300 页。上传后在您的浏览器里逐页转换成图片，页数多时需要一点时间，请不要关闭页面。",
+    "imagesHint": "JPG、PNG 或 WebP，每张不超过 10 MB，最多 300 张，会自动压缩。",
+    "category": "样本分类",
+    "categoryOther": "其他",
+    "titleLabel": "图册标题（中文必填）",
+    "pickFiles": "请选择要上传的文件。",
+    "submit": "提交审核",
+    "submitAdmin": "上传并发布",
+    "uploading": "正在上传…",
+    "done": "已提交，等待平台审核",
+    "doneAdmin": "已发布到前台",
+    "progress": {
+      "pdf": "正在上传 PDF 原件…",
+      "page": "正在生成第 {n} / {total} 页…",
+      "saving": "正在保存图册…"
+    },
+    "factoryTitle": "电子图册",
+    "factoryIntro": "上传 PDF 画册或产品图片，自动生成电子相册。审核通过后客户可在前台“样本分类”中翻阅。",
+    "mine": "本厂图册",
+    "adminTitle": "电子图册审核",
+    "adminIntro": "工厂提交的图册在这里审核；也可以直接上传平台图册。发布后显示在前台样本分类与厂家主页。",
+    "pendingTitle": "待审核（{n}）",
+    "allTitle": "全部图册",
+    "empty": "暂无图册",
+    "platform": "平台",
+    "status": {
+      "pending_review": "待审核",
+      "published": "已发布",
+      "rejected": "已驳回",
+      "archived": "已下架"
+    },
+    "reviewNote": "审核意见",
+    "view": "在前台查看",
+    "previewFirst": "预览首页",
+    "delete": "删除",
+    "deleteConfirm": "确定删除这本图册吗？",
+    "publish": "发布",
+    "reject": "驳回",
+    "rejectReason": "驳回原因",
+    "archive": "下架",
+    "archiveConfirm": "下架后前台不再显示，确定吗？"
   }
 }
