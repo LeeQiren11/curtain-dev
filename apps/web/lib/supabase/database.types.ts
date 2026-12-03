@@ -173,6 +173,90 @@ export type Database = {
           },
         ]
       }
+      chat_conversations: {
+        Row: {
+          agent_read_at: string | null
+          assigned_to: string | null
+          country_code: string | null
+          created_at: string
+          customer_id: string | null
+          id: string
+          last_message_at: string
+          last_visitor_message_at: string | null
+          locale: string | null
+          page_url: string | null
+          status: string
+          visitor_contact: string | null
+          visitor_name: string | null
+          visitor_read_at: string | null
+          visitor_token_hash: string
+        }
+        Insert: {
+          agent_read_at?: string | null
+          assigned_to?: string | null
+          country_code?: string | null
+          created_at?: string
+          customer_id?: string | null
+          id?: string
+          last_message_at?: string
+          last_visitor_message_at?: string | null
+          locale?: string | null
+          page_url?: string | null
+          status?: string
+          visitor_contact?: string | null
+          visitor_name?: string | null
+          visitor_read_at?: string | null
+          visitor_token_hash: string
+        }
+        Update: {
+          agent_read_at?: string | null
+          assigned_to?: string | null
+          country_code?: string | null
+          created_at?: string
+          customer_id?: string | null
+          id?: string
+          last_message_at?: string
+          last_visitor_message_at?: string | null
+          locale?: string | null
+          page_url?: string | null
+          status?: string
+          visitor_contact?: string | null
+          visitor_name?: string | null
+          visitor_read_at?: string | null
+          visitor_token_hash?: string
+        }
+        Relationships: []
+      }
+      chat_messages: {
+        Row: {
+          agent_id: string | null
+          body: string | null
+          conversation_id: string
+          created_at: string
+          id: number
+          image_path: string | null
+          sender: string
+        }
+        Insert: {
+          agent_id?: string | null
+          body?: string | null
+          conversation_id: string
+          created_at?: string
+          id?: number
+          image_path?: string | null
+          sender: string
+        }
+        Update: {
+          agent_id?: string | null
+          body?: string | null
+          conversation_id?: string
+          created_at?: string
+          id?: number
+          image_path?: string | null
+          sender?: string
+        }
+        Relationships: []
+      }
       cms_items: {
         Row: {
           body: Json
@@ -2224,6 +2308,16 @@ export type Database = {
         }
         Returns: string
       }
+      fn_chat_agent_send: {
+        Args: { p_body: string; p_conversation_id: string; p_image_path?: string }
+        Returns: number
+      }
+      fn_chat_agent_update: {
+        Args: { p_action: string; p_conversation_id: string }
+        Returns: undefined
+      }
+      fn_chat_pick_agent: { Args: { p_country: string }; Returns: string }
+      fn_chat_visible: { Args: { p_conversation_id: string }; Returns: boolean }
       fn_cs_review_order: {
         Args: {
           p_account_id?: string

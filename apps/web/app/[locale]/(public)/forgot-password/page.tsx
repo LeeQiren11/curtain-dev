@@ -1,4 +1,5 @@
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Breadcrumbs } from "@/components/site/PageHero";
 import { AuthForm } from "@/components/layout/AuthForm";
 import { resetPasswordAction } from "@/lib/auth/actions";
 import type { Locale } from "@/lib/i18n/config";
@@ -8,5 +9,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   setRequestLocale(locale);
   const doReset = resetPasswordAction.bind(null, locale as Locale);
-  return <AuthForm action={doReset} mode="forgot" />;
+  const t = await getTranslations("site");
+  const ta = await getTranslations("auth");
+  return (
+    <div className="flex flex-col gap-4">
+      <Breadcrumbs crumbs={[{ href: "/", label: t("nav.home") }, { href: "/login", label: ta("signInTitle") }, { label: ta("forgotTitle") }]} />
+      <AuthForm action={doReset} mode="forgot" />
+    </div>
+  );
 }

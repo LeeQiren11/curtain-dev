@@ -4,6 +4,8 @@ import { isSupabaseConfigured } from "@/lib/env.public";
 import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { FlagButton } from "@/components/admin/FlagButton";
+import { AdminForm } from "@/components/backoffice/AdminForm";
+import { saveAgentCountriesAction } from "@/lib/admin/cms-actions";
 
 type Row = {
   id: string;
@@ -12,6 +14,7 @@ type Row = {
   role: string;
   country_code: string | null;
   is_active: boolean;
+  agent_countries: string[] | null;
 };
 
 /**
@@ -25,13 +28,15 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("admin");
+  const tc = await getTranslations("contact");
+  const tcm = await getTranslations("cmsAdmin");
 
   if (!isSupabaseConfigured()) return <EmptyState title={t("unavailable")} />;
 
   const db = await createClient();
   const { data, error } = await db
     .from("profiles")
-    .select("id, full_name, company, role, country_code, is_active")
+    .select("id, full_name, company, role, country_code, is_active, agent_countries")
     .order("created_at", { ascending: false })
     .limit(100);
 
@@ -65,7 +70,27 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     {row.company && <span className="block text-xs text-gray-500">{row.company}</span>}
                   </td>
                   <td className="py-2 pr-4">{row.role}</td>
-                  <td className="py-2 pr-4">{row.country_code ?? "—"}</td>
+                  <td className="py-2 pr-4">
+                    {row.country_code ?? "—"}
+                    {(row.role === "cs" || row.role === "cs_lead") && (
+                      <details className="mt-1">
+                        <summary className="cursor-pointer text-xs text-accent-deep">
+                          {tc("agentCountries")}: {(row.agent_countries ?? []).join(", ") || "—"}
+                        </summary>
+                        <AdminForm action={saveAgentCountriesAction} submitLabel={tcm("save")} className="mt-2">
+                          <input type="hidden" name="id" value={row.id} />
+                          <div className="flex flex-wrap gap-3 text-xs">
+                            {["VN", "MY", "ID", "TH"].map((c) => (
+                              <label key={c} className="inline-flex min-h-[32px] items-center gap-1">
+                                <input type="checkbox" name="countries" value={c} defaultChecked={(row.agent_countries ?? []).includes(c)} />
+                                {tc(`countries.${c}`)}
+                              </label>
+                            ))}
+                          </div>
+                        </AdminForm>
+                      </details>
+                    )}
+                  </td>
                   <td className="py-2 pr-4">
                     <Badge tone={row.is_active ? "done" : "alert"}>{row.is_active ? t("active") : t("inactive")}</Badge>
                   </td>

@@ -176,7 +176,7 @@ export async function savePaymentAccountAction(_prev: AdminResult, fd: FormData)
   }
 }
 
-const CHANNELS = ["webchat", "whatsapp", "messenger", "zalo", "wechat"];
+const CHANNELS = ["whatsapp", "zalo", "wechat", "email", "facebook", "instagram", "messenger", "line", "telegram"];
 
 export async function saveChannelAction(_prev: AdminResult, fd: FormData): Promise<AdminResult> {
   try {
@@ -267,6 +267,22 @@ export async function saveSkuAction(_prev: AdminResult, fd: FormData): Promise<A
       if (e2) return { ok: false, code: "save_failed" };
     }
     refreshSite();
+    return OK;
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+/** 客服负责的国家（网页对话按访客国家分配给这些客服；也决定客服能看到哪些国家的订单与对话） */
+export async function saveAgentCountriesAction(_prev: AdminResult, fd: FormData): Promise<AdminResult> {
+  try {
+    const { db } = await requireAdmin();
+    const id = str(fd, "id");
+    if (!id) return { ok: false, code: "invalid_input" };
+    const countries = fd.getAll("countries").map(String).filter((c) => ["VN", "MY", "ID", "TH"].includes(c));
+    const { error } = await db.from("profiles").update({ agent_countries: countries }).eq("id", id).in("role", ["cs", "cs_lead"]);
+    if (error) return { ok: false, code: "save_failed" };
+    revalidatePath("/[locale]/admin/users", "page");
     return OK;
   } catch (e) {
     return fail(e);

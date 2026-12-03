@@ -371,12 +371,73 @@
   },
   "contact": {
     "open": "联系我们",
-    "webchat": "网页聊天",
+    "webchat": "在线咨询",
     "whatsapp": "WhatsApp",
     "messenger": "Messenger",
     "zalo": "Zalo",
     "wechat": "微信",
-    "wechatScan": "请用微信扫码添加"
+    "wechatScan": "请用微信扫码添加",
+    "button": "联系客服",
+    "title": "联系客服",
+    "servedBy": "{country}客服为您服务",
+    "pickCountry": "请选择所在国家",
+    "pickCountryHint": "选择国家后会显示当地客服的联系方式。",
+    "yourCountry": "所在国家",
+    "webchatDesc": "在网页里直接和客服对话，可以发文字和图片",
+    "email": "邮箱",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "line": "LINE",
+    "telegram": "Telegram",
+    "desc": {
+      "whatsapp": "打开 WhatsApp 与客服聊天",
+      "zalo": "打开 Zalo 与客服聊天",
+      "wechat": "扫码或添加微信号",
+      "email": "发邮件给客服",
+      "facebook": "访问我们的 Facebook 主页",
+      "instagram": "访问我们的 Instagram",
+      "messenger": "通过 Messenger 联系",
+      "line": "通过 LINE 联系",
+      "telegram": "通过 Telegram 联系"
+    },
+    "wechatId": "请在微信中添加以下微信号",
+    "copy": "复制",
+    "copied": "已复制",
+    "back": "返回",
+    "close": "关闭",
+    "greeting": "您好，欢迎来到 Veluno！请问有什么可以帮您？",
+    "greetingCountry": "您好，这里是 Veluno {country}客服，请问有什么可以帮您？",
+    "offlineHint": "可以发送文字或图片。客服不在线时会尽快回复，留下联系方式更方便我们联系您。",
+    "placeholder": "输入消息…",
+    "send": "发送",
+    "sending": "发送中…",
+    "attach": "发送图片",
+    "removeImage": "移除图片",
+    "name": "您的称呼（选填）",
+    "contactField": "电话/WhatsApp/邮箱（选填）",
+    "you": "我",
+    "agent": "客服",
+    "imageAlt": "对话图片",
+    "closedNote": "本次对话已结束，再发送消息会重新联系客服。",
+    "noChannels": "该国家的其他联系方式正在设置中，请先使用在线咨询。",
+    "agentCountries": "负责国家",
+    "countries": {
+      "VN": "越南",
+      "MY": "马来西亚",
+      "ID": "印度尼西亚",
+      "TH": "泰国"
+    },
+    "errors": {
+      "too_many_messages": "发送太频繁，请稍后再试。",
+      "file_too_large": "图片不能超过 5MB。",
+      "file_type_invalid": "只能发送 JPG、PNG、WEBP 或 GIF 图片。",
+      "send_failed": "发送失败，请重试。",
+      "chat_unavailable": "在线咨询暂时不可用，请使用其他联系方式。",
+      "message_empty": "请输入消息或选择图片。",
+      "upload_failed": "图片上传失败，请重试。",
+      "conversation_not_found": "找不到这个对话，或您无权处理。",
+      "forbidden_role": "当前账号无权执行此操作。"
+    }
   },
   "forbidden": {
     "title": "无权访问",
@@ -729,7 +790,8 @@
       "ID": "印度尼西亚",
       "TH": "泰国"
     },
-    "account": "我的账户"
+    "account": "我的账户",
+    "contactUs": "联系客服"
   },
   "backoffice": {
     "title": "运营后台",
@@ -758,7 +820,8 @@
       "adminCatalog": "产品图片与价格",
       "adminPaymentAccounts": "收款账户（XTransfer）",
       "adminSupport": "客服渠道",
-      "adminPricing": "加价规则"
+      "adminPricing": "加价规则",
+      "csInbox": "在线对话"
     },
     "dashboard": {
       "title": "工作台",
@@ -1019,10 +1082,10 @@
     },
     "support": {
       "channel": "渠道",
-      "value": "链接",
-      "valueHint": "如 https://wa.me/84xxxxxxxx；微信上传二维码",
+      "value": "链接 / 号码 / 邮箱",
+      "valueHint": "WhatsApp、Zalo 可填链接或手机号（如 +84 901234567）；邮箱直接填地址；Facebook、Instagram 填主页链接；微信上传二维码或填微信号",
       "wechatQr": "微信二维码（仅微信）",
-      "intro": "网站右下角“联系我们”按钮的渠道，按客户所选国家显示。客服人员介绍在"
+      "intro": "网站“联系客服”面板里的外部联系方式，按访客所在国家（自动按 IP 判断，也可手动切换）显示；面板第一项固定是在线咨询。客服负责的国家在“用户”里设置。客服人员介绍在"
     },
     "catalog": {
       "intro": "修改产品图片、名称、说明与上架状态；修改出厂价后，售价按加价规则自动重算。",
@@ -1044,5 +1107,33 @@
       "leadTime": "交期（天）",
       "addImage": "新增图片"
     }
+  },
+  "chatDesk": {
+    "title": "在线对话",
+    "intro": "网站访客发起的咨询按国家自动分配给对应客服，新消息实时出现。可以回复文字和图片。",
+    "tabs": {
+      "open": "进行中",
+      "closed": "已结束"
+    },
+    "empty": "暂时没有对话。",
+    "pick": "从左侧选择一个对话。",
+    "unread": "未读",
+    "anonymous": "访客",
+    "unknownCountry": "国家未知",
+    "unassigned": "未分配",
+    "assignedToMe": "分配给我",
+    "assignedToOther": "其他客服",
+    "backToList": "返回对话列表",
+    "fromPage": "来源页面",
+    "claim": "由我接待",
+    "close": "结束对话",
+    "reopen": "重新打开",
+    "agent": "客服",
+    "placeholder": "输入回复，Enter 发送，Shift+Enter 换行",
+    "send": "发送",
+    "sending": "发送中…",
+    "attach": "发送图片",
+    "attached": "已选择图片：{name}",
+    "sendFailed": "发送失败，请重试。"
   }
 }

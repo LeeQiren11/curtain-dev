@@ -5,7 +5,6 @@ import {
   Button,
   Card,
   EmptyState,
-  FloatingContact,
   Input,
   LanguageSwitcher,
   Pagination,
@@ -94,19 +93,10 @@ export default async function UiPreview({ params }: { params: Promise<{ locale: 
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-base font-medium">{t("page.uiPreview")} · Pagination / LanguageSwitcher / FloatingContact</h2>
+        <h2 className="text-base font-medium">{t("page.uiPreview")} · Pagination / LanguageSwitcher</h2>
         <Pagination page={2} total={5} hrefFor={(p) => `#page-${p}`} />
         <div className="flex items-center gap-4">
           <LanguageSwitcher />
-        </div>
-        <div className="relative h-16 w-full">
-          <FloatingContact
-            channels={[
-              { channel: "whatsapp", value: "https://wa.me/0000000000" },
-              { channel: "zalo", value: "https://zalo.me/0000000000" },
-              { channel: "wechat", value: "" },
-            ]}
-          />
         </div>
       </section>
 
