@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
-import { reviewProduct } from "@/app/[locale]/(admin)/admin/products/actions";
+import { reviewProduct } from "@/app/[locale]/(admin)/admin/(staff)/(manage)/products/actions";
 
 /** 运营审核产品：发布（pending_review → published）或下架（→ hidden）。 */
 export function ProductReviewActions({ productId, status }: { productId: string; status: string }) {

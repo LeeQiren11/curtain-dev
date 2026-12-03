@@ -1,17 +1,24 @@
 @import "@fontsource-variable/inter";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* 设计变量（10.2）——组件里只引用变量，不写死色值 */
 :root {
-  --ink: #0a0a0a;
-  --paper: #ffffff;
-  --gray-50: #f7f7f7;
-  --gray-100: #ededed;
-  --gray-300: #bdbdbd;
-  --gray-500: #7a7a7a;
-  --gray-700: #3d3d3d;
+  /* 高端面料风格：暖白底 + 深炭文字 + 香槟铜点缀（2026-12-02） */
+  --ink: #1d1b18;
+  --paper: #fdfbf7;
+  --sand: #f3ede3;
+  --gray-50: #f7f3ec;
+  --gray-100: #e9e2d6;
+  --gray-300: #c9bfae;
+  --gray-500: #776e62;
+  --gray-700: #45403a;
+  --accent: #a07d4f;
+  --accent-deep: #7a5c35;
+  --accent-soft: #e8dcc6;
   --line: 1px solid var(--gray-100);
   --radius: 0px;
   --dot-grid: radial-gradient(var(--gray-300) 1px, transparent 1px);
@@ -28,6 +35,23 @@ body {
   color: var(--ink);
   line-height: 1.6; /* 越南语不得小于 1.6（10.3） */
   font-feature-settings: "cv11";
+}
+
+/* 衬线标题（面料品牌感） */
+.font-display {
+  letter-spacing: 0.01em;
+}
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+
+/* 打印包装标签时只保留标签本身 */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
 }
 
 /* 价格、数量、金额使用等宽数字（10.3） */

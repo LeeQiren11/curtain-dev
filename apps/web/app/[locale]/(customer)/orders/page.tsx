@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/site/PageHero";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env.public";
@@ -26,6 +27,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   const l = locale as Locale;
   setRequestLocale(locale);
+  const tsite = await getTranslations("site");
   requireStageAOpen(locale);
   await requireArea(l, "customer", "/orders");
   const t = await getTranslations("order");
@@ -43,7 +45,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-medium">{t("ordersTitle")}</h1>
+      <Breadcrumbs crumbs={[{ href: "/", label: tsite("nav.home") }, { href: "/account", label: tsite("account") }, { label: t("ordersTitle") }]} />
+      <h1 className="font-display text-2xl font-medium">{t("ordersTitle")}</h1>
 
       {rows.length === 0 ? (
         <EmptyState

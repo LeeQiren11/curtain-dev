@@ -10,9 +10,10 @@
 
 ## 配置
 - 公开变量（构建时写入页面）：`NEXT_PUBLIC_SUPABASE_URL`、`NEXT_PUBLIC_SUPABASE_ANON_KEY`，写在工作流里。
-- `NEXT_PUBLIC_STAGE_B_OPEN` 故意不设：注册、购物车、结算、订单入口保持关闭。要开放时在工作流 env 里设为 `true` 再部署一次。
+- `NEXT_PUBLIC_STAGE_B_OPEN`：2026-12-02 起设为 `true`（负责人要求开放登录与商城流程）。客户下单后须经客服审核才会看到收款信息，所以开放下单不会把占位账户暴露给客户。
 - 运行时普通变量在 `apps/web/wrangler.jsonc` 的 `vars`：`APP_BASE_URL`、`GPS_PROVIDER`。
 - 服务端密钥用 `npx wrangler secret put <名字>` 设置，不进仓库。上传照片、付款凭证等功能需要 `SUPABASE_SERVICE_ROLE_KEY`。
+- XTransfer API（可选，拿到商户文档后）：`XTRANSFER_MODE=api`、`XTRANSFER_API_BASE`、`XTRANSFER_API_KEY`、`XTRANSFER_MERCHANT_ID`、`XTRANSFER_WEBHOOK_SECRET`。不设时为手动模式：管理员在后台“收款账户”录入 XTransfer 收款账户。
 
 ## 回滚
 - 代码：Cloudflare 控制台 → Workers → velunofabrics-web → Deployments，选上一个版本回滚。

@@ -3,6 +3,10 @@
 -- 运行：supabase test db（或 supabase/scripts/verify-local.sh）
 -- =====================================================================
 begin;
+-- 0016 起首付凭证须在客服审核通过后才能提交（fn_payments_require_cs_review）。
+-- 本文件验证的是审核之后的付款/履约规则，这里让本事务内新建订单默认视为已审核；
+-- 审核闸门本身由 070_cs_review.test.sql 覆盖。事务结束回滚，不影响其他文件。
+alter table orders alter column cs_review set default 'approved';
 set local search_path to extensions, public;
 
 select plan(91);
@@ -364,7 +368,8 @@ select lives_ok($$select pg_temp.remember('o6', fn_create_order(
   '[{"sku_id":"00000000-0000-0000-0000-0000000c0001","qty":50}]'::jsonb, 'VN', 'full',
   '{"name":"A","phone":"0900","address":"HCM 1"}'::jsonb))$$, '客户A：再下一单（超时测试）');
 reset role;
-update orders set created_at = now() - interval '100 hours' where id = pg_temp.id('o6');
+-- 0016：超时从客服审核通过（收款信息生成）时起算
+update orders set created_at = now() - interval '100 hours', cs_reviewed_at = now() - interval '100 hours' where id = pg_temp.id('o6');
 
 select set_config('request.jwt.claim.sub', '', true);
 set local role service_role;
@@ -375,7 +380,7 @@ select is((select cancel_reason from orders where id = pg_temp.id('o6')), 'payme
 select is((select status::text from orders where id = pg_temp.id('o1')), 'in_fulfillment', '已付款订单不受超时影响');
 
 -- 尾款超时只提醒，不取消订单（9.6 第 8 条）
-update orders set created_at = now() - interval '200 hours' where id = pg_temp.id('o5');
+update orders set created_at = now() - interval '200 hours', cs_reviewed_at = now() - interval '200 hours' where id = pg_temp.id('o5');
 set local role service_role;
 select fn_expire_unpaid_orders();
 reset role;

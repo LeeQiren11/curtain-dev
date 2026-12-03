@@ -110,3 +110,46 @@ export async function resetPasswordAction(
   if (error) return { error: mapAuthError(error.message) };
   return { success: true };
 }
+
+/** 退出登录：清除会话后回到首页（全站与后台共用）。 */
+export async function signOutAction(): Promise<void> {
+  const { getLocale } = await import("next-intl/server");
+  const locale = (await getLocale()) as Locale;
+  if (isSupabaseConfigured()) {
+    const supabase = await createClient();
+    await supabase.auth.signOut();
+  }
+  redirect({ href: "/", locale });
+}
+
+/**
+ * 后台登录（/admin/login）：客户以外的角色从这里登录，按角色进入各自的工作台。
+ * 客户账号在这里登录会被拒绝并立即退出，提示去前台登录。
+ */
+export async function staffSignInAction(
+  _locale: Locale,
+  _prev: AuthActionResult,
+  formData: FormData,
+): Promise<AuthActionResult> {
+  const email = String(formData.get("email") ?? "").trim();
+  const password = String(formData.get("password") ?? "");
+  if (!email || !password) return { error: "invalid_credentials" };
+  if (!isSupabaseConfigured()) return { error: "service_unavailable" };
+  if (!rateLimit(`auth:staff:${email.toLowerCase()}`, LIMITS.auth.limit, LIMITS.auth.windowMs)) {
+    return { error: "rate_limited" };
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) return { error: mapAuthError(error.message) };
+  if (!data.user) return { error: "unknown_error" };
+
+  const { data: role } = await supabase.rpc("auth_role");
+  if (!isRole(role)) return { error: "invalid_credentials" };
+  if (role === "customer") {
+    await supabase.auth.signOut();
+    return { error: "staff_only" };
+  }
+  redirect({ href: "/admin", locale: _locale });
+  return { error: "unknown_error" };
+}

@@ -7,7 +7,7 @@ import { siteBaseUrl } from "@/lib/seo/alternates";
  * 只列公开端静态路由（11.1）。厂家详情页与产品详情页需要从数据库枚举，
  * 待 A1 恢复公开数据后再补；此处不做数据库调用，保证构建与运行都不依赖数据。
  */
-const PUBLIC_PATHS = ["", "/factories"] as const;
+const PUBLIC_PATHS = ["", "/factories", "/about", "/manufacturers", "/exhibitions", "/showrooms", "/offices", "/service"] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteBaseUrl();

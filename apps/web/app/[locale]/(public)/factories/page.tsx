@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/site/PageHero";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
@@ -29,6 +30,7 @@ export default async function FactoriesPage({
   const { category } = await searchParams;
   const l = locale as Locale;
   setRequestLocale(locale);
+  const tsite = await getTranslations("site");
   const t = await getTranslations("page");
   const tc = await getTranslations("category");
   const tcatalog = await getTranslations("catalog");
@@ -56,7 +58,8 @@ export default async function FactoriesPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-xl font-medium">{t("factories")}</h1>
+      <Breadcrumbs crumbs={[{ href: "/", label: tsite("nav.home") }, { label: tsite("nav.catalog") }]} />
+      <h1 className="font-display text-2xl font-medium">{t("factories")}</h1>
 
       {/* 品类筛选（线） */}
       <nav className="flex flex-wrap gap-6 border-b border-gray-100">

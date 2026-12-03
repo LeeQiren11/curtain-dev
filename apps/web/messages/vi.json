@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Nền tảng chọn vật liệu rèm & nội thất mềm",
-    "description": "Vải rèm và nội thất mềm trực tiếp từ nhà máy, giá đã gồm thuế."
+    "title": "Veluno Fabrics",
+    "description": "Vải rèm cao cấp và vải cản sáng dự án khách sạn từ các nhà máy Trung Quốc đã kiểm định."
   },
   "common": {
     "taxIncluded": "Đã gồm thuế",
@@ -79,10 +79,79 @@
     "csShipments": "Tiến độ vận chuyển"
   },
   "home": {
-    "headline": "Vải trực tiếp từ các nhà máy đã xác minh",
-    "subline": "Xem catalogue nhà máy, giá đã gồm thuế, đặt hàng với tiền cọc.",
-    "browseFactories": "Xem nhà máy",
-    "categories": "Danh mục"
+    "headline": "Vải rèm tuyển chọn cho khách sạn và không gian cao cấp",
+    "subline": "Vải cản sáng, voan, nhung và vải chống cháy từ nhà máy đã kiểm định, giá đã gồm thuế.",
+    "browseFactories": "Xem catalogue",
+    "categories": "Chọn theo ứng dụng",
+    "introEyebrow": "Nền tảng Veluno",
+    "stats": {
+      "mills": {
+        "label": "Trực tiếp từ các cụm dệt hàng đầu Trung Quốc",
+        "value": "Từ xưởng"
+      },
+      "qc": {
+        "label": "Mỗi lô được kiểm tra, chụp ảnh và cân",
+        "value": "100% QC"
+      },
+      "offices": {
+        "label": "Việt Nam · Malaysia · Indonesia · Thái Lan",
+        "value": "4 văn phòng"
+      }
+    },
+    "collectionsEyebrow": "Bộ sưu tập",
+    "collections": {
+      "blackout": {
+        "title": "Vải cản sáng khách sạn",
+        "desc": "Dệt 3 lớp và phủ cản sáng cho phòng ngủ"
+      },
+      "sheer": {
+        "title": "Rèm voan",
+        "desc": "Voan giả lanh, thêu và chenille"
+      },
+      "velvet": {
+        "title": "Nhung & jacquard",
+        "desc": "Độ rủ sang trọng cho sảnh và phòng suite"
+      },
+      "fr": {
+        "title": "Vải chống cháy",
+        "desc": "Đáp ứng quy chuẩn PCCC cho khách sạn"
+      }
+    },
+    "millsTitle": "Nhà máy tiêu biểu",
+    "flowEyebrow": "Một đơn, trọn hành trình",
+    "flowTitle": "Một mã đơn từ lúc đặt đến nhãn thùng hàng",
+    "flowDesc": "Khách hàng, CSKH, tài chính và kho đều dùng chung một mã đơn.",
+    "flow": {
+      "order": {
+        "title": "Đặt hàng",
+        "desc": "Cấp mã đơn"
+      },
+      "review": {
+        "title": "CSKH duyệt",
+        "desc": "Quy cách, số lượng, thời gian"
+      },
+      "pay": {
+        "title": "Thông tin thanh toán",
+        "desc": "Thông tin XTransfer theo đơn"
+      },
+      "verify": {
+        "title": "Tài chính xác nhận",
+        "desc": "Đơn có hiệu lực khi nhận tiền"
+      },
+      "produce": {
+        "title": "Sản xuất & QC",
+        "desc": "Xưởng sản xuất, kho kiểm"
+      },
+      "deliver": {
+        "title": "Đóng gói & giao",
+        "desc": "Nhãn thùng in cùng mã đơn"
+      }
+    },
+    "flowSample": "Mã đơn mẫu: SO261202-0001",
+    "exhibitionsTeaser": "Gặp chúng tôi tại hội chợ",
+    "showroomsTeaser": "Chạm vào vải tại showroom",
+    "galleryEyebrow": "Thư viện ảnh",
+    "galleryTitle": "Dự án khách sạn & nội thất"
   },
   "category": {
     "curtain": "Vải rèm",
@@ -333,7 +402,15 @@
     "forgotLink": "Quên mật khẩu?",
     "sendReset": "Gửi liên kết đặt lại",
     "resetSent": "Nếu email đó đã đăng ký, liên kết đặt lại đã được gửi. Vui lòng kiểm tra hộp thư.",
-    "backToSignIn": "Quay lại đăng nhập"
+    "backToSignIn": "Quay lại đăng nhập",
+    "staffTitle": "Đăng nhập quản trị",
+    "staffSubtitle": "Dành cho nhà máy, kho, tài chính, CSKH và quản trị.",
+    "signInSubtitle": "Đăng nhập để xem đơn hàng, thanh toán và vận chuyển.",
+    "customerHint": "Bạn là khách hàng?",
+    "customerLoginLink": "Đăng nhập khách hàng",
+    "staffHint": "Nhân viên nội bộ?",
+    "staffLoginLink": "Đăng nhập quản trị",
+    "pending": "Vui lòng chờ…"
   },
   "errors": {
     "unknown_error": "Đã xảy ra lỗi. Vui lòng thử lại.",
@@ -351,7 +428,22 @@
     "upload_type_not_allowed": "Chỉ chấp nhận tệp JPG, PNG, WebP hoặc PDF.",
     "proof_duplicate": "Chứng từ thanh toán này đã được sử dụng.",
     "rate_limited": "Quá nhiều yêu cầu. Vui lòng đợi một chút.",
-    "country_no_payment_account": "Khu vực này tạm thời chưa mở đặt hàng. Vui lòng liên hệ bộ phận chăm sóc khách hàng."
+    "country_no_payment_account": "Khu vực này tạm thời chưa mở đặt hàng. Vui lòng liên hệ bộ phận chăm sóc khách hàng.",
+    "service_unavailable": "Dịch vụ tạm thời không khả dụng.",
+    "staff_only": "Chỉ dành cho nhân viên. Khách hàng vui lòng đăng nhập ở trang khách hàng.",
+    "order_not_reviewed": "Đơn đang chờ duyệt; chỉ tải chứng từ sau khi được duyệt.",
+    "account_required": "Vui lòng chọn tài khoản nhận tiền.",
+    "account_invalid": "Tài khoản không dùng được.",
+    "note_required": "Vui lòng nhập lý do.",
+    "order_state_invalid": "Trạng thái đơn không cho phép thao tác này.",
+    "decision_invalid": "Kết quả duyệt không hợp lệ.",
+    "order_not_found": "Không tìm thấy đơn hàng.",
+    "forbidden_role": "Tài khoản không có quyền.",
+    "invalid_input": "Thông tin chưa hợp lệ.",
+    "save_failed": "Lưu thất bại.",
+    "file_type_invalid": "Chỉ hỗ trợ JPG, PNG, WebP, SVG.",
+    "file_too_large": "Ảnh tối đa 10MB.",
+    "upload_failed": "Tải ảnh thất bại."
   },
   "finance": {
     "title": "Thanh toán chờ duyệt",
@@ -583,5 +675,374 @@
     "inboxHint": "Thắc mắc và tin nhắn của khách hàng sẽ hiển thị ở đây.",
     "inboxComingSoon": "Hộp thư đang được phát triển",
     "goShipments": "Đến đăng ký tiến độ vận chuyển"
+  },
+  "site": {
+    "topbar": "Vải rèm cao cấp · Vải cản sáng dự án khách sạn · Phục vụ tại 4 quốc gia",
+    "staffLogin": "Đăng nhập nhân viên",
+    "backoffice": "Trang quản trị",
+    "viewAll": "Xem tất cả",
+    "backTo": "Quay lại {page}",
+    "breadcrumb": "Đường dẫn",
+    "emptyItems": "Nội dung sẽ sớm cập nhật.",
+    "openMap": "Xem bản đồ",
+    "learnMore": "Tìm hiểu thêm",
+    "millsList": "Catalogue nhà máy",
+    "supportTitle": "Đội ngũ hỗ trợ",
+    "nav": {
+      "home": "Trang chủ",
+      "catalog": "Catalogue vải",
+      "aboutGroup": "Về chúng tôi",
+      "about": "Giới thiệu",
+      "manufacturers": "Nhà máy đối tác",
+      "exhibitions": "Triển lãm",
+      "showrooms": "Showroom",
+      "offices": "Văn phòng khu vực",
+      "service": "Dịch vụ & thanh toán"
+    },
+    "carousel": {
+      "prev": "Ảnh trước",
+      "next": "Ảnh sau",
+      "cta": "Khám phá",
+      "goTo": "Đến ảnh {n}",
+      "region": "Vải nổi bật"
+    },
+    "footer": {
+      "partnersEyebrow": "Dự án khách sạn",
+      "partnersTitle": "Khách sạn đối tác",
+      "tagline": "Nền tảng là bên bán duy nhất: chọn vải, thanh toán, kiểm hàng, gom hàng và xuất khẩu.",
+      "explore": "Khám phá",
+      "rights": "Bảo lưu mọi quyền.",
+      "customerLogin": "Khách hàng đăng nhập"
+    },
+    "meta": {
+      "country_code": "Quốc gia",
+      "city": "Thành phố",
+      "date": "Ngày",
+      "booth": "Gian hàng",
+      "phone": "Điện thoại",
+      "email": "Email",
+      "hours": "Giờ làm việc"
+    },
+    "countries": {
+      "VN": "Việt Nam",
+      "MY": "Malaysia",
+      "ID": "Indonesia",
+      "TH": "Thái Lan"
+    },
+    "account": "Tài khoản của tôi"
+  },
+  "backoffice": {
+    "title": "QUẢN TRỊ",
+    "signedInAs": "Đang đăng nhập",
+    "menu": "Menu",
+    "backToSite": "Về trang web",
+    "signOut": "Đăng xuất",
+    "loginTagline": "CSKH, tài chính, nhà máy và kho phối hợp trên một mã đơn.",
+    "roles": {
+      "customer": "Khách hàng",
+      "factory": "Nhà máy",
+      "warehouse": "Kho",
+      "finance": "Tài chính",
+      "cs": "CSKH",
+      "cs_lead": "Trưởng CSKH",
+      "admin": "Quản trị viên"
+    },
+    "nav": {
+      "dashboard": "Bảng điều khiển",
+      "csReview": "Duyệt đơn",
+      "whLabels": "Nhãn thùng",
+      "adminContent": "Nội dung web",
+      "adminBanners": "Ảnh trình chiếu",
+      "adminGallery": "Thư viện ảnh",
+      "adminPartners": "Logo khách sạn",
+      "adminCatalog": "Sản phẩm & giá",
+      "adminPaymentAccounts": "Tài khoản nhận tiền (XTransfer)",
+      "adminSupport": "Kênh CSKH",
+      "adminPricing": "Quy tắc lợi nhuận"
+    },
+    "dashboard": {
+      "title": "Bảng điều khiển",
+      "intro": {
+        "factory": "Phiếu sản xuất cần nhận và đang sản xuất.",
+        "warehouse": "Hàng chờ nhận và đóng gói; nhãn in theo mã đơn.",
+        "finance": "Thanh toán chờ xác nhận.",
+        "cs": "Duyệt đơn mới; khi duyệt hệ thống cấp thông tin XTransfer.",
+        "cs_lead": "Duyệt đơn mọi quốc gia và theo dõi vận chuyển.",
+        "admin": "Tổng quan toàn bộ quy trình."
+      },
+      "myTasks": "Việc của tôi",
+      "open": "Mở",
+      "pipeline": "Quy trình đơn hàng",
+      "pipelineDesc": "Mỗi mã đơn đi qua các bước sau."
+    },
+    "stages": {
+      "csReview": {
+        "title": "Chờ duyệt",
+        "desc": "Đơn mới"
+      },
+      "awaitPayment": {
+        "title": "Chờ thanh toán",
+        "desc": "Đã cấp thông tin, chờ chứng từ"
+      },
+      "finReview": {
+        "title": "Chờ tài chính",
+        "desc": "Khách đã gửi chứng từ"
+      },
+      "production": {
+        "title": "Đang sản xuất",
+        "desc": "Nhà máy nhận và sản xuất"
+      },
+      "inbound": {
+        "title": "Chờ nhập kho",
+        "desc": "Nhà máy đã gửi tới kho"
+      },
+      "packing": {
+        "title": "Chờ đóng gói",
+        "desc": "Đã kiểm, đóng gói theo mã đơn"
+      },
+      "transit": {
+        "title": "Đang vận chuyển",
+        "desc": "Vận chuyển quốc tế & thông quan"
+      },
+      "delivered": {
+        "title": "Đã giao",
+        "desc": "Khách đã nhận"
+      }
+    }
+  },
+  "csReview": {
+    "title": "Duyệt đơn",
+    "intro": "Kiểm tra đơn rồi chọn tài khoản nhận tiền, hoặc từ chối kèm lý do.",
+    "tabs": {
+      "pending": "Chờ duyệt",
+      "approved": "Đã duyệt",
+      "rejected": "Đã từ chối",
+      "all": "Tất cả"
+    },
+    "loadFailed": "Không tải được đơn.",
+    "empty": "Không có đơn.",
+    "source": {
+      "web": "Website",
+      "cs_assisted": "Đặt hộ",
+      "sales_onsite": "Tại chỗ",
+      "exhibition": "Triển lãm"
+    },
+    "state": {
+      "pending": "Chờ duyệt",
+      "approved": "Đã duyệt, đã cấp thông tin thanh toán",
+      "rejected": "Đã từ chối"
+    },
+    "items": "Sản phẩm",
+    "qty": "Số lượng",
+    "lineTotal": "Tạm tính (gồm thuế)",
+    "consignee": "Người nhận",
+    "name": "Tên",
+    "phone": "Điện thoại",
+    "address": "Địa chỉ",
+    "country": "Quốc gia",
+    "recipientCode": "Mã kho ẩn danh",
+    "customerNote": "Ghi chú của khách",
+    "rejectedWith": "Lý do từ chối",
+    "locked": "Đã khoá thông tin thanh toán.",
+    "decision": {
+      "approve": "Duyệt",
+      "reject": "Từ chối"
+    },
+    "chooseAccount": "Chọn tài khoản nhận tiền (XTransfer)",
+    "noAccounts": "Chưa có tài khoản khả dụng cho quốc gia này.",
+    "regenerateHint": "Có thể đổi tài khoản trước khi khách thanh toán.",
+    "approveHint": "Sau khi duyệt, khách thấy ngay thông tin thanh toán.",
+    "rejectReason": "Lý do (khách thấy)",
+    "noteOptional": "Ghi chú (tùy chọn)",
+    "done": "Đã lưu.",
+    "submitting": "Đang gửi…",
+    "regenerate": "Tạo lại thông tin thanh toán",
+    "approveSubmit": "Duyệt và cấp thông tin thanh toán",
+    "rejectSubmit": "Xác nhận từ chối",
+    "customerPending": "Đã nhận đơn; CSKH đang duyệt. Thông tin thanh toán sẽ hiển thị sau khi duyệt.",
+    "customerRejected": "Đơn không được duyệt"
+  },
+  "payInfo": {
+    "bank": "Chuyển khoản",
+    "title": "Thông tin thanh toán của đơn",
+    "accountLabel": "Phương thức",
+    "currency": "Tiền tệ",
+    "detail": {
+      "bank_name": "Ngân hàng",
+      "bank_address": "Địa chỉ ngân hàng",
+      "swift": "SWIFT / BIC",
+      "branch": "Chi nhánh",
+      "beneficiary_address": "Địa chỉ người nhận",
+      "remark": "Ghi chú"
+    },
+    "qrAlt": "Mã QR thanh toán",
+    "payOnline": "Thanh toán trực tuyến",
+    "reference": "Mã tham chiếu (ghi vào nội dung chuyển khoản)",
+    "hint": "Sau khi thanh toán, tải chứng từ bên dưới; đơn có hiệu lực khi tài chính xác nhận.",
+    "generatedAt": "Thời gian tạo"
+  },
+  "progress": {
+    "title": "Tiến độ đơn",
+    "steps": {
+      "placed": "Đã đặt",
+      "review": "Đã duyệt",
+      "pay": "Thanh toán",
+      "verify": "Đã xác nhận",
+      "produce": "Sản xuất",
+      "ship": "Vận chuyển",
+      "deliver": "Đã giao"
+    },
+    "state": {
+      "done": "xong",
+      "active": "đang xử lý",
+      "todo": "chờ"
+    },
+    "cancelled": "Đơn đã huỷ"
+  },
+  "labels": {
+    "title": "Nhãn thùng",
+    "intro": "In nhãn theo mã đơn; không có thông tin cá nhân hay giá.",
+    "loadFailed": "Không tải được.",
+    "empty": "Chưa có đơn trong kho.",
+    "recipient": "Mã người nhận",
+    "dest": "Nước đến",
+    "subOrders": "Phiếu",
+    "ready": "Đã thanh toán đủ, được xuất",
+    "notReady": "Chưa xác nhận số dư, giữ lại",
+    "printHint": "Mỗi thùng một nhãn.",
+    "cartons": "Số thùng",
+    "update": "Cập nhật",
+    "print": "In nhãn",
+    "notReadyWarn": "Chưa xác nhận số dư: có thể in nhãn nhưng không được xuất kho.",
+    "carton": "Thùng",
+    "orderNo": "Mã đơn",
+    "subOrder": "Phiếu",
+    "qty": "SL"
+  },
+  "cmsAdmin": {
+    "saving": "Đang lưu…",
+    "saved": "Đã lưu.",
+    "save": "Lưu",
+    "create": "Tạo mới",
+    "delete": "Xoá",
+    "addNew": "Thêm mới",
+    "confirmDelete": "Xoá mục này? Không thể hoàn tác.",
+    "active": "Đang bật",
+    "inactive": "Đã tắt",
+    "loadFailed": "Không tải được.",
+    "contentIntro": "Sửa nội dung trang; lưu là có hiệu lực.",
+    "pagesTitle": "Trang",
+    "itemsTitle": "Mục",
+    "kinds": {
+      "banner": {
+        "title": "Ảnh trình chiếu trang chủ",
+        "desc": "Tiêu đề, ảnh, liên kết"
+      },
+      "office": {
+        "title": "Văn phòng khu vực",
+        "desc": "Địa chỉ, điện thoại, email"
+      },
+      "partner": {
+        "title": "Logo khách sạn đối tác",
+        "desc": "Chỉ tải logo đã được cấp phép"
+      },
+      "exhibition": {
+        "title": "Triển lãm",
+        "desc": "Tên, thành phố, ngày, gian hàng"
+      },
+      "showroom": {
+        "title": "Showroom",
+        "desc": "Địa chỉ, giờ mở cửa, bản đồ"
+      },
+      "gallery": {
+        "title": "Thư viện ảnh",
+        "desc": "Ảnh dự án trên trang chủ"
+      },
+      "support": {
+        "title": "Đội CSKH",
+        "desc": "Thẻ CSKH trên trang Dịch vụ"
+      }
+    },
+    "viewOnSite": "Xem trên web",
+    "fields": {
+      "title": "Tiêu đề",
+      "summary": "Tóm tắt",
+      "body": "Nội dung",
+      "hero": "Ảnh đầu trang",
+      "subtitle": "Phụ đề",
+      "address": "Địa chỉ",
+      "link": "Liên kết",
+      "sort": "Thứ tự",
+      "image": "Hình ảnh",
+      "logo": "Logo (đã cấp phép)",
+      "active": "Bật (hiển thị)"
+    },
+    "bodyHint": "Cách một dòng để tách đoạn.",
+    "clearImage": "Xoá ảnh hiện tại",
+    "meta": {
+      "tone": "Tông màu vải",
+      "country_code": "Mã quốc gia",
+      "phone": "Điện thoại",
+      "email": "Email",
+      "hours": "Giờ làm việc",
+      "map_url": "Liên kết bản đồ",
+      "city": "Thành phố",
+      "date": "Ngày",
+      "booth": "Gian hàng",
+      "category": "Danh mục",
+      "channel": "Kênh"
+    },
+    "toneHint": "charcoal / champagne / ivory / sage / navy / taupe",
+    "linkHint": "Trang nội bộ dùng /factories",
+    "partnerNotice": "Logo thương hiệu khách sạn là nhãn hiệu đã đăng ký; chỉ tải lên khi có sự cho phép bằng văn bản.",
+    "pay": {
+      "country": "Quốc gia",
+      "type": "Loại",
+      "typeBank": "Tài khoản",
+      "typeQr": "Mã QR",
+      "currency": "Tiền tệ",
+      "provider": "Nhà cung cấp",
+      "label": "Tên hiển thị",
+      "accountName": "Tên tài khoản",
+      "accountNo": "Số tài khoản",
+      "bankName": "Ngân hàng",
+      "bankAddress": "Địa chỉ ngân hàng",
+      "beneficiaryAddress": "Địa chỉ người nhận",
+      "remark": "Ghi chú cho khách",
+      "qr": "Ảnh mã QR",
+      "intro": "Nhập tài khoản/mã QR do XTransfer cấp.",
+      "mode": "Chế độ",
+      "modeManual": "Thủ công",
+      "modeHint": "Khi có API XTransfer, đặt XTRANSFER_MODE=api.",
+      "usable": "Dùng được",
+      "notUsable": "Không dùng được"
+    },
+    "support": {
+      "channel": "Kênh",
+      "value": "Liên kết",
+      "valueHint": "vd. https://wa.me/84...",
+      "wechatQr": "Mã QR WeChat",
+      "intro": "Các kênh của nút liên hệ nổi."
+    },
+    "catalog": {
+      "intro": "Sửa ảnh, tên, mô tả; giá bán tự tính lại.",
+      "empty": "Chưa có sản phẩm.",
+      "status": {
+        "draft": "Nháp",
+        "pending_review": "Chờ duyệt",
+        "published": "Đã đăng",
+        "hidden": "Đã ẩn"
+      },
+      "name": "Tên sản phẩm",
+      "description": "Mô tả",
+      "cover": "Ảnh bìa",
+      "statusLabel": "Trạng thái",
+      "saveSku": "Lưu SKU",
+      "sellPrice": "Giá bán hiện tại",
+      "factoryPrice": "Giá xuất xưởng (CNY)",
+      "moq": "SL tối thiểu",
+      "leadTime": "Thời gian (ngày)",
+      "addImage": "Thêm ảnh"
+    }
   }
 }
