@@ -12,6 +12,7 @@ import {
   withSignedImages,
 } from "@/lib/chat/server";
 import { CHAT_BODY_MAX, CHAT_RATE_PER_MINUTE, type ChatState } from "@/lib/chat/shared";
+import { runBot } from "@/lib/bot/server";
 
 /**
  * 访客侧网页对话接口（不需要登录）。
@@ -32,7 +33,7 @@ async function findConversation(admin: NonNullable<ReturnType<typeof chatAdmin>>
   if (!isValidToken(token)) return null;
   const { data } = await admin
     .from("chat_conversations")
-    .select("id, status")
+    .select("id, status, bot_active, locale")
     .eq("visitor_token_hash", await hashToken(token))
     .maybeSingle();
   return data;
@@ -111,7 +112,7 @@ export async function POST(req: NextRequest) {
         page_url: page,
         assigned_to: assigned,
       })
-      .select("id, status")
+      .select("id, status, bot_active, locale")
       .single();
     if (error || !data) return json({ error: "send_failed" }, 500);
     conv = data;
@@ -146,6 +147,10 @@ export async function POST(req: NextRequest) {
     .from("chat_conversations")
     .update({ last_message_at: now, last_visitor_message_at: now, visitor_read_at: now, status: "open" })
     .eq("id", conv.id);
+
+  // 机器人接待中：按知识库自动回复，答不了或访客要人工时转人工
+  const reqLocale = String(fd.get("locale") ?? "");
+  await runBot(admin, conv, body, isLocale(reqLocale) ? reqLocale : conv.locale ?? "en", !!imagePath);
 
   const res = json(await stateFor(admin, { id: conv.id, status: "open" }, after));
   if (setCookie && token) {

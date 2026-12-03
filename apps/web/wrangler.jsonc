@@ -14,6 +14,8 @@
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": true },
+  // 在线咨询机器人：Workers AI 免费额度（代码里限制每日调用次数，见 lib/bot/server.ts）
+  "ai": { "binding": "AI" },
   "vars": {
     "APP_BASE_URL": "https://velunofabrics.com",
     "GPS_PROVIDER": "mock"

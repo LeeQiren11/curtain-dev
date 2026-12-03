@@ -405,8 +405,8 @@
     "copied": "Đã sao chép",
     "back": "Quay lại",
     "close": "Đóng",
-    "greeting": "Xin chào, chào mừng đến với Veluno! Chúng tôi có thể giúp gì?",
-    "greetingCountry": "Xin chào, đây là đội ngũ Veluno {country}. Chúng tôi có thể giúp gì?",
+    "greeting": "Xin chào, tôi là trợ lý Veluno. Hãy hỏi về vải, đặt hàng hoặc vận chuyển. Bấm “Gặp nhân viên tư vấn” bất cứ lúc nào.",
+    "greetingCountry": "Xin chào, tôi là trợ lý Veluno {country}. Hãy hỏi về vải, đặt hàng hoặc vận chuyển. Bấm “Gặp nhân viên tư vấn” bất cứ lúc nào.",
     "offlineHint": "Bạn có thể gửi chữ hoặc ảnh. Nếu chúng tôi ngoại tuyến, sẽ trả lời sớm nhất — hãy để lại liên hệ.",
     "placeholder": "Nhập tin nhắn…",
     "send": "Gửi",
@@ -437,7 +437,10 @@
       "upload_failed": "Tải ảnh thất bại, vui lòng thử lại.",
       "conversation_not_found": "Không tìm thấy cuộc trò chuyện.",
       "forbidden_role": "Tài khoản không có quyền."
-    }
+    },
+    "bot": "Trợ lý",
+    "handoffButton": "Gặp nhân viên tư vấn",
+    "handoffText": "Gặp nhân viên tư vấn"
   },
   "forbidden": {
     "title": "Không có quyền truy cập",
@@ -1024,6 +1027,10 @@
       "support": {
         "title": "Đội CSKH",
         "desc": "Thẻ CSKH trên trang Dịch vụ"
+      },
+      "faq": {
+        "title": "Kho kiến thức chatbot",
+        "desc": "Chatbot trả lời theo các câu hỏi đáp này."
       }
     },
     "viewOnSite": "Xem trên web",
@@ -1053,7 +1060,9 @@
       "date": "Ngày",
       "booth": "Gian hàng",
       "category": "Danh mục",
-      "channel": "Kênh"
+      "channel": "Kênh",
+      "keywords": "Từ khóa",
+      "topic": "Chủ đề"
     },
     "toneHint": "charcoal / champagne / ivory / sage / navy / taupe",
     "linkHint": "Trang nội bộ dùng /factories",
@@ -1134,6 +1143,8 @@
     "sending": "Đang gửi…",
     "attach": "Gửi ảnh",
     "attached": "Đã chọn ảnh: {name}",
-    "sendFailed": "Gửi thất bại."
+    "sendFailed": "Gửi thất bại.",
+    "bot": "Bot",
+    "botActive": "Bot đang trả lời"
   }
 }

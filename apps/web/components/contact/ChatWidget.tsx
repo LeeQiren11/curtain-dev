@@ -108,14 +108,18 @@ export function ChatWidget({ country, countryLabel }: { country: string | null; 
     setFile(f);
   };
 
-  const send = async (e: FormEvent) => {
+  const send = (e: FormEvent) => {
     e.preventDefault();
-    if (sending || (!text.trim() && !file)) return;
+    void deliver(text.trim(), file);
+  };
+
+  const deliver = async (bodyText: string, withFile: File | null) => {
+    if (sending || (!bodyText && !withFile)) return;
     setSending(true);
     setError(null);
     const fd = new FormData();
-    fd.set("body", text.trim());
-    if (file) fd.set("image", file);
+    fd.set("body", bodyText);
+    if (withFile) fd.set("image", withFile);
     fd.set("after", String(lastId.current));
     fd.set("locale", locale);
     fd.set("page", window.location.pathname);
@@ -132,9 +136,11 @@ export function ChatWidget({ country, countryLabel }: { country: string | null; 
         setError(t.has(`errors.${code}`) ? t(`errors.${code}`) : t("errors.send_failed"));
       } else {
         apply(data);
-        setText("");
-        setFile(null);
-        if (fileRef.current) fileRef.current.value = "";
+        if (bodyText === text.trim() && withFile === file) {
+          setText("");
+          setFile(null);
+          if (fileRef.current) fileRef.current.value = "";
+        }
       }
     } catch {
       setError(t("errors.send_failed"));
@@ -154,9 +160,10 @@ export function ChatWidget({ country, countryLabel }: { country: string | null; 
         </div>
         {messages.map((m) => {
           const mine = m.sender === "visitor";
+          const bot = m.sender === "bot";
           return (
             <div key={m.id} className={`flex max-w-[85%] flex-col gap-1 ${mine ? "items-end self-end" : "items-start self-start"}`}>
-              <div className={`flex flex-col gap-2 px-3 py-2 text-sm ${mine ? "bg-ink text-paper" : "border border-gray-100 bg-paper text-ink"}`}>
+              <div className={`flex flex-col gap-2 px-3 py-2 text-sm ${mine ? "bg-ink text-paper" : bot ? "border border-accent-soft bg-sand text-ink" : "border border-gray-100 bg-paper text-ink"}`}>
                 {m.image && (
                   <a href={m.image} target="_blank" rel="noopener noreferrer">
                     {/* eslint-disable-next-line @next/next/no-img-element -- 对话图片为私有桶签名链接 */}
@@ -165,7 +172,7 @@ export function ChatWidget({ country, countryLabel }: { country: string | null; 
                 )}
                 {m.body && <p className="whitespace-pre-wrap break-words">{m.body}</p>}
               </div>
-              <span className="text-[11px] text-gray-500">{mine ? t("you") : t("agent")} · {time(m.created_at)}</span>
+              <span className="text-[11px] text-gray-500">{mine ? t("you") : bot ? t("bot") : t("agent")} · {time(m.created_at)}</span>
             </div>
           );
         })}
@@ -189,6 +196,10 @@ export function ChatWidget({ country, countryLabel }: { country: string | null; 
           </div>
         )}
         {error && <p role="alert" className="text-xs text-[#b42318]">{error}</p>}
+        <button type="button" disabled={sending} onClick={() => void deliver(t("handoffText"), null)}
+          className="self-start text-xs text-accent-deep underline-offset-4 hover:underline disabled:opacity-40">
+          {t("handoffButton")}
+        </button>
         <div className="flex items-end gap-2">
           <label className="inline-flex min-h-touch min-w-touch cursor-pointer items-center justify-center border border-gray-300 text-lg" title={t("attach")}>
             <span aria-hidden>＋</span>

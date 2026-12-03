@@ -405,8 +405,8 @@
     "copied": "已复制",
     "back": "返回",
     "close": "关闭",
-    "greeting": "您好，欢迎来到 Veluno！请问有什么可以帮您？",
-    "greetingCountry": "您好，这里是 Veluno {country}客服，请问有什么可以帮您？",
+    "greeting": "您好，我是 Veluno 智能助手，可以解答面料、下单和海运问题。需要人工请点“转人工客服”。",
+    "greetingCountry": "您好，我是 Veluno {country}智能助手，可以解答面料、下单和海运问题。需要人工请点“转人工客服”。",
     "offlineHint": "可以发送文字或图片。客服不在线时会尽快回复，留下联系方式更方便我们联系您。",
     "placeholder": "输入消息…",
     "send": "发送",
@@ -437,7 +437,10 @@
       "upload_failed": "图片上传失败，请重试。",
       "conversation_not_found": "找不到这个对话，或您无权处理。",
       "forbidden_role": "当前账号无权执行此操作。"
-    }
+    },
+    "bot": "智能助手",
+    "handoffButton": "转人工客服",
+    "handoffText": "转人工客服"
   },
   "forbidden": {
     "title": "无权访问",
@@ -1024,6 +1027,10 @@
       "support": {
         "title": "客服介绍",
         "desc": "“客服与付款”页的客服说明"
+      },
+      "faq": {
+        "title": "机器人知识库",
+        "desc": "在线咨询机器人按这里的问答回答客户（标题=问题，正文=答案，关键词用逗号分隔，可写多种语言）。答不了时自动转人工。"
       }
     },
     "viewOnSite": "在网站上查看",
@@ -1053,7 +1060,9 @@
       "date": "日期",
       "booth": "展位号",
       "category": "分类",
-      "channel": "渠道"
+      "channel": "渠道",
+      "keywords": "关键词（逗号分隔）",
+      "topic": "分类"
     },
     "toneHint": "charcoal / champagne / ivory / sage / navy / taupe",
     "linkHint": "站内页面写 /factories，站外写完整网址",
@@ -1134,6 +1143,8 @@
     "sending": "发送中…",
     "attach": "发送图片",
     "attached": "已选择图片：{name}",
-    "sendFailed": "发送失败，请重试。"
+    "sendFailed": "发送失败，请重试。",
+    "bot": "机器人",
+    "botActive": "机器人接待中"
   }
 }
