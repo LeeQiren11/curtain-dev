@@ -1148,5 +1148,81 @@
     "sendFailed": "Gửi thất bại.",
     "bot": "Bot",
     "botActive": "Bot đang trả lời"
+  },
+  "social": {
+    "divider": "hoặc tiếp tục với",
+    "continueWith": "Tiếp tục với {provider}",
+    "pending": "Vui lòng chờ…",
+    "autoLinkHint": "Tài khoản được tạo tự động ở lần đầu đăng nhập. Đăng nhập Facebook, Google, Apple có cùng email với tài khoản sẵn có sẽ tự động liên kết; WeChat, Zalo, WhatsApp có thể liên kết trong Tài khoản của tôi sau khi đăng nhập.",
+    "providers": {
+      "wechat": "WeChat",
+      "whatsapp": "WhatsApp",
+      "zalo": "Zalo",
+      "facebook": "Facebook",
+      "google": "Google",
+      "apple": "Apple"
+    },
+    "errors": {
+      "cancelled": "Bạn đã hủy đăng nhập.",
+      "failed": "Đăng nhập không thành công. Vui lòng thử lại hoặc dùng cách khác.",
+      "expired": "Phiên đăng nhập đã hết hạn. Vui lòng thử lại.",
+      "signup_closed": "Hiện chưa mở đăng ký tài khoản mới.",
+      "already_linked_other": "Tài khoản này đã được liên kết với một người dùng khác trên trang.",
+      "not_signed_in": "Vui lòng đăng nhập trước, sau đó liên kết phương thức khác.",
+      "disabled": "Tài khoản đã bị vô hiệu hóa. Vui lòng liên hệ hỗ trợ.",
+      "unavailable": "Phương thức đăng nhập này hiện không khả dụng.",
+      "invalid_phone": "Nhập số điện thoại kèm mã quốc gia, ví dụ +84 90 123 4567.",
+      "cooldown": "Mã vừa được gửi. Vui lòng đợi 1 phút rồi thử lại.",
+      "too_many": "Quá nhiều lần thử. Vui lòng thử lại sau.",
+      "send_failed": "Không gửi được mã. Hãy chắc chắn số này đang dùng WhatsApp.",
+      "wrong_code": "Mã không đúng."
+    },
+    "whatsapp": {
+      "title": "Đăng nhập bằng WhatsApp",
+      "subtitle": "Nhập số WhatsApp của bạn, chúng tôi sẽ gửi mã 6 số qua WhatsApp.",
+      "phone": "Số WhatsApp (kèm mã quốc gia)",
+      "phonePlaceholder": "+84 90 123 4567",
+      "sendCode": "Gửi mã",
+      "sentTo": "Đã gửi mã đến {phone} qua WhatsApp, có hiệu lực trong 10 phút.",
+      "code": "Mã xác minh",
+      "verify": "Đăng nhập",
+      "resend": "Gửi lại mã"
+    },
+    "account": {
+      "title": "Phương thức đăng nhập",
+      "subtitle": "Sau khi liên kết, bạn có thể dùng bất kỳ cách nào dưới đây để vào cùng một tài khoản.",
+      "linked": "Đã liên kết",
+      "link": "Liên kết",
+      "linkedOk": "Liên kết thành công.",
+      "linkedOkProvider": "Đã liên kết {provider}."
+    }
+  },
+  "privacy": {
+    "title": "Chính sách quyền riêng tư",
+    "intro": "Trang này giải thích cách Veluno (velunofabrics.com) thu thập và sử dụng thông tin của bạn.",
+    "collect": {
+      "title": "Thông tin chúng tôi thu thập",
+      "body": "Họ tên, email, số điện thoại, công ty, địa chỉ nhận hàng và thông tin đơn hàng bạn cung cấp khi đăng ký và đặt hàng, cùng thời gian đăng nhập và địa chỉ IP được lưu vì mục đích bảo mật."
+    },
+    "social": {
+      "title": "Đăng nhập bằng tài khoản khác",
+      "body": "Khi bạn đăng nhập bằng WeChat, WhatsApp, Zalo, Facebook, Google hoặc Apple, chúng tôi chỉ nhận thông tin cần thiết để đăng nhập: mã người dùng trên nền tảng đó, tên, ảnh đại diện, cùng email (Facebook/Google/Apple) hoặc số điện thoại (WhatsApp). Chúng tôi không đọc danh bạ, tin nhắn và không đăng bài thay bạn."
+    },
+    "use": {
+      "title": "Mục đích sử dụng",
+      "body": "Để đăng nhập, xử lý đơn hàng và thanh toán, sắp xếp vận chuyển, hỗ trợ khách hàng và lưu hồ sơ khi pháp luật yêu cầu."
+    },
+    "share": {
+      "title": "Chia sẻ thông tin",
+      "body": "Chúng tôi chỉ chia sẻ thông tin cần thiết để hoàn thành đơn hàng với nhà máy, kho, đơn vị vận chuyển và thanh toán. Chúng tôi không bán thông tin cá nhân của bạn."
+    },
+    "delete": {
+      "title": "Xóa dữ liệu của bạn",
+      "body": "Bạn có thể yêu cầu xóa tài khoản và dữ liệu bất cứ lúc nào: bấm “Liên hệ” ở góc dưới bên phải trang web, hoặc cho chúng tôi biết tài khoản của bạn qua bất kỳ kênh liên hệ nào. Chúng tôi sẽ xóa trong vòng 30 ngày, trừ hồ sơ giao dịch mà pháp luật yêu cầu lưu giữ. Nếu bạn gỡ ứng dụng của chúng tôi trong cài đặt Facebook, bạn cũng có thể yêu cầu xóa theo cách trên."
+    },
+    "contact": {
+      "title": "Liên hệ",
+      "body": "Nếu có câu hỏi về chính sách này, hãy liên hệ với chúng tôi qua nút “Liên hệ” trên trang web."
+    }
   }
 }

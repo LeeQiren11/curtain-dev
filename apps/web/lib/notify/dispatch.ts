@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { appBaseUrl } from "@/lib/env.server";
 import type { Tables } from "@/lib/supabase/database.types";
 import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n/config";
+import { isPlaceholderEmail } from "@/lib/auth/social/pure";
 import { sendEmail } from "./email";
 import { paymentEmail } from "./templates/payment";
 import type { PaymentTransition } from "./payment-transition";
@@ -44,7 +45,8 @@ export async function dispatchPaymentNotification(payment: Payment, order: Order
   for (const [id, language] of recipients) {
     const { data, error } = await admin.auth.admin.getUserById(id);
     if (error) throw error;
-    if (!data.user.email || !data.user.email_confirmed_at) continue;
+    // 微信/Zalo/WhatsApp 注册的账号用内部占位邮箱，不发信（0019）
+    if (!data.user.email || !data.user.email_confirmed_at || isPlaceholderEmail(data.user.email)) continue;
     const locale = isLocale(language) ? language : DEFAULT_LOCALE;
     const finance = event === "payment_submitted";
     const path = finance ? `/${locale}/finance/payments` : `/${locale}/orders/${order.id}`;

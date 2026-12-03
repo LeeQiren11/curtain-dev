@@ -1148,5 +1148,81 @@
     "sendFailed": "Gagal mengirim.",
     "bot": "Bot",
     "botActive": "Bot menangani"
+  },
+  "social": {
+    "divider": "atau lanjutkan dengan",
+    "continueWith": "Lanjutkan dengan {provider}",
+    "pending": "Mohon tunggu…",
+    "autoLinkHint": "Akun dibuat otomatis saat pertama kali masuk. Masuk dengan Facebook, Google, atau Apple yang emailnya sama dengan akun yang sudah ada akan otomatis ditautkan; WeChat, Zalo, dan WhatsApp dapat ditautkan di Akun saya setelah masuk.",
+    "providers": {
+      "wechat": "WeChat",
+      "whatsapp": "WhatsApp",
+      "zalo": "Zalo",
+      "facebook": "Facebook",
+      "google": "Google",
+      "apple": "Apple"
+    },
+    "errors": {
+      "cancelled": "Anda membatalkan proses masuk.",
+      "failed": "Gagal masuk. Silakan coba lagi atau gunakan cara lain.",
+      "expired": "Waktu masuk habis. Silakan ulangi.",
+      "signup_closed": "Pendaftaran pengguna baru belum dibuka.",
+      "already_linked_other": "Akun ini sudah ditautkan ke pengguna lain di situs kami.",
+      "not_signed_in": "Silakan masuk terlebih dahulu, lalu tautkan metode lain.",
+      "disabled": "Akun ini dinonaktifkan. Silakan hubungi layanan pelanggan.",
+      "unavailable": "Metode masuk ini sedang tidak tersedia.",
+      "invalid_phone": "Masukkan nomor dengan kode negara, misalnya +62 812 3456 7890.",
+      "cooldown": "Kode baru saja dikirim. Tunggu 1 menit lalu coba lagi.",
+      "too_many": "Terlalu banyak percobaan. Silakan coba lagi nanti.",
+      "send_failed": "Kode tidak terkirim. Pastikan nomor ini menggunakan WhatsApp.",
+      "wrong_code": "Kode salah."
+    },
+    "whatsapp": {
+      "title": "Masuk dengan WhatsApp",
+      "subtitle": "Masukkan nomor WhatsApp Anda, kami akan mengirim kode 6 digit lewat WhatsApp.",
+      "phone": "Nomor WhatsApp (dengan kode negara)",
+      "phonePlaceholder": "+62 812 3456 7890",
+      "sendCode": "Kirim kode",
+      "sentTo": "Kode telah dikirim ke {phone} lewat WhatsApp, berlaku 10 menit.",
+      "code": "Kode",
+      "verify": "Masuk",
+      "resend": "Kirim ulang kode"
+    },
+    "account": {
+      "title": "Metode masuk",
+      "subtitle": "Setelah ditautkan, Anda bisa masuk ke akun yang sama dengan cara mana pun di bawah ini.",
+      "linked": "Tertaut",
+      "link": "Tautkan",
+      "linkedOk": "Berhasil ditautkan.",
+      "linkedOkProvider": "{provider} berhasil ditautkan."
+    }
+  },
+  "privacy": {
+    "title": "Kebijakan privasi",
+    "intro": "Halaman ini menjelaskan cara Veluno (velunofabrics.com) mengumpulkan dan menggunakan informasi Anda.",
+    "collect": {
+      "title": "Informasi yang kami kumpulkan",
+      "body": "Nama, email, telepon, perusahaan, alamat pengiriman, dan detail pesanan yang Anda berikan saat mendaftar dan memesan, serta waktu masuk dan alamat IP yang disimpan untuk keamanan."
+    },
+    "social": {
+      "title": "Masuk dengan akun lain",
+      "body": "Saat Anda masuk dengan WeChat, WhatsApp, Zalo, Facebook, Google, atau Apple, kami hanya menerima yang diperlukan untuk masuk: ID pengguna di platform tersebut, nama, foto profil, serta email (Facebook/Google/Apple) atau nomor telepon (WhatsApp). Kami tidak membaca kontak atau pesan Anda dan tidak memposting apa pun atas nama Anda."
+    },
+    "use": {
+      "title": "Penggunaan informasi",
+      "body": "Untuk proses masuk, memproses pesanan dan pembayaran, mengatur pengiriman, layanan pelanggan, dan menyimpan catatan bila diwajibkan hukum."
+    },
+    "share": {
+      "title": "Berbagi informasi",
+      "body": "Kami hanya membagikan informasi yang diperlukan untuk memenuhi pesanan Anda kepada pabrik, gudang, penyedia logistik, dan pembayaran. Kami tidak pernah menjual informasi pribadi Anda."
+    },
+    "delete": {
+      "title": "Menghapus data Anda",
+      "body": "Anda dapat meminta penghapusan akun dan data kapan saja: ketuk “Hubungi kami” di kanan bawah situs, atau beri tahu kami akun Anda melalui saluran kontak mana pun. Kami menghapusnya dalam 30 hari, kecuali catatan transaksi yang wajib disimpan menurut hukum. Jika Anda menghapus aplikasi kami dari pengaturan Facebook, Anda juga dapat meminta penghapusan dengan cara yang sama."
+    },
+    "contact": {
+      "title": "Kontak",
+      "body": "Jika ada pertanyaan tentang kebijakan ini, hubungi kami melalui “Hubungi kami” di situs."
+    }
   }
 }

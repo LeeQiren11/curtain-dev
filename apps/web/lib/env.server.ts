@@ -27,6 +27,17 @@ const schema = z.object({
   CRON_SECRET: z.string().optional(),
   PAYMENT_WEBHOOK_SECRET: z.string().optional(),
   CS_SIDEBAR_SIGNING_SECRET: z.string().optional(),
+  // 社交账号登录（0019）。成对填写后登录/注册页才显示对应按钮，见 docs/SOCIAL-LOGIN.md
+  WECHAT_APP_ID: z.string().optional(), // 微信开放平台「网站应用」：电脑扫码登录
+  WECHAT_APP_SECRET: z.string().optional(),
+  WECHAT_MP_APP_ID: z.string().optional(), // 微信公众号（服务号）：在微信里打开网站时一键登录，可选
+  WECHAT_MP_APP_SECRET: z.string().optional(),
+  ZALO_APP_ID: z.string().optional(),
+  ZALO_APP_SECRET: z.string().optional(),
+  WHATSAPP_PHONE_NUMBER_ID: z.string().optional(),
+  WHATSAPP_ACCESS_TOKEN: z.string().optional(),
+  WHATSAPP_OTP_TEMPLATE: z.string().optional(), // Meta 审核通过的「身份验证」模板名
+  WHATSAPP_OTP_LANG: z.string().default("en"),
 });
 
 export type ServerEnv = z.infer<typeof schema>;

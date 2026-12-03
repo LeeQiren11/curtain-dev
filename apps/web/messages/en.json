@@ -1148,5 +1148,81 @@
     "sendFailed": "Could not send. Please try again.",
     "bot": "Bot",
     "botActive": "Bot handling"
+  },
+  "social": {
+    "divider": "or continue with",
+    "continueWith": "Continue with {provider}",
+    "pending": "Please wait…",
+    "autoLinkHint": "An account is created automatically the first time. Facebook, Google and Apple sign-ins with the same email as an existing account are linked to it automatically; WeChat, Zalo and WhatsApp can be linked under My account after you sign in.",
+    "providers": {
+      "wechat": "WeChat",
+      "whatsapp": "WhatsApp",
+      "zalo": "Zalo",
+      "facebook": "Facebook",
+      "google": "Google",
+      "apple": "Apple"
+    },
+    "errors": {
+      "cancelled": "You cancelled the sign-in.",
+      "failed": "Sign-in didn't work. Please try again or use another method.",
+      "expired": "The sign-in timed out. Please start again.",
+      "signup_closed": "New registrations are not open yet.",
+      "already_linked_other": "This account is already linked to another user on our site.",
+      "not_signed_in": "Please sign in first, then link another sign-in method.",
+      "disabled": "This account is disabled. Please contact support.",
+      "unavailable": "This sign-in method isn't available right now.",
+      "invalid_phone": "Enter your phone number with country code, e.g. +84 90 123 4567.",
+      "cooldown": "A code was just sent. Please wait a minute before trying again.",
+      "too_many": "Too many attempts. Please try again later.",
+      "send_failed": "We couldn't send the code. Make sure this number uses WhatsApp.",
+      "wrong_code": "That code is incorrect."
+    },
+    "whatsapp": {
+      "title": "Sign in with WhatsApp",
+      "subtitle": "Enter your WhatsApp number and we'll send you a 6-digit code on WhatsApp.",
+      "phone": "WhatsApp number (with country code)",
+      "phonePlaceholder": "+84 90 123 4567",
+      "sendCode": "Send code",
+      "sentTo": "We sent a code to {phone} on WhatsApp. It's valid for 10 minutes.",
+      "code": "Code",
+      "verify": "Sign in",
+      "resend": "Send a new code"
+    },
+    "account": {
+      "title": "Sign-in methods",
+      "subtitle": "Once linked, you can use any of these to sign in to the same account.",
+      "linked": "Linked",
+      "link": "Link",
+      "linkedOk": "Linked successfully.",
+      "linkedOkProvider": "{provider} linked successfully."
+    }
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "intro": "This page explains how Veluno (velunofabrics.com) collects and uses your information.",
+    "collect": {
+      "title": "What we collect",
+      "body": "The name, email, phone, company, delivery address and order details you give us when you register and order, plus sign-in times and IP addresses kept for security."
+    },
+    "social": {
+      "title": "Signing in with other accounts",
+      "body": "When you sign in with WeChat, WhatsApp, Zalo, Facebook, Google or Apple, we only receive what is needed to sign you in: your user ID on that platform, name and profile picture, plus your email (Facebook/Google/Apple) or phone number (WhatsApp). We never read your contacts or messages, or post anything on your behalf."
+    },
+    "use": {
+      "title": "How we use it",
+      "body": "To sign you in, process orders and payments, arrange shipping, provide customer support, and keep records where the law requires."
+    },
+    "share": {
+      "title": "Sharing",
+      "body": "We share only what is needed to fulfil your order with factories, warehouses, logistics and payment providers. We never sell your personal information."
+    },
+    "delete": {
+      "title": "Deleting your data",
+      "body": "You can ask us to delete your account and data at any time: tap “Contact us” at the bottom right of the site, or tell us your account through any of our contact channels. We delete it within 30 days, except transaction records the law requires us to keep. If you remove our app from your Facebook settings, you can request deletion the same way."
+    },
+    "contact": {
+      "title": "Contact",
+      "body": "If you have any questions about this policy, reach us through “Contact us” on the site."
+    }
   }
 }
