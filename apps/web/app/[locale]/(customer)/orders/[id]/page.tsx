@@ -10,10 +10,17 @@ import { PaymentSection } from "./PaymentSection";
 import { PageHeader } from "@/components/site/PageHero";
 import { PaymentInstructions } from "@/components/order/PaymentInstructions";
 import { OrderProgress } from "@/components/order/OrderProgress";
+import { OrderTotals } from "@/components/order/OrderTotals";
+import { availableMethods, loadGatewayConfigs } from "@/lib/payments/gateways";
+import type { MethodOption } from "./PaymentSection";
 
 // 订单详情 — 任务 T10（付款与凭证）+ T15（追踪）。本页先实现付款部分，追踪在 T15 补。
-export default async function Page({ params }: { params: Promise<{ locale: string; id: string }> }) {
+export default async function Page({ params, searchParams }: {
+  params: Promise<{ locale: string; id: string }>;
+  searchParams: Promise<{ pay?: string }>;
+}) {
   const { locale, id } = await params;
+  const { pay } = await searchParams;
   const l = locale as Locale;
   setRequestLocale(locale);
   requireStageAOpen(locale);
@@ -27,7 +34,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const db = await createClient();
   const { data: order } = await db
     .from("orders")
-    .select("id, order_no, total_usd, plan, status, payment_state, country_code, display_currency, fx_usd_to_local, created_at, cs_review, cs_note, payment_instructions, cancel_reason")
+    .select("id, order_no, total_usd, plan, status, payment_state, country_code, display_currency, fx_usd_to_local, created_at, cs_review, cs_note, payment_instructions, cancel_reason, tax_label, tax_rate, tax_usd")
     .eq("id", id)
     .maybeSingle();
 
@@ -36,7 +43,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   // 付款单（属于该订单，balance 只在定金确认后可见）
   const { data: payments } = await db
     .from("payments")
-    .select("id, kind, amount_usd, amount_local, currency, reference_code, status, paid_amount, paid_at, proof_url, submit_note, reject_reason")
+    .select("id, kind, amount_usd, amount_local, currency, reference_code, status, paid_amount, paid_at, proof_url, submit_note, reject_reason, tax_usd, method, method_fee_usd, actual_amount")
     .eq("order_id", id)
     .order("created_at");
 
@@ -66,6 +73,33 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
   const visibleKinds = visiblePayments.map((p) => p.kind ?? "");
 
+  // 付款方式：银行转账（有收款账户时）+ 后台已配置好的在线方式；手续费来自 payment_method_fees
+  const { data: feeRows } = await db.from("payment_method_fees").select("method, fee_percent, fee_fixed_usd, sort").order("sort");
+  const fees = new Map((feeRows ?? []).map((f: { method: string; fee_percent: number; fee_fixed_usd: number }) => [f.method, f]));
+  let online: string[] = [];
+  if (order.cs_review === "approved") {
+    try {
+      online = [...availableMethods(await loadGatewayConfigs(), order.country_code).keys()];
+    } catch {
+      online = []; // 服务端密钥未配置时只提供银行转账
+    }
+  }
+  const methodOrder = (feeRows ?? []).map((f: { method: string }) => f.method);
+  const methods: MethodOption[] = [...online, ...(accounts.length > 0 ? ["bank_transfer"] : [])]
+    .sort((a, b) => methodOrder.indexOf(a) - methodOrder.indexOf(b))
+    .map((m) => ({
+      method: m,
+      online: m !== "bank_transfer",
+      feePercent: Number(fees.get(m)?.fee_percent ?? 0),
+      feeFixedUsd: Number(fees.get(m)?.fee_fixed_usd ?? 0),
+    }));
+
+  // 收款信息里的金额以付款单当前金额为准（选择付款方式后手续费会改变应付金额）
+  const liveInstructions = order.payment_instructions && typeof order.payment_instructions === "object"
+    ? { ...(order.payment_instructions as Record<string, unknown>),
+        payments: visiblePayments.map((p) => ({ kind: p.kind, reference_code: p.reference_code, amount_local: p.amount_local, amount_usd: p.amount_usd, currency: p.currency })) }
+    : order.payment_instructions;
+
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
@@ -73,6 +107,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         title={<span className="font-mono tracking-wide">{order.order_no}</span>}
         meta={<>{t(`status.${order.status}`)} · {tp(`plan.${order.plan}`)} · {order.display_currency} · <span className="tabular-nums">{tp(`state.${order.payment_state}`)}</span></>}
       />
+
+      <OrderTotals locale={l} currency={order.display_currency} fx={Number(order.fx_usd_to_local)}
+        subtotalUsd={Number(order.total_usd)} taxUsd={Number(order.tax_usd ?? 0)} taxLabel={order.tax_label} taxRate={Number(order.tax_rate ?? 0)}
+        feeUsd={(payments ?? []).reduce((s, p) => s + Number(p.method_fee_usd ?? 0), 0)} />
 
       <OrderProgress status={order.status} paymentState={order.payment_state} csReview={order.cs_review} />
 
@@ -83,7 +121,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <p className="border border-ink p-4 text-sm">■ {tr("customerRejected")}{order.cs_note ? `：${order.cs_note}` : ""}</p>
       )}
       {order.cs_review === "approved" && order.payment_instructions && (
-        <PaymentInstructions instructions={order.payment_instructions} locale={l} kinds={visibleKinds} />
+        <PaymentInstructions instructions={liveInstructions} locale={l} kinds={visibleKinds} />
       )}
 
       {events && events.length > 0 && (
@@ -117,7 +155,14 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           proof_url: p.proof_url,
           submit_note: p.submit_note,
           reject_reason: p.reject_reason,
+          tax_usd: Number(p.tax_usd ?? 0),
+          method: p.method ?? null,
+          method_fee_usd: Number(p.method_fee_usd ?? 0),
+          actual_amount: Number(p.actual_amount ?? 0),
         }))}
+        methods={methods}
+        fx={Number(order.fx_usd_to_local)}
+        flash={pay === "return" || pay === "cancel" ? pay : null}
         accounts={(accounts ?? []).map((a) => ({
           id: a.id,
           type: a.type ?? "bank",

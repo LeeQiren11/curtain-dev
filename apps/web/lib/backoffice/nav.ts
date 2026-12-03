@@ -53,6 +53,7 @@ export const BACKOFFICE_NAV: NavSection[] = [
       { href: "/admin/cms/partner", key: "adminPartners" },
       { href: "/admin/catalog", key: "adminCatalog" },
       { href: "/admin/payment-accounts", key: "adminPaymentAccounts" },
+      { href: "/admin/online-payments", key: "adminOnlinePayments" },
       { href: "/admin/support", key: "adminSupport" },
       { href: "/admin/factories", key: "adminFactories" },
       { href: "/admin/products", key: "adminProducts" },

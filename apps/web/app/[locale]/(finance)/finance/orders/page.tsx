@@ -17,7 +17,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const db = await createClient();
   const { data: orders, error } = await db
     .from("orders")
-    .select("id, order_no, total_usd, display_currency, payment_state, status, payments(amount_local, actual_amount, status, reviewed_by)")
+    .select("id, order_no, total_usd, tax_usd, display_currency, payment_state, status, payments(amount_local, actual_amount, status, reviewed_by)")
     .order("created_at", { ascending: false })
     .order("id");
 
@@ -51,7 +51,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 return (
                   <tr key={o.id} className="border-b border-gray-100">
                     <td className="py-2 pr-4 tabular-nums">{o.order_no}</td>
-                    <td className="py-2 pr-4 tabular-nums">{o.total_usd.toFixed(2)} USD</td>
+                    <td className="py-2 pr-4 tabular-nums">{(Number(o.total_usd) + Number(o.tax_usd ?? 0)).toFixed(2)} USD</td>
                     <td className="py-2 pr-4 tabular-nums">{summary ? fmt(summary.received, o.display_currency) : "—"}</td>
                     <td className="py-2 pr-4 tabular-nums">{summary ? fmt(summary.outstanding, o.display_currency) : "—"}</td>
                     <td className="py-2 text-gray-700">

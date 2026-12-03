@@ -22,7 +22,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const db = await createClient();
   const { data: order } = await db
     .from("orders")
-    .select("id, order_no, created_at, country_code, display_currency, fx_usd_to_local, total_usd, plan, status, payment_state, cs_review, cs_note, cs_reviewed_at, source, consignee, note, payment_instructions, recipient_code")
+    .select("id, order_no, created_at, country_code, display_currency, fx_usd_to_local, total_usd, tax_usd, tax_label, tax_rate, plan, status, payment_state, cs_review, cs_note, cs_reviewed_at, source, consignee, note, payment_instructions, recipient_code")
     .eq("id", id)
     .maybeSingle();
   if (!order) notFound();
@@ -54,7 +54,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
   const c = (order.consignee ?? {}) as Record<string, string>;
   const canReview = order.status === "pending_payment" && order.payment_state === "unpaid" && order.cs_review !== "rejected";
-  const localTotal = Number(order.total_usd) * Number(order.fx_usd_to_local);
+  const grandUsd = Number(order.total_usd) + Number(order.tax_usd ?? 0);
+  const localTotal = grandUsd * Number(order.fx_usd_to_local);
 
   return (
     <div className="flex flex-col gap-6">
@@ -91,7 +92,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             <div className="flex justify-between border-t border-ink pt-3 text-sm">
               <span>{tp(`plan.${order.plan}`)}</span>
               <span className="flex flex-col items-end tabular-nums">
-                <span className="font-medium">{formatMoney(Number(order.total_usd), "USD", l)}</span>
+                {Number(order.tax_usd ?? 0) > 0 && (
+                  <span className="text-xs text-gray-500">{order.tax_label} {Math.round(Number(order.tax_rate) * 10000) / 100}%: {formatMoney(Number(order.tax_usd), "USD", l)}</span>
+                )}
+                <span className="font-medium">{formatMoney(grandUsd, "USD", l)}</span>
                 <span className="text-xs text-gray-500">≈ {formatMoney(localTotal, order.display_currency, l)}</span>
               </span>
             </div>
