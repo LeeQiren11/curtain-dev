@@ -13,6 +13,7 @@ import { ABOUT_LINKS } from "./SiteHeader";
 export async function SiteFooter() {
   const l = (await getLocale()) as Locale;
   const ts = await getTranslations("site");
+  const tp = await getTranslations("privacy");
   const [partners, offices] = await Promise.all([getItems("partner"), getItems("office")]);
 
   return (
@@ -81,6 +82,7 @@ export async function SiteFooter() {
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-white/60 tablet:flex-row tablet:items-center tablet:justify-between">
           <span>© {new Date().getFullYear()} Veluno Fabrics. {ts("footer.rights")}</span>
           <div className="flex gap-4">
+            <Link href="/privacy" className="hover:text-white">{tp("title")}</Link>
             <Link href="/login" className="hover:text-white">{ts("footer.customerLogin")}</Link>
             <Link href="/admin/login" className="hover:text-white">{ts("staffLogin")}</Link>
           </div>

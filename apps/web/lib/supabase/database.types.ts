@@ -1939,6 +1939,39 @@ export type Database = {
         }
         Relationships: []
       }
+      social_identities: {
+        Row: {
+          id: string
+          provider: string
+          provider_uid: string
+          user_id: string
+          display_name: string | null
+          avatar_url: string | null
+          created_at: string
+          last_login_at: string | null
+        }
+        Insert: {
+          id?: string
+          provider: string
+          provider_uid: string
+          user_id: string
+          display_name?: string | null
+          avatar_url?: string | null
+          created_at?: string
+          last_login_at?: string | null
+        }
+        Update: {
+          id?: string
+          provider?: string
+          provider_uid?: string
+          user_id?: string
+          display_name?: string | null
+          avatar_url?: string | null
+          created_at?: string
+          last_login_at?: string | null
+        }
+        Relationships: []
+      }
       skus: {
         Row: {
           color: Json | null
@@ -2609,6 +2642,14 @@ export type Database = {
         | { Args: { "": string }; Returns: string }
       findfuncs: { Args: { "": string }; Returns: string[] }
       finish: { Args: { exception_on_failure?: boolean }; Returns: string[] }
+      fn_whatsapp_otp_check: {
+        Args: { p_code_hash: string; p_phone: string }
+        Returns: string
+      }
+      fn_whatsapp_otp_issue: {
+        Args: { p_code_hash: string; p_phone: string }
+        Returns: string
+      }
       fn_admin_publish_product: {
         Args: { p_action: string; p_product_id: string }
         Returns: undefined

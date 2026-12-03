@@ -3,11 +3,20 @@ import { Link } from "@/lib/i18n/navigation";
 import { requireArea } from "@/lib/auth/guard";
 import { signOutAction } from "@/lib/auth/actions";
 import { PageHeader } from "@/components/site/PageHero";
+import { LinkedAccounts } from "@/components/auth/LinkedAccounts";
+import { isPlaceholderEmail } from "@/lib/auth/social/pure";
 import type { Locale } from "@/lib/i18n/config";
 
 // 客户账户：入口汇总（我的订单、购物车、继续选材）与退出登录。语言/国家偏好仍由页头切换器设置（T06）。
-export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Page({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ social_error?: string; social_linked?: string }>;
+}) {
   const { locale } = await params;
+  const sp = await searchParams;
   setRequestLocale(locale);
   const session = await requireArea(locale as Locale, "customer", "/account");
   const ts = await getTranslations("site");
@@ -20,7 +29,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   ];
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader crumbs={[{ href: "/", label: ts("nav.home") }, { label: ts("account") }]} title={ts("account")} meta={session.email} />
+      <PageHeader crumbs={[{ href: "/", label: ts("nav.home") }, { label: ts("account") }]} title={ts("account")} meta={isPlaceholderEmail(session.email) ? undefined : session.email} />
       <ul className="grid gap-3 tablet:grid-cols-2">
         {links.map((l) => (
           <li key={l.href}>
@@ -30,6 +39,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           </li>
         ))}
       </ul>
+      <LinkedAccounts locale={locale} error={sp.social_error} linked={sp.social_linked} />
       <form action={signOutAction}>
         <button type="submit" className="min-h-touch border border-ink px-5 text-sm">{tn("logout")}</button>
       </form>
