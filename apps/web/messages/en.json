@@ -184,7 +184,13 @@
     "submitOrder": "Place order",
     "orderCreated": "Order created, please complete payment",
     "viewOrder": "View order",
-    "invalidQty": "Invalid quantity"
+    "invalidQty": "Invalid quantity",
+    "fxNote": "Converted at today's rate 1 USD = {rate} {currency}, for reference",
+    "estimateTitle": "Estimated amount",
+    "goods": "Goods",
+    "totalLocal": "Total ({currency})",
+    "fxLockNote": "Converted at today's rate 1 USD = {rate} {currency}. The rate is locked when you place the order, so the amount you pay will not change with the exchange rate. Payment-method fees are added at payment.",
+    "fxQuoteNote": "Converted at the rate locked on your quote, 1 USD = {rate} {currency}, which your order will keep. Payment-method fees are added at payment."
   },
   "catalog": {
     "unavailable": "The catalog is temporarily unavailable.",
@@ -230,7 +236,10 @@
       "invalid_id": "Invalid record",
       "save_failed": "Could not save. Please try again."
     },
-    "saved": "Saved. Selling prices were recalculated."
+    "saved": "Saved. Selling prices were recalculated.",
+    "fxAutoNote": "Customer currencies (VND, IDR, THB, MYR, etc.) update daily from ExchangeRate-API. A rate more than 15% away from the previous one is not applied automatically; enter it by hand. CNY is manual only because it sets USD selling prices. Each order and quote locks its rate when created.",
+    "fxSource": "Source",
+    "fxManual": "Manual"
   },
   "country": {
     "selectTitle": "Where are you buying from?",
@@ -1289,7 +1298,8 @@
       "momo": "MoMo e-wallet",
       "zalopay": "ZaloPay",
       "bank_transfer": "Bank transfer (XTransfer)"
-    }
+    },
+    "chargedInUsd": "This method charges in US dollars: {amount} (converted from {local} at your order's locked rate). Your bank or wallet may apply its own rate, so the local amount it debits can differ slightly."
   },
   "payAdmin": {
     "intro": "Online payment providers, per-method fees and country tax rates. A method appears at checkout only when its provider is enabled and its keys are filled in.",
@@ -1708,7 +1718,9 @@
     "cancelQuote": "Cancel",
     "cancelConfirm": "Cancel this quote? The customer will no longer be able to order from it.",
     "newOrderTitle": "Order for a customer",
-    "newOrderIntro": "Place an order for a registered customer. Totals are calculated by the system; the customer sees and pays it in their account."
+    "newOrderIntro": "Place an order for a registered customer. Totals are calculated by the system; the customer sees and pays it in their account.",
+    "localEstimate": "About {amount} (today's rate 1 USD = {rate} {currency}, locked when the quote is created)",
+    "fxMissing": "There is no {currency} exchange rate yet, so a quote can't be created. Rates update daily, or an admin can enter one on the Pricing page."
   },
   "quotePage": {
     "title": "Quote {no}",
@@ -1726,7 +1738,7 @@
     "qty": "Qty",
     "lineTotal": "Subtotal",
     "total": "Total",
-    "taxNote": "Prices in USD, excluding tax. Checkout shows your local currency and adds your country's tax; the final amount is set when you order.",
+    "taxNote": "Unit prices are set in USD. Tax follows your country's rate and payment-method fees are added at payment; the final amount is shown on your order.",
     "closed": {
       "accepted": "This quote has already been ordered. See My orders.",
       "expired": "This quote has expired. Please contact us for a new one.",
@@ -1734,7 +1746,10 @@
       "draft": "This quote has not been issued yet."
     },
     "order": "Order this quote",
-    "orderHint": "Your cart will be replaced with these products and you will go to checkout."
+    "orderHint": "Your cart will be replaced with these products and you will go to checkout.",
+    "taxEstimate": "{label} {rate}% (estimated)",
+    "totalWithTax": "Total incl. tax",
+    "fxLocked": "Local amounts use the rate on the quote date ({date}), 1 USD = {rate} {currency}. This rate is locked: orders placed from this quote before it expires keep it."
   },
   "csPanel": {
     "title": "Customer",

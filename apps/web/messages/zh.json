@@ -184,7 +184,13 @@
     "submitOrder": "提交订单",
     "orderCreated": "订单已创建，请完成付款",
     "viewOrder": "查看订单",
-    "invalidQty": "数量无效"
+    "invalidQty": "数量无效",
+    "fxNote": "按今日汇率 1 USD = {rate} {currency} 换算，仅供参考",
+    "estimateTitle": "预估金额",
+    "goods": "货款",
+    "totalLocal": "合计（{currency}）",
+    "fxLockNote": "按今日汇率 1 USD = {rate} {currency} 换算。提交订单时锁定汇率，之后付款金额不再随汇率变动；付款方式手续费在付款时另加。",
+    "fxQuoteNote": "按报价单锁定的汇率 1 USD = {rate} {currency} 换算，下单后沿用该汇率；付款方式手续费在付款时另加。"
   },
   "catalog": {
     "unavailable": "图册暂时无法访问。",
@@ -230,7 +236,10 @@
       "invalid_id": "无效的记录",
       "save_failed": "保存失败，请稍后再试"
     },
-    "saved": "已保存，售价已按新规则重算"
+    "saved": "已保存，售价已按新规则重算",
+    "fxAutoNote": "客户币种（越南盾、印尼盾、泰铢、马币等）每天自动更新汇率，来源 ExchangeRate-API；与前一天相差超过 15% 时不自动采用，需要手动录入。CNY 只能手动录入，它决定产品的美元售价。每张订单和报价单在生成时锁定汇率。",
+    "fxSource": "来源",
+    "fxManual": "手动录入"
   },
   "country": {
     "selectTitle": "请选择您所在的国家",
@@ -1289,7 +1298,8 @@
       "momo": "MoMo 钱包",
       "zalopay": "ZaloPay",
       "bank_transfer": "银行转账（XTransfer）"
-    }
+    },
+    "chargedInUsd": "此付款方式以美元扣款：{amount}（按订单锁定汇率由 {local} 换算）。你的银行或钱包可能按它自己的汇率折算，实际扣款的本币金额可能略有差异。"
   },
   "payAdmin": {
     "intro": "在线支付渠道、各付款方式手续费、各国税率。只有填好密钥并启用的渠道才会在付款页出现。",
@@ -1708,7 +1718,9 @@
     "cancelQuote": "作废",
     "cancelConfirm": "确认作废这张报价？客户将无法再按它下单。",
     "newOrderTitle": "代客下单",
-    "newOrderIntro": "替已注册客户下单，金额由系统计算，客户在账户里看到订单并付款。"
+    "newOrderIntro": "替已注册客户下单，金额由系统计算，客户在账户里看到订单并付款。",
+    "localEstimate": "约合 {amount}（今日汇率 1 USD = {rate} {currency}，生成报价时锁定）",
+    "fxMissing": "{currency} 还没有汇率，暂时不能生成报价。汇率每天自动更新，也可请管理员在“定价”页手动录入。"
   },
   "quotePage": {
     "title": "报价单 {no}",
@@ -1726,7 +1738,7 @@
     "qty": "数量",
     "lineTotal": "小计",
     "total": "合计",
-    "taxNote": "报价以美元计、不含税；结算时按当地货币显示，并按国家税率加税，最终金额以下单时为准。",
+    "taxNote": "单价以美元为准；税费按国家税率计算，付款方式手续费在付款时另加，最终金额以订单为准。",
     "closed": {
       "accepted": "这张报价已经下单，请在“我的订单”中查看。",
       "expired": "这张报价已过期，请联系客服重新报价。",
@@ -1734,7 +1746,10 @@
       "draft": "这张报价尚未发出。"
     },
     "order": "按此报价下单",
-    "orderHint": "将用报价中的产品替换购物车，然后进入结算。"
+    "orderHint": "将用报价中的产品替换购物车，然后进入结算。",
+    "taxEstimate": "{label} {rate}%（预估）",
+    "totalWithTax": "含税合计",
+    "fxLocked": "本币金额按报价日（{date}）汇率 1 USD = {rate} {currency} 换算并锁定，有效期内按此报价下单沿用该汇率。"
   },
   "csPanel": {
     "title": "客户资料",

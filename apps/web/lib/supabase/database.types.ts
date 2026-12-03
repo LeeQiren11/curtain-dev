@@ -705,18 +705,21 @@ export type Database = {
           id: number
           quote: string
           rate: number
+          source: string
         }
         Insert: {
           effective_at?: string
           id?: number
           quote: string
           rate: number
+          source?: string
         }
         Update: {
           effective_at?: string
           id?: number
           quote?: string
           rate?: number
+          source?: string
         }
         Relationships: []
       }
@@ -1626,6 +1629,8 @@ export type Database = {
       quotes: {
         Row: {
           country_code: string | null
+          currency: string | null
+          fx_usd_to_local: number | null
           note: string | null
           created_at: string
           created_by: string
@@ -1640,6 +1645,8 @@ export type Database = {
         }
         Insert: {
           country_code?: string | null
+          currency?: string | null
+          fx_usd_to_local?: number | null
           note?: string | null
           created_at?: string
           created_by: string
@@ -1654,6 +1661,8 @@ export type Database = {
         }
         Update: {
           country_code?: string | null
+          currency?: string | null
+          fx_usd_to_local?: number | null
           note?: string | null
           created_at?: string
           created_by?: string
@@ -2549,6 +2558,11 @@ export type Database = {
         Returns: { reference_code: string; order_no: string; country_code: string; amount_usd: number; submitted_at: string }[]
       }
       fn_quote_by_token: { Args: { p_token: string }; Returns: Json }
+      fn_fx_record_rates: { Args: { p_rates: Json; p_source: string; p_min_hours?: number }; Returns: Json }
+      fn_public_fx_rates: {
+        Args: Record<PropertyKey, never>
+        Returns: { country_code: string; currency: string; rate: number | null; effective_at: string | null }[]
+      }
       fn_submit_album: {
         Args: { p_album_id: string | null; p_category: string; p_cover_url: string | null; p_pages: string[]; p_pdf_url: string | null; p_source: string; p_title: Json }
         Returns: string

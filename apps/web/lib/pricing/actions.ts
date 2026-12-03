@@ -62,15 +62,20 @@ export async function deletePricingRule(_prev: PricingActionResult, formData: Fo
   return { ok: true };
 }
 
-/** 新增汇率（quote: CNY/VND/IDR；rate 表示 1 USD 等于多少 quote 币种）。 */
+/** 新增汇率（quote: CNY 或已开放国家币种；rate 表示 1 USD 等于多少 quote 币种）。客户币种每天自动更新（0023）。 */
 export async function addFxRate(_prev: PricingActionResult, formData: FormData): Promise<PricingActionResult> {
   const quote = String(formData.get("quote") ?? "").trim().toUpperCase();
   const rate = num(formData.get("rate"));
 
-  if (!["CNY", "VND", "IDR"].includes(quote)) return { ok: false, error: "invalid_quote" };
+  if (!/^[A-Z]{3}$/.test(quote) || quote === "USD") return { ok: false, error: "invalid_quote" };
   if (rate === null || rate <= 0) return { ok: false, error: "invalid_rate" };
 
   const supabase = await createClient();
+  // CNY 或已开放国家的客户币种（THB、MYR 等新国家开通后自动可选）
+  if (quote !== "CNY") {
+    const { data: c } = await supabase.from("countries").select("code").eq("currency", quote).eq("enabled", true).limit(1);
+    if (!c?.length) return { ok: false, error: "invalid_quote" };
+  }
   const { error } = await supabase.from("fx_rates").insert({ quote, rate });
   if (error) return { ok: false, error: error.message };
   revalidatePath("/[locale]/admin/pricing", "page");

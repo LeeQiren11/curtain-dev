@@ -184,7 +184,13 @@
     "submitOrder": "Đặt hàng",
     "orderCreated": "Đã tạo đơn, vui lòng hoàn tất thanh toán",
     "viewOrder": "Xem đơn hàng",
-    "invalidQty": "Số lượng không hợp lệ"
+    "invalidQty": "Số lượng không hợp lệ",
+    "fxNote": "Quy đổi theo tỷ giá hôm nay 1 USD = {rate} {currency}, chỉ để tham khảo",
+    "estimateTitle": "Số tiền dự kiến",
+    "goods": "Tiền hàng",
+    "totalLocal": "Tổng cộng ({currency})",
+    "fxLockNote": "Quy đổi theo tỷ giá hôm nay 1 USD = {rate} {currency}. Tỷ giá được khóa khi bạn đặt hàng, số tiền thanh toán sẽ không thay đổi theo tỷ giá. Phí phương thức thanh toán được cộng khi thanh toán.",
+    "fxQuoteNote": "Quy đổi theo tỷ giá đã khóa trên báo giá 1 USD = {rate} {currency}, đơn hàng sẽ giữ tỷ giá này. Phí phương thức thanh toán được cộng khi thanh toán."
   },
   "catalog": {
     "unavailable": "Danh mục hiện tạm thời không khả dụng.",
@@ -230,7 +236,10 @@
       "invalid_id": "Bản ghi không hợp lệ",
       "save_failed": "Không lưu được. Vui lòng thử lại."
     },
-    "saved": "Đã lưu. Giá bán đã được tính lại."
+    "saved": "Đã lưu. Giá bán đã được tính lại.",
+    "fxAutoNote": "Tỷ giá các đồng tiền của khách (VND, IDR, THB, MYR…) tự cập nhật hằng ngày từ ExchangeRate-API. Tỷ giá lệch hơn 15% so với lần trước sẽ không tự áp dụng; hãy nhập tay. CNY chỉ nhập tay vì nó quyết định giá bán USD. Mỗi đơn hàng và báo giá khóa tỷ giá khi tạo.",
+    "fxSource": "Nguồn",
+    "fxManual": "Nhập tay"
   },
   "country": {
     "selectTitle": "Bạn mua hàng từ quốc gia nào?",
@@ -1289,7 +1298,8 @@
       "momo": "Ví MoMo",
       "zalopay": "ZaloPay",
       "bank_transfer": "Chuyển khoản (XTransfer)"
-    }
+    },
+    "chargedInUsd": "Phương thức này thu bằng USD: {amount} (quy đổi từ {local} theo tỷ giá đã khóa của đơn hàng). Ngân hàng hoặc ví có thể áp dụng tỷ giá riêng nên số tiền nội tệ bị trừ có thể chênh lệch đôi chút."
   },
   "payAdmin": {
     "intro": "Kênh thanh toán trực tuyến, phí từng phương thức và thuế suất theo quốc gia.",
@@ -1708,7 +1718,9 @@
     "cancelQuote": "Hủy",
     "cancelConfirm": "Hủy báo giá này? Khách sẽ không đặt hàng theo nó được nữa.",
     "newOrderTitle": "Đặt hàng hộ khách",
-    "newOrderIntro": "Đặt hàng cho khách đã đăng ký. Hệ thống tính tiền; khách xem và thanh toán trong tài khoản."
+    "newOrderIntro": "Đặt hàng cho khách đã đăng ký. Hệ thống tính tiền; khách xem và thanh toán trong tài khoản.",
+    "localEstimate": "Khoảng {amount} (tỷ giá hôm nay 1 USD = {rate} {currency}, khóa khi tạo báo giá)",
+    "fxMissing": "Chưa có tỷ giá {currency} nên chưa thể tạo báo giá. Tỷ giá cập nhật hằng ngày, hoặc quản trị viên có thể nhập ở trang Định giá."
   },
   "quotePage": {
     "title": "Báo giá {no}",
@@ -1726,7 +1738,7 @@
     "qty": "Số lượng",
     "lineTotal": "Thành tiền",
     "total": "Tổng",
-    "taxNote": "Giá tính bằng USD, chưa gồm thuế. Khi thanh toán sẽ hiển thị tiền địa phương và cộng thuế theo quốc gia; số tiền cuối cùng tính khi đặt hàng.",
+    "taxNote": "Đơn giá tính bằng USD. Thuế theo thuế suất quốc gia, phí phương thức thanh toán được cộng khi thanh toán; số tiền cuối cùng hiển thị trên đơn hàng.",
     "closed": {
       "accepted": "Báo giá này đã được đặt hàng. Xem trong Đơn hàng của tôi.",
       "expired": "Báo giá đã hết hạn. Vui lòng liên hệ để nhận báo giá mới.",
@@ -1734,7 +1746,10 @@
       "draft": "Báo giá chưa được phát hành."
     },
     "order": "Đặt hàng theo báo giá",
-    "orderHint": "Giỏ hàng sẽ được thay bằng các sản phẩm này và chuyển đến thanh toán."
+    "orderHint": "Giỏ hàng sẽ được thay bằng các sản phẩm này và chuyển đến thanh toán.",
+    "taxEstimate": "{label} {rate}% (dự kiến)",
+    "totalWithTax": "Tổng cộng gồm thuế",
+    "fxLocked": "Số tiền nội tệ tính theo tỷ giá ngày báo giá ({date}) 1 USD = {rate} {currency} và được khóa; đặt hàng từ báo giá này trong thời hạn sẽ giữ tỷ giá đó."
   },
   "csPanel": {
     "title": "Khách hàng",

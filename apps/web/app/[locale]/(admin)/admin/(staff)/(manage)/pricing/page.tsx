@@ -21,7 +21,10 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
     .order("created_at", { ascending: false });
 
   // 汇率表（每个 quote 取最新一条 + 全部历史）
-  const { data: fx } = await db.from("fx_rates").select("id, quote, rate, effective_at").order("effective_at", { ascending: false }).limit(20);
+  const { data: fx } = await db.from("fx_rates").select("id, quote, rate, effective_at, source").order("effective_at", { ascending: false }).limit(30);
+  // 可手动录入的币种：CNY（决定 USD 售价）+ 已开放国家的客户币种（每天自动更新，手动录入会覆盖到下一次自动更新）
+  const { data: cur } = await db.from("countries").select("currency").eq("enabled", true);
+  const fxCurrencies = ["CNY", ...new Set((cur ?? []).map((c) => c.currency).filter((c) => c && c !== "USD" && c !== "CNY"))];
 
   // 厂家下拉选项（用于「厂家」级规则）
   const { data: factories } = await db.from("factories").select("id, code, name").order("code");
@@ -65,7 +68,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
               })}
               {(rules ?? []).length === 0 && (
                 <tr>
-                  <td className="py-2 text-gray-700" colSpan={3}>{t("markupRules")} —</td>
+                  <td className="py-2 text-gray-700" colSpan={4}>{t("markupRules")} —</td>
                 </tr>
               )}
             </tbody>
@@ -77,7 +80,8 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       <section className="flex flex-col gap-4">
         <h2 className="border-b border-ink pb-2 text-lg font-medium">{t("fxRates")}</h2>
 
-        <PricingForm factories={[]} fxOnly />
+        <p className="text-sm text-gray-700">{t("fxAutoNote")}</p>
+        <PricingForm factories={[]} fxOnly fxCurrencies={fxCurrencies} />
 
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-sm">
@@ -85,7 +89,8 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
               <tr className="border-b border-gray-100 text-left text-gray-700">
                 <th className="py-2 pr-4 font-normal">{t("quote")}</th>
                 <th className="py-2 pr-4 font-normal">{t("rate")}</th>
-                <th className="py-2 font-normal">{t("effectiveAt")}</th>
+                <th className="py-2 pr-4 font-normal">{t("effectiveAt")}</th>
+                <th className="py-2 font-normal">{t("fxSource")}</th>
               </tr>
             </thead>
             <tbody>
@@ -93,12 +98,13 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
                 <tr key={r.id} className="border-b border-gray-100">
                   <td className="py-2 pr-4">{r.quote}</td>
                   <td className="py-2 pr-4 tabular-nums">{Number(r.rate).toFixed(6)}</td>
-                  <td className="py-2 tabular-nums">{r.effective_at ? new Date(r.effective_at).toLocaleString() : "—"}</td>
+                  <td className="py-2 pr-4 tabular-nums">{r.effective_at ? new Date(r.effective_at).toLocaleString() : "—"}</td>
+                  <td className="py-2 text-xs text-gray-700">{r.source === "manual" ? t("fxManual") : r.source}</td>
                 </tr>
               ))}
               {(fx ?? []).length === 0 && (
                 <tr>
-                  <td className="py-2 text-gray-700" colSpan={3}>{t("fxRates")} —</td>
+                  <td className="py-2 text-gray-700" colSpan={4}>{t("fxRates")} —</td>
                 </tr>
               )}
             </tbody>

@@ -6,12 +6,15 @@ import { Badge } from "@/components/ui/Badge";
 import { createClient } from "@/lib/supabase/server";
 import { asI18n, pick } from "@/lib/i18n/pick";
 import { formatDate, formatMoney, formatNumber } from "@/lib/i18n/format";
+import { toLocal } from "@/lib/pricing/fx";
 import { isSupabaseConfigured } from "@/lib/env.public";
 import type { Locale } from "@/lib/i18n/config";
+import { FxAttribution } from "@/components/ui/FxAttribution";
 import { OrderFromQuote } from "./OrderFromQuote";
 
 type QuoteView = {
   quote_no: string; status: string; valid_until: string | null; total_usd: number; country_code: string | null; note: string | null; created_at: string;
+  currency: string | null; fx_usd_to_local: number | null; tax_label: string | null; tax_rate: number | null;
   items: { sku_id: string; sku_code: string; product_name: unknown; color: unknown; unit: string | null; image: string | null; qty: number; unit_price_usd: number; line_total_usd: number }[];
 };
 
@@ -30,6 +33,20 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const q = data as unknown as QuoteView | null;
   if (!q) notFound();
   const open = q.status === "sent";
+  // 本币：报价生成时锁定的币种与汇率（0023）；旧报价没有汇率时只显示 USD
+  const cur = q.currency && q.currency !== "USD" && Number(q.fx_usd_to_local) > 0 ? q.currency : null;
+  const fx = Number(q.fx_usd_to_local ?? 0);
+  const money = (usd: number) => (
+    cur ? (
+      <span className="flex flex-col items-end">
+        <span>{formatMoney(toLocal(usd, cur, fx), cur, l)}</span>
+        <span className="text-xs text-gray-500">{formatMoney(usd, "USD", l)}</span>
+      </span>
+    ) : formatMoney(usd, "USD", l)
+  );
+  const taxRate = Number(q.tax_rate ?? 0);
+  const totalUsd = Number(q.total_usd);
+  const taxUsd = Math.round(totalUsd * taxRate * 100) / 100;
 
   return (
     <div className="flex flex-col gap-6">
@@ -58,15 +75,22 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     <span className="flex flex-col"><span>{pick(asI18n(it.product_name), l)}</span><span className="text-xs text-gray-500">{it.sku_code}{pick(asI18n(it.color), l) ? ` · ${pick(asI18n(it.color), l)}` : ""}</span></span>
                   </div>
                 </td>
-                <td className="p-3 text-right tabular-nums">{formatMoney(Number(it.unit_price_usd), "USD", l)}</td>
+                <td className="p-3 text-right tabular-nums">{money(Number(it.unit_price_usd))}</td>
                 <td className="p-3 text-right tabular-nums">{formatNumber(Number(it.qty), l)} {it.unit ?? ""}</td>
-                <td className="p-3 text-right tabular-nums">{formatMoney(Number(it.line_total_usd), "USD", l)}</td>
+                <td className="p-3 text-right tabular-nums">{money(Number(it.line_total_usd))}</td>
               </tr>
             ))}
           </tbody>
-          <tfoot><tr className="border-t border-ink"><td className="p-3 font-medium" colSpan={3}>{t("total")}</td><td className="p-3 text-right font-medium tabular-nums">{formatMoney(Number(q.total_usd), "USD", l)}</td></tr></tfoot>
+          <tfoot>
+            <tr className="border-t border-ink"><td className="p-3 font-medium" colSpan={3}>{t("total")}</td><td className="p-3 text-right font-medium tabular-nums">{money(totalUsd)}</td></tr>
+            {taxUsd > 0 && (<>
+              <tr><td className="p-3 text-gray-700" colSpan={3}>{t("taxEstimate", { label: q.tax_label ?? "Tax", rate: Math.round(taxRate * 10000) / 100 })}</td><td className="p-3 text-right tabular-nums">{money(taxUsd)}</td></tr>
+              <tr><td className="p-3 font-medium" colSpan={3}>{t("totalWithTax")}</td><td className="p-3 text-right font-medium tabular-nums">{money(Math.round((totalUsd + taxUsd) * 100) / 100)}</td></tr>
+            </>)}
+          </tfoot>
         </table>
       </div>
+      {cur && <p className="text-xs text-gray-700">{t("fxLocked", { rate: formatNumber(fx, l, 4), currency: cur, date: formatDate(q.created_at, l) })} <FxAttribution /></p>}
       <p className="text-xs text-gray-500">{t("taxNote")}</p>
       {open ? <OrderFromQuote token={token} items={q.items.map((i) => ({ sku_id: i.sku_id, qty: Number(i.qty) }))} /> : <p className="text-sm">{t(`closed.${q.status}`)}</p>}
     </div>

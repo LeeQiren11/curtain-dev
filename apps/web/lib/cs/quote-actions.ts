@@ -34,7 +34,9 @@ export async function findCustomersAction(query: string): Promise<CustomerHit[]>
 
 const itemsSchema = z.array(cartItemSchema).min(1).max(100);
 
-export type QuoteResult = { ok: true; quoteNo: string; shareToken: string; totalUsd: number } | { ok: false; error: string };
+export type QuoteResult =
+  | { ok: true; quoteNo: string; shareToken: string; totalUsd: number; currency: string | null; totalLocal: number | null }
+  | { ok: false; error: string };
 
 export async function createQuoteAction(input: {
   customerId: string | null; country: string; items: { sku_id: string; qty: number }[]; validDays: number; note?: string;
@@ -47,13 +49,16 @@ export async function createQuoteAction(input: {
   const days = Math.round(Number(input.validDays));
   if (!Number.isFinite(days) || days < 1 || days > 60) return { ok: false, error: "invalid_input" };
   const db = await createClient();
-  const res = await callRpc<{ quote_no: string; share_token: string; total_usd: number }>(db, "fn_cs_create_quote", {
+  const res = await callRpc<{ quote_no: string; share_token: string; total_usd: number; currency?: string; total_local?: number }>(db, "fn_cs_create_quote", {
     p_customer_id: input.customerId, p_country: input.country, p_items: items.data, p_valid_days: days,
     p_note: String(input.note ?? "").trim().slice(0, 500) || null,
   });
   if (!res.ok) return { ok: false, error: res.code };
   revalidatePath("/[locale]/cs/quotes", "page");
-  return { ok: true, quoteNo: res.data.quote_no, shareToken: res.data.share_token, totalUsd: Number(res.data.total_usd) };
+  return {
+    ok: true, quoteNo: res.data.quote_no, shareToken: res.data.share_token, totalUsd: Number(res.data.total_usd),
+    currency: res.data.currency ?? null, totalLocal: res.data.total_local === undefined ? null : Number(res.data.total_local),
+  };
 }
 
 export async function cancelQuoteAction(_p: AdminResult, fd: FormData): Promise<AdminResult> {

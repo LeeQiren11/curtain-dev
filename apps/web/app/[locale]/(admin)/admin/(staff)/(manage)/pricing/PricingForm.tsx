@@ -28,11 +28,12 @@ const initial: PricingActionResult = { ok: true };
  * - deleteOnly：只渲染删除按钮（配合列表每一行）
  * - fxOnly：新增汇率
  */
-export function PricingForm({ factories = [], id, deleteOnly, fxOnly }: {
+export function PricingForm({ factories = [], id, deleteOnly, fxOnly, fxCurrencies }: {
   factories?: FactoryOpt[];
   id?: string;
   deleteOnly?: boolean;
   fxOnly?: boolean;
+  fxCurrencies?: string[];
 }) {
   const t = useTranslations("pricing");
   const tc = useTranslations("category");
@@ -62,11 +63,7 @@ export function PricingForm({ factories = [], id, deleteOnly, fxOnly }: {
         <Select
           name="quote"
           label={t("quote")}
-          options={[
-            { value: "CNY", label: "CNY" },
-            { value: "VND", label: "VND" },
-            { value: "IDR", label: "IDR" },
-          ]}
+          options={(fxCurrencies ?? ["CNY", "VND", "IDR"]).map((c) => ({ value: c, label: c }))}
         />
         <Input name="rate" label={t("rate")} type="number" step="0.000001" min="0" />
         <Button type="submit" disabled={pending}>{t("addRate")}</Button>

@@ -9,9 +9,10 @@ import { createClient } from "@/lib/supabase/server";
 import { loadCsToolData } from "@/lib/cs/tools-data";
 import { cancelQuoteAction } from "@/lib/cs/quote-actions";
 import { formatDate, formatMoney } from "@/lib/i18n/format";
+import { toLocal } from "@/lib/pricing/fx";
 import type { Locale } from "@/lib/i18n/config";
 
-type Q = { id: string; quote_no: string; status: string; total_usd: number; valid_until: string | null; share_token: string; country_code: string | null; created_at: string; note: string | null; profiles: { full_name: string | null; company: string | null } | null };
+type Q = { id: string; quote_no: string; status: string; total_usd: number; valid_until: string | null; share_token: string; country_code: string | null; currency: string | null; fx_usd_to_local: number | null; created_at: string; note: string | null; profiles: { full_name: string | null; company: string | null } | null };
 
 // 报价单（11.5、12.6）：为客户生成报价，客户凭链接在线查看并一键下单；单价取数据库售价，客服不能改价
 export default async function Page({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ customer?: string }> }) {
@@ -23,11 +24,12 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const tb = await getTranslations("backoffice");
   const data = await loadCsToolData(customer);
   const db = await createClient();
-  const { data: rows } = await db
-    .from("quotes")
-    .select("id, quote_no, status, total_usd, valid_until, share_token, country_code, created_at, note, profiles!quotes_customer_id_fkey(full_name, company)")
-    .order("created_at", { ascending: false })
-    .limit(100);
+  const cols = "id, quote_no, status, total_usd, valid_until, share_token, country_code, created_at, note, profiles!quotes_customer_id_fkey(full_name, company)";
+  const withFx = await db.from("quotes").select(`${cols}, currency, fx_usd_to_local`).order("created_at", { ascending: false }).limit(100);
+  // 0023 迁移执行前没有 currency / fx_usd_to_local 列：退回只显示 USD
+  const rows = withFx.error
+    ? (await db.from("quotes").select(cols).order("created_at", { ascending: false }).limit(100)).data
+    : withFx.data;
   const quotes = (rows ?? []) as unknown as Q[];
   const today = new Date().toISOString().slice(0, 10);
 
@@ -50,7 +52,12 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                     <tr key={q.id}>
                       <td className="p-3 tabular-nums">{q.quote_no}<span className="block text-xs text-gray-500">{formatDate(q.created_at, l)} · {q.country_code}</span></td>
                       <td className="p-3">{q.profiles?.full_name || q.profiles?.company || t("noCustomerYet")}</td>
-                      <td className="p-3 text-right tabular-nums">{formatMoney(Number(q.total_usd), "USD", l)}</td>
+                      <td className="p-3 text-right tabular-nums">
+                        {q.currency && q.currency !== "USD" && Number(q.fx_usd_to_local) > 0 ? (<>
+                          {formatMoney(toLocal(Number(q.total_usd), q.currency, Number(q.fx_usd_to_local)), q.currency, l)}
+                          <span className="block text-xs text-gray-500">{formatMoney(Number(q.total_usd), "USD", l)}</span>
+                        </>) : formatMoney(Number(q.total_usd), "USD", l)}
+                      </td>
                       <td className="p-3">{q.valid_until ? formatDate(q.valid_until, l) : "—"}</td>
                       <td className="p-3"><Badge tone={status === "accepted" ? "done" : status === "sent" ? "active" : "todo"}>{t(`quoteStatus.${status}`)}</Badge></td>
                       <td className="p-3">

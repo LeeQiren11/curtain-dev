@@ -7,7 +7,10 @@ import { createClient } from "@/lib/supabase/client";
 import { getCartServerSnapshot, getCartSnapshot, removeFromCart, setQty, subscribeCart } from "@/lib/cart/storage";
 import { asI18n, pick } from "@/lib/i18n/pick";
 import { PriceTag } from "@/components/ui/PriceTag";
+import { FxAttribution } from "@/components/ui/FxAttribution";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { formatMoney, formatNumber } from "@/lib/i18n/format";
+import { toLocal } from "@/lib/pricing/fx";
 import type { Locale } from "@/lib/i18n/config";
 
 type Sku = {
@@ -22,7 +25,7 @@ type Sku = {
 };
 
 // 购物车客户端逻辑 — 任务 T09：localStorage 存 sku_id+qty（useSyncExternalStore 订阅），价格实时从 v_public_skus 读取
-export function CartClient() {
+export function CartClient({ local }: { local?: { currency: string; usdToLocal: number } | null }) {
   const t = useTranslations("cart");
   const locale = useLocale() as Locale;
   const items = useSyncExternalStore(subscribeCart, getCartSnapshot, getCartServerSnapshot);
@@ -83,7 +86,7 @@ export function CartClient() {
               <div className="flex flex-1 flex-col gap-1">
                 <Link href={`/products/${s.id}`} className="text-base font-medium">{pick(asI18n(s.product_name), locale)}</Link>
                 <span className="text-xs text-gray-700">{s.sku_code}</span>
-                <PriceTag usd={s.sell_price_usd} unit={s.unit ?? undefined} />
+                <PriceTag usd={s.sell_price_usd} unit={s.unit ?? undefined} local={local ?? undefined} />
                 {it.qty < s.moq && <span className="text-xs text-gray-700">{t("moqHint", { moq: s.moq })}</span>}
               </div>
               <div className="flex flex-col items-end gap-2">
@@ -106,8 +109,17 @@ export function CartClient() {
           );
         })}
       </div>
-      <div className="flex items-center justify-between border-t border-ink py-4">
-        <span className="text-base font-medium">{t("total")}: {total.toFixed(2)} USD</span>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink py-4">
+        <span className="flex flex-col gap-0.5">
+          <span className="text-base font-medium tabular-nums">
+            {t("total")}: {local ? formatMoney(toLocal(total, local.currency, local.usdToLocal), local.currency, locale) : `${total.toFixed(2)} USD`}
+          </span>
+          {local && (
+            <span className="text-xs text-gray-700 tabular-nums">
+              {total.toFixed(2)} USD · {t("fxNote", { rate: formatNumber(local.usdToLocal, locale, 4), currency: local.currency })} · <FxAttribution />
+            </span>
+          )}
+        </span>
         <Link href="/checkout" className="inline-flex min-h-touch items-center bg-ink px-6 text-sm text-paper">
           {t("checkout")}
         </Link>

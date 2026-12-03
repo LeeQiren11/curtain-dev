@@ -23,6 +23,7 @@ export const RPC = [
   "fn_gateway_payment_succeeded", // 只给 service_role（网关回调）
   // fn_dispatch_order 只在 fn_review_payment 内部调用，不对任何客户端角色开放，因此不在白名单内
   "fn_expire_unpaid_orders", // 定时任务以 service_role 调用（9.3 第 6 条）
+  "fn_fx_record_rates", // 每日汇率，定时任务以 service_role 调用（2026-12-03 负责人新增，0023）
   // 工厂（8.2、7.4）
   "fn_factory_accept",
   "fn_factory_start",
