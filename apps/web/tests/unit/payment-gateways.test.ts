@@ -111,3 +111,25 @@ describe("rsa helpers (antom)", () => {
     expect(await rsaVerify(pub, "POST /x\nid.1.{changed}", sig)).toBe(false);
   });
 });
+
+describe("antom", () => {
+  it("verifies a signed payment notification and ignores pending", async () => {
+    const { antomGateway } = await import("@/lib/payments/gateways/antom");
+    const kp = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
+    const b64 = (buf: ArrayBuffer) => Buffer.from(buf).toString("base64");
+    const antomPriv = b64(await crypto.subtle.exportKey("pkcs8", kp.privateKey));
+    const antomPub = b64(await crypto.subtle.exportKey("spki", kp.publicKey));
+    const c = cfg({ provider: "antom", publicConfig: { client_id: "SANDBOX_X", antom_public_key: antomPub }, secrets: { private_key: "unused" } });
+    const path = "/api/webhooks/gateway/antom";
+    const send = async (body: string) => {
+      const sig = encodeURIComponent(await rsaSign(antomPriv, `POST ${path}\nSANDBOX_X.1700000000000.${body}`));
+      return new Headers({ "client-id": "SANDBOX_X", "request-time": "1700000000000", signature: `algorithm=RSA256, keyVersion=1, signature=${sig}` });
+    };
+    const body = JSON.stringify({ notifyType: "PAYMENT_RESULT", result: { resultStatus: "S" }, paymentRequestId: sid, paymentId: "p1", paymentAmount: { currency: "USD", value: "12345" } });
+    const evt = await antomGateway.parseWebhook(c, { body, headers: await send(body), path });
+    expect(evt).toMatchObject({ kind: "succeeded", sessionId: sid, amount: 123.45, currency: "USD", providerRef: "p1" });
+    const pending = JSON.stringify({ notifyType: "PAYMENT_PENDING", result: { resultStatus: "S" }, paymentRequestId: sid });
+    expect((await antomGateway.parseWebhook(c, { body: pending, headers: await send(pending), path })).kind).toBe("ignored");
+    await expect(antomGateway.parseWebhook(c, { body: body.replace("12345", "1"), headers: await send(body), path })).rejects.toThrow("signature_invalid");
+  });
+});
