@@ -376,7 +376,68 @@
     "messenger": "Messenger",
     "zalo": "Zalo",
     "wechat": "WeChat",
-    "wechatScan": "Scan the QR code with WeChat"
+    "wechatScan": "Scan the QR code with WeChat",
+    "button": "Contact us",
+    "title": "Contact our team",
+    "servedBy": "Our {country} team is here to help",
+    "pickCountry": "Choose your country",
+    "pickCountryHint": "Choose a country to see your local team’s contacts.",
+    "yourCountry": "Your country",
+    "webchatDesc": "Chat with us right here — text and photos",
+    "email": "Email",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "line": "LINE",
+    "telegram": "Telegram",
+    "desc": {
+      "whatsapp": "Chat with us on WhatsApp",
+      "zalo": "Chat with us on Zalo",
+      "wechat": "Scan the QR code or add our WeChat ID",
+      "email": "Send us an email",
+      "facebook": "Visit our Facebook page",
+      "instagram": "Visit our Instagram",
+      "messenger": "Message us on Messenger",
+      "line": "Chat with us on LINE",
+      "telegram": "Chat with us on Telegram"
+    },
+    "wechatId": "Add this WeChat ID in WeChat",
+    "copy": "Copy",
+    "copied": "Copied",
+    "back": "Back",
+    "close": "Close",
+    "greeting": "Hello and welcome to Veluno! How can we help?",
+    "greetingCountry": "Hello, this is the Veluno {country} team. How can we help?",
+    "offlineHint": "Send text or photos. If we are offline we will reply as soon as possible — leave a contact so we can reach you.",
+    "placeholder": "Type a message…",
+    "send": "Send",
+    "sending": "Sending…",
+    "attach": "Send a photo",
+    "removeImage": "Remove photo",
+    "name": "Your name (optional)",
+    "contactField": "Phone / WhatsApp / email (optional)",
+    "you": "You",
+    "agent": "Veluno team",
+    "imageAlt": "Chat image",
+    "closedNote": "This chat was closed. Send a new message to reach us again.",
+    "noChannels": "Other contact options for this country are coming soon. Please use live chat.",
+    "agentCountries": "Countries served",
+    "countries": {
+      "VN": "Vietnam",
+      "MY": "Malaysia",
+      "ID": "Indonesia",
+      "TH": "Thailand"
+    },
+    "errors": {
+      "too_many_messages": "You are sending too fast. Please wait a moment.",
+      "file_too_large": "Photos must be 5 MB or smaller.",
+      "file_type_invalid": "Only JPG, PNG, WEBP or GIF photos are supported.",
+      "send_failed": "Could not send. Please try again.",
+      "chat_unavailable": "Live chat is unavailable right now. Please use another channel.",
+      "message_empty": "Type a message or choose a photo.",
+      "upload_failed": "Photo upload failed. Please try again.",
+      "conversation_not_found": "Conversation not found, or you cannot handle it.",
+      "forbidden_role": "Your account cannot do this."
+    }
   },
   "forbidden": {
     "title": "No access",
@@ -729,7 +790,8 @@
       "ID": "Indonesia",
       "TH": "Thailand"
     },
-    "account": "My account"
+    "account": "My account",
+    "contactUs": "Contact us"
   },
   "backoffice": {
     "title": "BACK OFFICE",
@@ -758,7 +820,8 @@
       "adminCatalog": "Products & prices",
       "adminPaymentAccounts": "Collection accounts (XTransfer)",
       "adminSupport": "Service channels",
-      "adminPricing": "Markup rules"
+      "adminPricing": "Markup rules",
+      "csInbox": "Live chat"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -1019,10 +1082,10 @@
     },
     "support": {
       "channel": "Channel",
-      "value": "Link",
-      "valueHint": "e.g. https://wa.me/84xxxxxxxx; for WeChat upload a QR",
+      "value": "Link / number / email",
+      "valueHint": "WhatsApp/Zalo: link or phone (e.g. +84 901234567); email: address; Facebook/Instagram: page link; WeChat: upload QR or enter ID",
       "wechatQr": "WeChat QR (WeChat only)",
-      "intro": "Channels behind the floating contact button, shown by the visitor's country. Service team cards are under"
+      "intro": "External contacts in the site’s “Contact us” panel, shown by the visitor’s country (detected from IP, switchable). Live chat is always first. Set each agent’s countries under Users. Team introductions are in"
     },
     "catalog": {
       "intro": "Edit product images, names, descriptions and status; selling prices are recalculated from factory price and markup rules.",
@@ -1044,5 +1107,33 @@
       "leadTime": "Lead time (days)",
       "addImage": "Add image"
     }
+  },
+  "chatDesk": {
+    "title": "Live chat",
+    "intro": "Website chats are routed to the agent for the visitor’s country and appear in real time. Reply with text or photos.",
+    "tabs": {
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "empty": "No conversations yet.",
+    "pick": "Pick a conversation on the left.",
+    "unread": "Unread",
+    "anonymous": "Visitor",
+    "unknownCountry": "Unknown country",
+    "unassigned": "Unassigned",
+    "assignedToMe": "Assigned to me",
+    "assignedToOther": "Another agent",
+    "backToList": "Back to chats",
+    "fromPage": "From page",
+    "claim": "Take over",
+    "close": "Close chat",
+    "reopen": "Reopen",
+    "agent": "Agent",
+    "placeholder": "Type a reply — Enter to send, Shift+Enter for a new line",
+    "send": "Send",
+    "sending": "Sending…",
+    "attach": "Send a photo",
+    "attached": "Photo selected: {name}",
+    "sendFailed": "Could not send. Please try again."
   }
 }

@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { deleteChannelAction, saveChannelAction } from "@/lib/admin/cms-actions";
 
 type Ch = { id: string; country_code: string; channel: string; value: string; enabled: boolean; sort: number };
-const CHANNELS = ["whatsapp", "zalo", "messenger", "wechat", "webchat"];
+const CHANNELS = ["whatsapp", "zalo", "wechat", "email", "facebook", "instagram", "messenger", "line", "telegram"];
 
 async function ChannelFields({ ch }: { ch?: Ch }) {
   const t = await getTranslations("cmsAdmin");

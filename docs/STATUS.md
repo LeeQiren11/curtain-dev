@@ -138,3 +138,13 @@
 迁移：`0016_storefront_cms_cs_review.sql`。XTransfer：`lib/payments/xtransfer.ts`（当前手动模式，API 模式预留，见文件注释），到账通知 `/api/webhooks/xtransfer` 只校验密钥、不改数据（9.5）。
 测试：新增 `070_cs_review.test.sql`（26 条）；010 中“客服主管看不到未确认订单”与 020 超时起算两处断言按新规则更新，020/030/040/050/063 在事务内把新订单默认为已审核（这些文件测的是审核之后的规则）。本地 PostgreSQL 16 + pgTAP 从空库全部通过（501 条）。
 未完成：XTransfer 商户 API 未接（需负责人向 XTransfer 申请文档与沙箱）。
+
+## 2026-12-03 联系客服与网页实时对话（负责人新需求）
+
+- 每页右下角“联系客服”按钮，页头也有入口：第一项是站内在线咨询，其余是后台“客服联系方式”配置的 WhatsApp、Zalo、微信（二维码或微信号）、邮箱、Facebook、Instagram（另支持 Messenger、LINE、Telegram）。
+- 访客国家：已选国家（COUNTRY Cookie）优先，其次 Cloudflare 的 cf-ipcountry；面板里可手动切换。渠道按国家显示。
+- 在线咨询：访客无需登录，httpOnly Cookie 里的随机令牌识别会话（库里只存 sha256）。第一次发消息时按国家分配该国在岗客服中未结束会话最少的一位（fn_chat_pick_agent），没有则由客服主管/管理员接待。
+- 客服在 /cs/inbox 实时收发（Supabase Realtime + 15 秒兜底刷新），支持文字和图片；图片存私有桶 chat-media，只用签名链接读取。
+- 管理员在“用户”页给客服设置负责国家（agent_countries）。
+- 后台所有页面自动显示返回上一级；注册、找回密码、403 页补了面包屑。
+- 迁移 0017_live_chat.sql；pgTAP 080。

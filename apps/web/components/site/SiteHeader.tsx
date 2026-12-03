@@ -5,6 +5,7 @@ import { ENTRY_LOCKDOWN } from "@/lib/stage/entry";
 import { getSession } from "@/lib/auth/session";
 import { ROLE_HOME } from "@/lib/auth/roles";
 import { signOutAction } from "@/lib/auth/actions";
+import { ContactTrigger } from "@/components/contact/ContactLauncher";
 
 /** 关于我们下拉菜单的页面（全部可在后台编辑内容） */
 export const ABOUT_LINKS = [
@@ -32,6 +33,7 @@ export async function SiteHeader() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 text-xs text-gray-700">
           <span>{ts("topbar")}</span>
           <div className="flex items-center gap-4">
+            <ContactTrigger label={ts("contactUs")} className="inline-flex min-h-[32px] items-center font-medium text-accent-deep hover:text-ink" />
             <Link href="/service" className="inline-flex min-h-[32px] items-center hover:text-ink">{ts("nav.service")}</Link>
             <Link href="/admin/login" className="inline-flex min-h-[32px] items-center hover:text-ink">{ts("staffLogin")}</Link>
           </div>
@@ -97,6 +99,7 @@ export async function SiteHeader() {
                 <Link key={l.href} href={l.href} className="flex min-h-touch items-center px-4 hover:bg-sand">{ts(`nav.${l.key}`)}</Link>
               ))}
               <Link href="/service" className="flex min-h-touch items-center px-4 hover:bg-sand">{ts("nav.service")}</Link>
+              <ContactTrigger label={ts("contactUs")} className="flex min-h-touch w-full items-center px-4 text-left text-accent-deep hover:bg-sand" />
               {!ENTRY_LOCKDOWN && (
                 <>
                   <Link href="/cart" className="flex min-h-touch items-center px-4 hover:bg-sand">{t("cart")}</Link>

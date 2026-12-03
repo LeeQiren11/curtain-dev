@@ -13,7 +13,7 @@ export async function Breadcrumbs({ crumbs, light = false }: { crumbs: Crumb[]; 
   const parent = [...crumbs].reverse().find((c, i) => i > 0 && c.href);
   const muted = light ? "text-white/70 hover:text-white" : "text-gray-500 hover:text-ink";
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs no-print">
+    <div data-crumbs className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs no-print">
       {parent?.href && (
         <Link href={parent.href} className={`inline-flex min-h-touch items-center gap-1 ${light ? "text-white" : "text-ink"}`}>
           <span aria-hidden>←</span> {t("backTo", { page: parent.label })}

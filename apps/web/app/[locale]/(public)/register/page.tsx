@@ -1,4 +1,5 @@
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Breadcrumbs } from "@/components/site/PageHero";
 import { AuthForm } from "@/components/layout/AuthForm";
 import { signUpAction } from "@/lib/auth/actions";
 import { requireStageAOpen } from "@/lib/stage/guard";
@@ -11,5 +12,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   requireStageAOpen(locale);
   const doSignUp = signUpAction.bind(null, locale as Locale);
-  return <AuthForm action={doSignUp} mode="signUp" showFullName />;
+  const t = await getTranslations("site");
+  const ta = await getTranslations("auth");
+  return (
+    <div className="flex flex-col gap-4">
+      <Breadcrumbs crumbs={[{ href: "/", label: t("nav.home") }, { href: "/login", label: ta("signInTitle") }, { label: ta("signUpTitle") }]} />
+      <AuthForm action={doSignUp} mode="signUp" showFullName />
+    </div>
+  );
 }

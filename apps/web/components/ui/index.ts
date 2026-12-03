@@ -14,6 +14,5 @@ export { Pagination } from "./Pagination";
 export { EmptyState } from "./EmptyState";
 export { ToastProvider, useToast } from "./Toast";
 export { LanguageSwitcher } from "./LanguageSwitcher";
-export { FloatingContact, type ContactChannel } from "./FloatingContact";
 export { PriceTag } from "./PriceTag";
 export { cx } from "./cx";
