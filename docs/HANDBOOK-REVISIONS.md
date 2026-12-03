@@ -47,7 +47,15 @@
   - 报价状态：`draft / sent / accepted / expired / cancelled`。
 - **代客下单**：客服为本人负责国家的已注册客户下单，走同一个 `fn_create_order`（带 `p_customer_id`），金额由数据库计算，下单后进入客服审核。
 
-## 7. 已修复的问题（同日）
+## 7. 订单收尾、返工与定时任务（迁移 0022）
+
+- **确认收货与自动完成（8.3、T15）**：订单送达时记录 `orders.delivered_at`；客户在订单页“确认收货”（`fn_customer_confirm_received`），或送达满 `auto_complete_days`（默认 7 天）由定时任务自动完成（`fn_auto_complete_orders`）。订单完成后，关联订单都已完成的分单置为 `closed`。
+- **质检不合格返工（T12）**：工厂在备货单详情看到仓库意见，点“返工重做”回到生产中（`fn_factory_rework`），再重新登记发货。
+- **客户包裹位置（T15、13.4）**：订单页列出包裹与最新 GPS 位置（出库之后的点，OpenStreetMap 链接），不引入地图库。
+- **工厂对账页**：`/factory/settlements`，工厂只看本厂应付与已付。
+- **定时任务**：手册原设计为服务器 crontab / Vercel Cron。现站点运行在 Cloudflare Worker，改为 Worker 自带的 Cron Trigger（每 30 分钟），在 Worker 内部调用 `/api/cron/payment-reminders`：付款超时取消、送达自动完成、凭证超时未审邮件提醒管理员（`fn_overdue_payment_reviews`，每天最多一次，需配置邮件）。内部调用的令牌由服务端密钥按小时派生，不需另设 CRON_SECRET。GPS 同步要等接入真实 GPS 供应商（T21）后再加入，mock 供应商不在正式站运行。
+
+## 8. 已修复的问题（同日）
 
 - 结算页“This page couldn't load”：购物车读取每次返回新数组导致无限重渲染，已改为缓存快照。
 - 加价率无法保存（ON CONFLICT 报错）：改为按范围查找后更新或新增。

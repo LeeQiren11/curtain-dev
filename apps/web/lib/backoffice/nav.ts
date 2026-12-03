@@ -34,6 +34,7 @@ export const BACKOFFICE_NAV: NavSection[] = [
       { href: "/factory/dispatches", key: "factoryDispatches" },
       { href: "/factory/products", key: "factoryProducts" },
       { href: "/factory/albums", key: "factoryAlbums" },
+      { href: "/factory/settlements", key: "factorySettlements" },
       { href: "/factory/profile", key: "factoryProfile" },
     ],
   },
