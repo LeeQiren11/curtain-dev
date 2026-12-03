@@ -30,7 +30,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       WRANGLER_SEND_METRICS: "false"
-      DEPLOY_NOTE: "2026-12-03 chatbot (PR #21)"
+      DEPLOY_NOTE: "2026-12-03 checkout + pricing fix (PR #22)"
       NEXT_PUBLIC_STAGE_B_OPEN: "true"
       NEXT_PUBLIC_SUPABASE_URL: https://xzfsljtotirtuzqmnrry.supabase.co
       NEXT_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh6ZnNsanRvdGlydHV6cW1ucnJ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NDc0NjIsImV4cCI6MjExMTQyMzQ2Mn0.vduKpOsnYzvRaaDwA8vVPn5RJTxUjH5a0CHl6sUiBYc
