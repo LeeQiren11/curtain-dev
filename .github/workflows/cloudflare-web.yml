@@ -30,7 +30,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       WRANGLER_SEND_METRICS: "false"
-      DEPLOY_NOTE: "2026-12-03 storefront redesign + CS review (PR #19)"
+      DEPLOY_NOTE: "2026-12-03 redesign; smoke checks for stage B open"
       NEXT_PUBLIC_STAGE_B_OPEN: "true"
       NEXT_PUBLIC_SUPABASE_URL: https://xzfsljtotirtuzqmnrry.supabase.co
       NEXT_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh6ZnNsanRvdGlydHV6cW1ucnJ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NDc0NjIsImV4cCI6MjExMTQyMzQ2Mn0.vduKpOsnYzvRaaDwA8vVPn5RJTxUjH5a0CHl6sUiBYc
@@ -70,10 +70,13 @@ jobs:
           check /vi 200
           check /id 200
           check /zh/factories 200
-          check /en/cart "307 $origin/en"
-          check /en/register "307 $origin/en"
-          check /zh/checkout "307 $origin/zh"
-          check /zh/warehouse/inbound "307 $origin/zh/login"
+          check /zh/about 200
+          check /zh/offices 200
+          check /zh/admin/login 200
+          check /en/cart 200
+          check /en/register 200
+          check /zh/checkout "307 $origin/zh/login"
+          check /zh/warehouse/inbound "307 $origin/zh/admin/login"
           body="$(curl -s --max-time 30 "$origin/zh/factories")"
           if echo "$body" | grep -q "F-0001"; then echo "::notice title=supabase::factories page shows data from Supabase"; else echo "::warning title=supabase::factories page shows no factory"; fi
           exit $fail
