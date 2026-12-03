@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import type { Locale } from "@/lib/i18n/config";
 
-type Country = { code: string; currency: string };
+type Country = { code: string; currency: string; taxLabel: string | null; taxRate: number };
 
 const initial: CheckoutActionResult = { ok: false, error: "cart_empty" };
 
@@ -18,6 +18,7 @@ const initial: CheckoutActionResult = { ok: false, error: "cart_empty" };
 export function CheckoutClient({ countries }: { countries: Country[] }) {
   const t = useTranslations("cart");
   const tp = useTranslations("payment");
+  const tm = useTranslations("payMethod");
   const te = useTranslations("errors");
   const locale = useLocale() as Locale;
   const router = useRouter();
@@ -68,23 +69,27 @@ export function CheckoutClient({ countries }: { countries: Country[] }) {
         </section>
 
         <section className="flex flex-col gap-4">
-          <h2 className="border-b border-ink pb-2 text-lg font-medium">{t("plan")}</h2>
+          <h2 className="border-b border-ink pb-2 text-lg font-medium">{tm("planTitle")}</h2>
           <div className="grid gap-4 tablet:grid-cols-2">
             <Select
               name="country"
-              label={t("plan")}
-              options={countries.map((c) => ({ value: c.code, label: `${c.code} (${c.currency})` }))}
-            />
-            <Select
-              name="plan"
-              label={tp("plan.full")}
-              options={[
-                { value: "full", label: tp("plan.full") },
-                { value: "deposit30", label: tp("plan.deposit30") },
-                { value: "deposit50", label: tp("plan.deposit50") },
-              ]}
+              label={tm("country")}
+              options={countries.map((c) => ({ value: c.code, label: `${c.code} (${c.currency})${c.taxRate > 0 ? ` · ${c.taxLabel ?? ""} ${Math.round(c.taxRate * 10000) / 100}%` : ""}` }))}
             />
           </div>
+          <fieldset className="grid gap-2 tablet:grid-cols-3">
+            <legend className="mb-2 text-sm text-gray-700">{tm("planHint")}</legend>
+            {(["full", "deposit30", "deposit50"] as const).map((p, i) => (
+              <label key={p} className="flex min-h-touch cursor-pointer flex-col gap-1 border border-gray-100 p-3 text-sm has-[:checked]:border-ink">
+                <span className="flex items-center gap-2 font-medium">
+                  <input type="radio" name="plan" value={p} defaultChecked={i === 0} />
+                  {tp(`plan.${p}`)}
+                </span>
+                <span className="text-xs text-gray-500">{tm(`planDesc.${p}`)}</span>
+              </label>
+            ))}
+          </fieldset>
+          <p className="text-xs text-gray-500">{tm("taxFeeHint")}</p>
         </section>
 
         {!state.ok && state.error !== "cart_empty" && (
