@@ -78,7 +78,8 @@
     "uiPreview": "Xem trước thành phần",
     "csShipments": "Tiến độ vận chuyển",
     "factoryAlbums": "Catalogue điện tử",
-    "adminAlbums": "Duyệt catalogue điện tử"
+    "adminAlbums": "Duyệt catalogue điện tử",
+    "factorySettlements": "Đối soát"
   },
   "home": {
     "headline": "Vải rèm tuyển chọn cho khách sạn và không gian cao cấp",
@@ -265,7 +266,10 @@
     "noOrders": "Chưa có đơn hàng nào",
     "browseFactories": "Xem các nhà máy",
     "unavailable": "Dịch vụ tạm thời không khả dụng",
-    "loadFailed": "Không tải được dữ liệu"
+    "loadFailed": "Không tải được dữ liệu",
+    "confirmHint": "Hàng đã được giao. Xác nhận đã nhận để hoàn tất đơn, hoặc liên hệ nếu có vấn đề. Đơn tự hoàn tất sau 7 ngày.",
+    "confirmReceived": "Xác nhận đã nhận",
+    "confirmReceivedText": "Xác nhận đã nhận đủ hàng?"
   },
   "payment": {
     "state": {
@@ -1315,7 +1319,12 @@
     "shipConfirmText": "Xác nhận hàng đã gửi đến kho? Không thể sửa sau khi gửi.",
     "photos": "Ảnh",
     "addPhotos": "Tải ảnh lên",
-    "photosTitle": "Ảnh giao hàng"
+    "photosTitle": "Ảnh giao hàng",
+    "qcFailedTitle": "Không đạt kiểm tra",
+    "qcNote": "Ghi chú của kho",
+    "rework": "Làm lại",
+    "reworkConfirm": "Làm lại đơn này? Đơn sẽ trở về Đang sản xuất; ghi nhận giao hàng lại khi xong.",
+    "reworkHint": "Khắc phục theo ghi chú của kho rồi giao lại; liên hệ nếu cần trả hàng."
   },
   "settlements": {
     "title": "Thanh toán nhà máy",
@@ -1649,5 +1658,17 @@
     "taxLabel": "Tên thuế",
     "taxRate": "Thuế suất %",
     "taxNote": "Ghi chú"
+  },
+  "factorySettlements": {
+    "title": "Đối soát",
+    "intro": "Khoản phải trả được tạo khi hàng đạt kiểm tra; ngày trả và mã giao dịch hiển thị khi đã thanh toán.",
+    "createdAt": "Ngày nghiệm thu"
+  },
+  "tracking": {
+    "title": "Kiện hàng & vị trí",
+    "cartons": "{n} thùng",
+    "lastSeen": "Vị trí mới nhất {time} (bản đồ)",
+    "noPosition": "Vị trí GPS hiển thị sau khi xuất kho",
+    "hint": "Vị trí lấy từ thẻ GPS đi kèm hàng, cập nhật khoảng 30 phút một lần."
   }
 }

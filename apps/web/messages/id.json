@@ -78,7 +78,8 @@
     "uiPreview": "Pratinjau komponen",
     "csShipments": "Progres pengiriman",
     "factoryAlbums": "Katalog digital",
-    "adminAlbums": "Tinjau katalog digital"
+    "adminAlbums": "Tinjau katalog digital",
+    "factorySettlements": "Rekonsiliasi"
   },
   "home": {
     "headline": "Kain gorden pilihan untuk hotel dan interior premium",
@@ -265,7 +266,10 @@
     "noOrders": "Belum ada pesanan",
     "browseFactories": "Lihat pabrik",
     "unavailable": "Layanan sementara tidak tersedia",
-    "loadFailed": "Gagal memuat"
+    "loadFailed": "Gagal memuat",
+    "confirmHint": "Barang telah tiba. Konfirmasi penerimaan untuk menyelesaikan pesanan, atau hubungi kami jika ada masalah. Pesanan selesai otomatis 7 hari setelah tiba.",
+    "confirmReceived": "Konfirmasi diterima",
+    "confirmReceivedText": "Konfirmasi semua barang sudah diterima?"
   },
   "payment": {
     "state": {
@@ -1315,7 +1319,12 @@
     "shipConfirmText": "Konfirmasi barang sudah dikirim ke gudang? Tidak dapat diubah.",
     "photos": "Foto",
     "addPhotos": "Unggah foto",
-    "photosTitle": "Foto pengiriman"
+    "photosTitle": "Foto pengiriman",
+    "qcFailedTitle": "Tidak lolos inspeksi",
+    "qcNote": "Catatan gudang",
+    "rework": "Kerjakan ulang",
+    "reworkConfirm": "Kerjakan ulang? Pesanan kembali ke Produksi; catat pengiriman lagi setelah selesai.",
+    "reworkHint": "Perbaiki sesuai catatan gudang lalu kirim lagi; hubungi kami jika barang perlu dikembalikan."
   },
   "settlements": {
     "title": "Penyelesaian pabrik",
@@ -1649,5 +1658,17 @@
     "taxLabel": "Nama pajak",
     "taxRate": "Tarif %",
     "taxNote": "Catatan"
+  },
+  "factorySettlements": {
+    "title": "Rekonsiliasi",
+    "intro": "Utang dibuat saat barang lolos inspeksi; tanggal dan referensi pembayaran tampil setelah dibayar.",
+    "createdAt": "Diterima pada"
+  },
+  "tracking": {
+    "title": "Paket & lokasi",
+    "cartons": "{n} karton",
+    "lastSeen": "Posisi terakhir {time} (peta)",
+    "noPosition": "Posisi GPS tampil setelah berangkat",
+    "hint": "Posisi dari tag GPS di dalam kiriman, diperbarui sekitar setiap 30 menit."
   }
 }

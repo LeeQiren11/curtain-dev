@@ -70,9 +70,10 @@ const DISPATCH_PATHS = ["/[locale]/factory/dispatches", "/[locale]/factory/dispa
 export async function factoryStepAction(_p: AdminResult, fd: FormData): Promise<AdminResult> {
   if (!(await guard(["factory"]))) return { ok: false, code: "forbidden_role" };
   const sub = id.safeParse(fd.get("subOrderId"));
-  const step = z.enum(["accept", "start"]).safeParse(fd.get("step"));
+  const step = z.enum(["accept", "start", "rework"]).safeParse(fd.get("step"));
   if (!sub.success || !step.success) return { ok: false, code: "invalid_input" };
-  return rpc(step.data === "accept" ? "fn_factory_accept" : "fn_factory_start", { p_sub_order_id: sub.data }, DISPATCH_PATHS);
+  const fn = step.data === "accept" ? "fn_factory_accept" : step.data === "start" ? "fn_factory_start" : "fn_factory_rework";
+  return rpc(fn, { p_sub_order_id: sub.data }, DISPATCH_PATHS);
 }
 
 export async function factoryShipAction(_p: AdminResult, fd: FormData): Promise<AdminResult> {

@@ -944,6 +944,8 @@ export type Database = {
           cs_reviewed_at: string | null
           cs_reviewed_by: string | null
           customer_id: string
+          completed_at: string | null
+          delivered_at: string | null
           display_currency: string
           exhibition_id: string | null
           fx_usd_to_local: number
@@ -1002,6 +1004,8 @@ export type Database = {
           cs_reviewed_at?: string | null
           cs_reviewed_by?: string | null
           customer_id?: string
+          completed_at?: string | null
+          delivered_at?: string | null
           display_currency?: string
           exhibition_id?: string | null
           fx_usd_to_local?: number
@@ -2504,6 +2508,13 @@ export type Database = {
       }
       fn_fin_report: { Args: { p_from: string; p_to: string }; Returns: Json }
       fn_quote_accept: { Args: { p_order_id: string; p_token: string }; Returns: undefined }
+      fn_customer_confirm_received: { Args: { p_order_id: string }; Returns: undefined }
+      fn_auto_complete_orders: { Args: Record<PropertyKey, never>; Returns: number }
+      fn_factory_rework: { Args: { p_sub_order_id: string }; Returns: undefined }
+      fn_overdue_payment_reviews: {
+        Args: Record<PropertyKey, never>
+        Returns: { reference_code: string; order_no: string; country_code: string; amount_usd: number; submitted_at: string }[]
+      }
       fn_quote_by_token: { Args: { p_token: string }; Returns: Json }
       fn_submit_album: {
         Args: { p_album_id: string | null; p_category: string; p_cover_url: string | null; p_pages: string[]; p_pdf_url: string | null; p_source: string; p_title: Json }

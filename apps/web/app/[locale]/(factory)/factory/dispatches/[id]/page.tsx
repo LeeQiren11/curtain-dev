@@ -54,8 +54,14 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   // 工厂需要知道发往哪个平台仓库（地址不是客户信息）；仓库表对工厂不开放，这里只取名称与地址
   let warehouse: { name: string; address: string; contact: string | null } | null = null;
   let photos: string[] = [];
+  let qcNote: string | null = null;
   try {
     const admin = createAdminClient();
+    if (sub.status === "qc_failed") {
+      // 质检意见（只取结论与备注，不含客户信息）
+      const { data: rc } = await admin.from("warehouse_receipts").select("note").eq("sub_order_id", sub.id).eq("qc_result", "fail").order("received_at", { ascending: false }).limit(1).maybeSingle();
+      qcNote = rc?.note ?? null;
+    }
     const { data: wh } = await admin.from("warehouses").select("name, address, contact").eq("id", sub.warehouse_id).maybeSingle();
     warehouse = wh;
     if (sub.shipping_photos.length) {
@@ -120,6 +126,17 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           <input type="hidden" name="step" value="accept" />
           <p className="text-sm text-gray-700">{t("acceptHint")}</p>
         </AdminForm>
+      )}
+      {sub.status === "qc_failed" && (
+        <section className="flex flex-col gap-3 border border-ink bg-paper p-4">
+          <h2 className="text-lg font-medium">{t("qcFailedTitle")}</h2>
+          {qcNote && <p className="text-sm text-gray-700">{t("qcNote")}：{qcNote}</p>}
+          <AdminForm action={factoryStepAction} submitLabel={t("rework")} confirmText={t("reworkConfirm")}>
+            <input type="hidden" name="subOrderId" value={sub.id} />
+            <input type="hidden" name="step" value="rework" />
+            <p className="text-sm text-gray-700">{t("reworkHint")}</p>
+          </AdminForm>
+        </section>
       )}
       {sub.status === "accepted" && (
         <AdminForm action={factoryStepAction} submitLabel={t("start")}>

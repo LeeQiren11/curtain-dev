@@ -57,6 +57,10 @@ export const RPC = [
   "fn_cs_cancel_quote",
   "fn_quote_by_token",
   "fn_quote_accept",
+  "fn_customer_confirm_received",
+  "fn_auto_complete_orders",
+  "fn_factory_rework",
+  "fn_overdue_payment_reviews",
   // 工具
   "auth_role",
   "auth_factory_id",

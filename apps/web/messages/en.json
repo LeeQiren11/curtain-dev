@@ -78,7 +78,8 @@
     "uiPreview": "Component preview",
     "csShipments": "Shipment progress",
     "factoryAlbums": "E-catalogs",
-    "adminAlbums": "E-catalog review"
+    "adminAlbums": "E-catalog review",
+    "factorySettlements": "Settlements"
   },
   "home": {
     "headline": "Curtain fabrics curated for hotels and fine interiors",
@@ -265,7 +266,10 @@
     "noOrders": "No orders yet",
     "browseFactories": "Browse factories",
     "unavailable": "Service is temporarily unavailable",
-    "loadFailed": "Failed to load"
+    "loadFailed": "Failed to load",
+    "confirmHint": "Your goods have been delivered. Confirm receipt to complete the order, or contact us if anything is wrong. Orders complete automatically 7 days after delivery.",
+    "confirmReceived": "Confirm receipt",
+    "confirmReceivedText": "Confirm you have received all goods?"
   },
   "payment": {
     "state": {
@@ -1315,7 +1319,12 @@
     "shipConfirmText": "Confirm the goods have left for the warehouse? This cannot be changed.",
     "photos": "Photos",
     "addPhotos": "Upload photos",
-    "photosTitle": "Shipping photos"
+    "photosTitle": "Shipping photos",
+    "qcFailedTitle": "Failed inspection",
+    "qcNote": "Warehouse note",
+    "rework": "Rework",
+    "reworkConfirm": "Rework this order? It returns to In production; record the shipment again when done.",
+    "reworkHint": "Fix the issues noted by the warehouse and ship again; contact us if goods need to be returned."
   },
   "settlements": {
     "title": "Factory settlements",
@@ -1649,5 +1658,17 @@
     "taxLabel": "Tax name",
     "taxRate": "Rate %",
     "taxNote": "Note"
+  },
+  "factorySettlements": {
+    "title": "Settlements",
+    "intro": "A payable is created when goods pass inspection; payment date and reference appear once we pay.",
+    "createdAt": "Accepted on"
+  },
+  "tracking": {
+    "title": "Parcels & location",
+    "cartons": "{n} cartons",
+    "lastSeen": "Last position {time} (map)",
+    "noPosition": "GPS position shows after departure",
+    "hint": "Positions come from GPS tags packed with your goods and update about every 30 minutes."
   }
 }

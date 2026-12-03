@@ -78,7 +78,8 @@
     "uiPreview": "组件预览",
     "csShipments": "物流进度",
     "factoryAlbums": "电子图册",
-    "adminAlbums": "电子图册审核"
+    "adminAlbums": "电子图册审核",
+    "factorySettlements": "对账结算"
   },
   "home": {
     "headline": "为酒店与高端空间甄选窗帘面料",
@@ -265,7 +266,10 @@
     "noOrders": "还没有订单",
     "browseFactories": "去看看厂家",
     "unavailable": "服务暂时不可用",
-    "loadFailed": "加载失败"
+    "loadFailed": "加载失败",
+    "confirmHint": "货物已送达。确认收货后订单完成；如有问题请先联系客服。若未操作，送达 7 天后自动完成。",
+    "confirmReceived": "确认收货",
+    "confirmReceivedText": "确认已收到全部货物？"
   },
   "payment": {
     "state": {
@@ -1315,7 +1319,12 @@
     "shipConfirmText": "确认已发往中转仓？提交后不能修改。",
     "photos": "照片",
     "addPhotos": "上传照片",
-    "photosTitle": "出货照片"
+    "photosTitle": "出货照片",
+    "qcFailedTitle": "质检不合格",
+    "qcNote": "仓库意见",
+    "rework": "返工重做",
+    "reworkConfirm": "确认返工？备货单会回到“生产中”，完成后重新登记发货。",
+    "reworkHint": "按仓库意见整改后重新发货；如需退回货物请联系平台。"
   },
   "settlements": {
     "title": "工厂结算",
@@ -1649,5 +1658,17 @@
     "taxLabel": "税种名称",
     "taxRate": "税率 %",
     "taxNote": "备注"
+  },
+  "factorySettlements": {
+    "title": "对账结算",
+    "intro": "仓库验收合格后自动生成应付，平台付款后显示付款日期与流水号。",
+    "createdAt": "验收日期"
+  },
+  "tracking": {
+    "title": "包裹与位置",
+    "cartons": "{n} 箱",
+    "lastSeen": "最新位置 {time}（地图）",
+    "noPosition": "出库后显示 GPS 位置",
+    "hint": "位置来自随货 GPS 标签，约每 30 分钟更新一次。"
   }
 }
