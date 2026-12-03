@@ -1,6 +1,7 @@
 import "server-only";
 import { serverEnv } from "@/lib/env.server";
 import { deepseekTranslator } from "./deepseek";
+import { workersAiTranslator } from "./workers-ai";
 import { translateWithBudget, type SafeTranslateResult, type TranslateInput, type TranslationStore } from "./core";
 import { createDbTranslationStore, createMemoryTranslationStore } from "./store";
 import type { Translator } from "./types";
@@ -9,14 +10,19 @@ export type { Lang, Translator } from "./types";
 export { cacheKey } from "./core";
 export type { SafeTranslateResult } from "./core";
 
-/** 按 TRANSLATE_PROVIDER 选择实现。新增供应商：写 lib/translate/xxx.ts 并在此登记。 */
-export function getTranslator(): Translator {
-  switch (serverEnv().TRANSLATE_PROVIDER) {
-    case "deepseek":
-    default:
-      return deepseekTranslator;
-  }
+/** 实际使用的供应商：显式 TRANSLATE_PROVIDER 优先；否则有 DEEPSEEK_API_KEY 用 DeepSeek，没有则用 Workers AI（免费额度）。 */
+export function translateProvider(): "deepseek" | "workers-ai" {
+  const env = serverEnv();
+  return env.TRANSLATE_PROVIDER ?? (env.DEEPSEEK_API_KEY ? "deepseek" : "workers-ai");
 }
+
+/** 新增供应商：写 lib/translate/xxx.ts 并在此登记。 */
+export function getTranslator(): Translator {
+  return translateProvider() === "deepseek" ? deepseekTranslator : workersAiTranslator;
+}
+
+/** Workers AI 未设上限时默认每天 300 次实际调用（缓存命中不计），远低于免费额度 */
+const WORKERS_AI_DEFAULT_LIMIT = 300;
 
 let devStore: TranslationStore | null = null;
 
@@ -45,8 +51,8 @@ export async function safeTranslate(input: TranslateInput): Promise<SafeTranslat
   const env = serverEnv();
   return translateWithBudget(input, {
     translator: getTranslator(),
-    provider: env.TRANSLATE_PROVIDER,
+    provider: translateProvider(),
     store: getStore(),
-    dailyLimit: env.TRANSLATE_DAILY_LIMIT,
+    dailyLimit: env.TRANSLATE_DAILY_LIMIT ?? (translateProvider() === "workers-ai" ? WORKERS_AI_DEFAULT_LIMIT : undefined),
   });
 }

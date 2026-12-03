@@ -3,6 +3,9 @@ import { Link } from "@/lib/i18n/navigation";
 import { PageHeader } from "@/components/site/PageHero";
 import { ChatRealtime } from "@/components/chat/ChatRealtime";
 import { AgentReply } from "@/components/chat/AgentReply";
+import { MessageTranslate } from "@/components/chat/MessageTranslate";
+import { CustomerPanel } from "@/components/cs/CustomerPanel";
+import { asTrLang } from "@/lib/chat/translate-client";
 import { getSession } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { callRpc } from "@/lib/rpc";
@@ -171,13 +174,15 @@ export default async function Page({ params, searchParams }: {
                           </a>
                         )}
                         {m.body && <p className="whitespace-pre-wrap break-words">{m.body}</p>}
+                        {m.body && m.sender === "visitor" && <MessageTranslate text={m.body} from={asTrLang(selected.locale) ?? "auto"} to={asTrLang(locale) ?? "zh"} />}
                       </div>
                       <span className="text-[11px] text-gray-500">{mine ? t("agent") : bot ? t("bot") : who(selected)} · {fmt(m.created_at)}</span>
                     </div>
                   );
                 })}
               </div>
-              <AgentReply conversationId={selected.id} />
+              <AgentReply conversationId={selected.id} visitorLocale={selected.locale} />
+              <CustomerPanel conversationId={selected.id} locale={locale} />
             </>
           )}
         </section>

@@ -93,3 +93,21 @@ export function removeFromCart(skuId: string): CartItem[] {
 export function clearCart(): void {
   write([]);
 }
+
+/** 用报价单明细整体替换购物车（12.6 客户按报价下单） */
+export function replaceCart(items: CartItem[]): void {
+  write(items.map((x) => ({ sku_id: x.sku_id, qty: x.qty })));
+}
+
+// 按报价下单时记下报价令牌，结算成功后关联订单与报价（fn_quote_accept）
+const QUOTE_KEY = "quoteToken";
+export function setQuoteToken(token: string): void {
+  try { window.localStorage.setItem(QUOTE_KEY, token); } catch { /* 隐私模式下忽略 */ }
+}
+export function getQuoteToken(): string | null {
+  if (typeof window === "undefined") return null;
+  try { return window.localStorage.getItem(QUOTE_KEY); } catch { return null; }
+}
+export function clearQuoteToken(): void {
+  try { window.localStorage.removeItem(QUOTE_KEY); } catch { /* ignore */ }
+}

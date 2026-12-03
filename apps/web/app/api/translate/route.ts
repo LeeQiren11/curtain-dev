@@ -13,7 +13,7 @@ import { LIMITS, rateLimit } from "@/lib/security/rate-limit";
 export const dynamic = "force-dynamic";
 
 const lang = z.enum(["en", "zh", "vi", "id"]);
-const bodySchema = z.object({ text: z.string().min(1).max(4000), from: lang, to: lang });
+const bodySchema = z.object({ text: z.string().min(1).max(4000), from: z.union([lang, z.literal("auto")]), to: lang });
 
 export async function POST(req: Request) {
   const session = await getSession();
@@ -24,6 +24,6 @@ export async function POST(req: Request) {
   const parsed = bodySchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return badRequest();
   const { text, from, to } = parsed.data;
-  const r = await safeTranslate({ text, from, to, glossary: glossaryFor(from, to) });
+  const r = await safeTranslate({ text, from, to, glossary: from === "auto" ? undefined : glossaryFor(from, to) });
   return NextResponse.json(r);
 }

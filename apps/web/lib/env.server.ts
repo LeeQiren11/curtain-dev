@@ -17,7 +17,7 @@ const schema = z.object({
   RESEND_API_KEY: z.string().optional(),
   SMTP_URL: z.string().optional(),
   MAIL_FROM: z.string().optional(),
-  TRANSLATE_PROVIDER: z.enum(["deepseek"]).default("deepseek"),
+  TRANSLATE_PROVIDER: z.enum(["deepseek", "workers-ai"]).optional(),
   DEEPSEEK_API_KEY: z.string().optional(),
   TRANSLATE_DAILY_LIMIT: z.coerce.number().int().positive().optional(),
   // 开发环境未填时用 mock；生产环境必须显式填写（A2，见 env.rules.ts）

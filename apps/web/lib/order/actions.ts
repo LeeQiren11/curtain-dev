@@ -54,5 +54,11 @@ export async function checkoutAction(
   }
 
   const orderId = data as string;
+
+  // 按报价下单（12.6）：订单关联报价与询盘。关联失败（报价已过期/已用）不影响订单本身。
+  const quoteToken = String(formData.get("quoteToken") ?? "").trim();
+  if (/^[0-9a-f]{48}$/.test(quoteToken)) {
+    await supabase.rpc("fn_quote_accept", { p_token: quoteToken, p_order_id: orderId });
+  }
   return { ok: true, orderId };
 }

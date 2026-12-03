@@ -10,6 +10,7 @@ import { callRpc, type RpcName } from "@/lib/rpc";
 import { BUCKETS, type BucketKey } from "@/lib/storage/buckets";
 import { checkUpload, sha256Hex } from "@/lib/security/upload";
 import type { AdminResult } from "@/lib/admin/cms-actions";
+import { uuidLike } from "@/lib/validation/order";
 
 /**
  * 运营动作（工厂备货 T12、仓库批次 T14、财务结算 T23）。
@@ -17,7 +18,7 @@ import type { AdminResult } from "@/lib/admin/cms-actions";
  * 表单统一用 components/backoffice/AdminForm，返回 { ok, code }，错误码对应 i18n 的 errors.*。
  */
 
-const id = z.string().uuid();
+const id = uuidLike;
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 function str(fd: FormData, k: string, max = 200): string {

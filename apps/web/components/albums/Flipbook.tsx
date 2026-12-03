@@ -43,7 +43,12 @@ export function Flipbook({ pages, title, pdfUrl }: { pages: string[]; title: str
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 900px)");
-    const apply = () => setDouble(mq.matches && total > 1);
+    const apply = () => {
+      const d = mq.matches && total > 1;
+      setDouble(d);
+      // 切换到双页时对齐到合法的起始页
+      if (d) setStart((s) => (s <= 0 ? 0 : s % 2 === 1 ? s : s - 1));
+    };
     apply();
     mq.addEventListener("change", apply);
     return () => mq.removeEventListener("change", apply);
@@ -56,11 +61,6 @@ export function Flipbook({ pages, title, pdfUrl }: { pages: string[]; title: str
     img.onload = () => img.naturalHeight > 0 && setRatio(img.naturalWidth / img.naturalHeight);
     img.src = pages[0];
   }, [pages]);
-
-  // 切换单双页时对齐到合法的起始页
-  useEffect(() => {
-    setStart((s) => (double ? (s <= 0 ? 0 : s % 2 === 1 ? s : s - 1) : s));
-  }, [double]);
 
   // 预加载前后几页
   useEffect(() => {

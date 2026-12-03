@@ -6,6 +6,7 @@ import { getSession } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { callRpc } from "@/lib/rpc";
 import type { AdminResult } from "@/lib/admin/cms-actions";
+import { uuidLike } from "@/lib/validation/order";
 import { checkAlbumSubmit, type AlbumSubmit } from "./shared";
 
 /**
@@ -47,7 +48,7 @@ export async function submitAlbumAction(input: AlbumSubmit): Promise<AlbumResult
 }
 
 const reviewSchema = z.object({
-  id: z.string().uuid(),
+  id: uuidLike,
   decision: z.enum(["publish", "reject", "archive"]),
   note: z.string().max(500).optional(),
 });
@@ -67,7 +68,7 @@ export async function reviewAlbumAction(_prev: AdminResult, fd: FormData): Promi
 export async function deleteAlbumAction(_prev: AdminResult, fd: FormData): Promise<AdminResult> {
   const session = await getSession();
   if (!session || session.role !== "factory") return { ok: false, code: "forbidden_role" };
-  const id = z.string().uuid().safeParse(fd.get("id"));
+  const id = uuidLike.safeParse(fd.get("id"));
   if (!id.success) return { ok: false, code: "invalid_input" };
   const db = await createClient();
   const res = await callRpc(db, "fn_factory_delete_album", { p_album_id: id.data });
