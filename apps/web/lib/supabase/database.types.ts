@@ -173,6 +173,60 @@ export type Database = {
           },
         ]
       }
+      catalog_albums: {
+        Row: {
+          category: string
+          cover_url: string | null
+          created_at: string
+          created_by: string | null
+          factory_id: string | null
+          id: string
+          pages: string[]
+          pdf_url: string | null
+          published_at: string | null
+          review_note: string | null
+          sort: number
+          source: string
+          status: string
+          title: Json
+          updated_at: string
+        }
+        Insert: {
+          category: string
+          cover_url?: string | null
+          created_at?: string
+          created_by?: string | null
+          factory_id?: string | null
+          id?: string
+          pages?: string[]
+          pdf_url?: string | null
+          published_at?: string | null
+          review_note?: string | null
+          sort?: number
+          source: string
+          status?: string
+          title?: Json
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          cover_url?: string | null
+          created_at?: string
+          created_by?: string | null
+          factory_id?: string | null
+          id?: string
+          pages?: string[]
+          pdf_url?: string | null
+          published_at?: string | null
+          review_note?: string | null
+          sort?: number
+          source?: string
+          status?: string
+          title?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
       chat_conversations: {
         Row: {
           agent_read_at: string | null
@@ -1567,6 +1621,8 @@ export type Database = {
       }
       quotes: {
         Row: {
+          country_code: string | null
+          note: string | null
           created_at: string
           created_by: string
           customer_id: string | null
@@ -1579,6 +1635,8 @@ export type Database = {
           valid_until: string | null
         }
         Insert: {
+          country_code?: string | null
+          note?: string | null
           created_at?: string
           created_by: string
           customer_id?: string | null
@@ -1591,6 +1649,8 @@ export type Database = {
           valid_until?: string | null
         }
         Update: {
+          country_code?: string | null
+          note?: string | null
           created_at?: string
           created_by?: string
           customer_id?: string | null
@@ -1628,6 +1688,11 @@ export type Database = {
       }
       settlements: {
         Row: {
+          created_at: string
+          paid_amount_cny: number | null
+          paid_by: string | null
+          paid_note: string | null
+          paid_ref: string | null
           amount_cny: number
           factory_id: string
           id: string
@@ -1636,6 +1701,11 @@ export type Database = {
           sub_order_id: string
         }
         Insert: {
+          created_at?: string
+          paid_amount_cny?: number | null
+          paid_by?: string | null
+          paid_note?: string | null
+          paid_ref?: string | null
           amount_cny: number
           factory_id: string
           id?: string
@@ -1644,6 +1714,11 @@ export type Database = {
           sub_order_id: string
         }
         Update: {
+          created_at?: string
+          paid_amount_cny?: number | null
+          paid_by?: string | null
+          paid_note?: string | null
+          paid_ref?: string | null
           amount_cny?: number
           factory_id?: string
           id?: string
@@ -2005,6 +2080,7 @@ export type Database = {
       }
       sub_orders: {
         Row: {
+          shipping_photos: string[]
           created_at: string
           domestic_carrier: string | null
           domestic_tracking_no: string | null
@@ -2017,6 +2093,7 @@ export type Database = {
           warehouse_id: string
         }
         Insert: {
+          shipping_photos?: string[]
           created_at?: string
           domestic_carrier?: string | null
           domestic_tracking_no?: string | null
@@ -2029,6 +2106,7 @@ export type Database = {
           warehouse_id: string
         }
         Update: {
+          shipping_photos?: string[]
           created_at?: string
           domestic_carrier?: string | null
           domestic_tracking_no?: string | null
@@ -2322,6 +2400,57 @@ export type Database = {
           },
         ]
       }
+      v_fin_settlements: {
+        Row: {
+          amount_cny: number | null
+          created_at: string | null
+          factory_code: string | null
+          factory_id: string | null
+          factory_name: Json | null
+          id: string | null
+          paid_amount_cny: number | null
+          paid_at: string | null
+          paid_note: string | null
+          paid_ref: string | null
+          received_at: string | null
+          ref_no: string | null
+          status: string | null
+          sub_order_id: string | null
+          sub_order_status: string | null
+        }
+        Relationships: []
+      }
+      v_public_albums: {
+        Row: {
+          category: string | null
+          cover_url: string | null
+          factory_code: string | null
+          id: string | null
+          page_count: number | null
+          pages: string[] | null
+          pdf_url: string | null
+          published_at: string | null
+          sort: number | null
+          source: string | null
+          title: Json | null
+        }
+        Relationships: []
+      }
+      v_warehouse_parcels: {
+        Row: {
+          batch_id: string | null
+          cartons: number | null
+          id: string | null
+          label_no: string | null
+          order_no: string | null
+          recipient_code: string | null
+          status: string | null
+          tag_code: string | null
+          volume_cbm: number | null
+          weight_kg: number | null
+        }
+        Relationships: []
+      }
       v_warehouse_pick: {
         Row: {
           dest_country: string | null
@@ -2354,6 +2483,42 @@ export type Database = {
       }
     }
     Functions: {
+      fn_admin_review_album: {
+        Args: { p_album_id: string; p_decision: string; p_note?: string }
+        Returns: undefined
+      }
+      fn_cs_cancel_quote: { Args: { p_quote_id: string }; Returns: undefined }
+      fn_cs_create_quote: {
+        Args: { p_country: string; p_customer_id: string | null; p_items: Json; p_note?: string; p_valid_days?: number }
+        Returns: Json
+      }
+      fn_cs_find_customers: {
+        Args: { p_query: string }
+        Returns: { company: string | null; country_code: string | null; email: string | null; full_name: string | null; id: string; locale: string | null; phone: string | null }[]
+      }
+      fn_factory_add_shipping_photos: { Args: { p_paths: string[]; p_sub_order_id: string }; Returns: undefined }
+      fn_factory_delete_album: { Args: { p_album_id: string }; Returns: undefined }
+      fn_fin_mark_settlements_paid: {
+        Args: { p_amount_cny?: number; p_ids: string[]; p_note?: string; p_paid_at: string; p_ref: string }
+        Returns: number
+      }
+      fn_fin_report: { Args: { p_from: string; p_to: string }; Returns: Json }
+      fn_quote_accept: { Args: { p_order_id: string; p_token: string }; Returns: undefined }
+      fn_quote_by_token: { Args: { p_token: string }; Returns: Json }
+      fn_submit_album: {
+        Args: { p_album_id: string | null; p_category: string; p_cover_url: string | null; p_pages: string[]; p_pdf_url: string | null; p_source: string; p_title: Json }
+        Returns: string
+      }
+      fn_wh_add_customs_doc: {
+        Args: { p_batch_id: string; p_doc_no: string; p_doc_type: string; p_file_path: string }
+        Returns: string
+      }
+      fn_wh_register_gps_tags: { Args: { p_codes: string[]; p_provider?: string }; Returns: number }
+      fn_wh_unbind_gps: { Args: { p_parcel_id: string; p_reason: string }; Returns: undefined }
+      fn_wh_update_batch: {
+        Args: { p_batch_id: string; p_bl_no: string; p_container_no: string; p_eta: string | null; p_etd: string | null }
+        Returns: undefined
+      }
       _cleanup: { Args: never; Returns: boolean }
       _contract_on: { Args: { "": string }; Returns: unknown }
       _currtest: { Args: never; Returns: number }
