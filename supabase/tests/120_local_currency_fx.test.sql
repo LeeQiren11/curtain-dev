@@ -3,7 +3,7 @@
 -- =====================================================================
 begin;
 set local search_path to extensions, public;
-select plan(19);
+select plan(20);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('00000120-0000-0000-0000-000000000001', 'cs120@t', '{}'),
@@ -35,11 +35,14 @@ select is((select rate from fx_rates where quote = 'THB' order by effective_at d
 select is((select source from fx_rates where quote = 'THB' order by effective_at desc limit 1), 'test', '记录汇率来源');
 select is((select count(*)::int from fx_rates where quote = 'CNY' and rate = 7.3), 0, 'CNY 不自动更新');
 
-update fx_rates set effective_at = now() - interval '2 days' where quote in ('VND', 'THB');
-select is(fn_fx_record_rates('{"VND":40000,"THB":32.6}', 'test')->'rejected', '["VND"]'::jsonb, '偏离上一条超过 15% 的拒收');
-select is((select count(*)::int from audit_logs where action = 'fx_rate_rejected' and record_id = 'VND'), 1, '拒收记审计日志');
-select is((select rate from fx_rates where quote = 'THB' order by effective_at desc limit 1), 32.6::numeric, '正常波动写入');
-select is(fn_fx_record_rates('{"VND":26000}', 'test')->'inserted', '["VND"]'::jsonb, '超过 20 小时的币种正常更新');
+update fx_rates set effective_at = now() - interval '2 days' where quote in ('VND', 'THB', 'IDR');
+insert into t_ids select 'r1', fn_fx_record_rates('{"VND":26000,"THB":40,"IDR":18429}', 'test')::text;
+select is((select v from t_ids where k = 'r1')::jsonb->'rejected', '["THB"]'::jsonb, '72 小时内的自动汇率相差超过 15% 拒收');
+select is((select count(*)::int from audit_logs where action = 'fx_rate_rejected' and record_id = 'THB'), 1, '拒收记审计日志');
+select ok((select v from t_ids where k = 'r1')::jsonb->'inserted' ?& array['VND', 'IDR'], '上一条是手动/种子值时直接采用数据源汇率（0024）');
+select is((select rate from fx_rates where quote = 'IDR' order by effective_at desc limit 1), 18429::numeric, '旧测试值 16000 被真实汇率替换，不需要手动录入');
+update fx_rates set effective_at = now() - interval '4 days' where quote = 'THB';
+select is(fn_fx_record_rates('{"THB":40}', 'test')->'inserted', '["THB"]'::jsonb, '自动汇率超过 72 小时后大幅变动也会采用');
 
 -- ---------- 报价单锁定汇率 ----------
 select pg_temp.as_user('00000120-0000-0000-0000-000000000001');

@@ -237,7 +237,7 @@
       "save_failed": "Không lưu được. Vui lòng thử lại."
     },
     "saved": "Đã lưu. Giá bán đã được tính lại.",
-    "fxAutoNote": "Tỷ giá các đồng tiền của khách (VND, IDR, THB, MYR…) tự cập nhật hằng ngày từ ExchangeRate-API. Tỷ giá lệch hơn 15% so với lần trước sẽ không tự áp dụng; hãy nhập tay. CNY chỉ nhập tay vì nó quyết định giá bán USD. Mỗi đơn hàng và báo giá khóa tỷ giá khi tạo.",
+    "fxAutoNote": "Tỷ giá các đồng tiền của khách (VND, IDR, THB, MYR…) tự cập nhật hằng ngày từ ExchangeRate-API, không cần nhập tay. Nếu tỷ giá lệch hơn 15% so với hôm trước, hệ thống tạm chưa áp dụng (phòng nguồn dữ liệu sai) và sẽ tự áp dụng nếu sau 3 ngày vẫn ở mức đó. CNY chỉ nhập tay vì nó quyết định giá bán USD. Mỗi đơn hàng và báo giá khóa tỷ giá khi tạo.",
     "fxSource": "Nguồn",
     "fxManual": "Nhập tay"
   },
@@ -1720,7 +1720,7 @@
     "newOrderTitle": "Đặt hàng hộ khách",
     "newOrderIntro": "Đặt hàng cho khách đã đăng ký. Hệ thống tính tiền; khách xem và thanh toán trong tài khoản.",
     "localEstimate": "Khoảng {amount} (tỷ giá hôm nay 1 USD = {rate} {currency}, khóa khi tạo báo giá)",
-    "fxMissing": "Chưa có tỷ giá {currency} nên chưa thể tạo báo giá. Tỷ giá cập nhật hằng ngày, hoặc quản trị viên có thể nhập ở trang Định giá."
+    "fxMissing": "Chưa có tỷ giá {currency} nên chưa thể tạo báo giá. Tỷ giá tự cập nhật hằng ngày, vui lòng thử lại sau."
   },
   "quotePage": {
     "title": "Báo giá {no}",

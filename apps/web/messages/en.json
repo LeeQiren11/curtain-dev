@@ -237,7 +237,7 @@
       "save_failed": "Could not save. Please try again."
     },
     "saved": "Saved. Selling prices were recalculated.",
-    "fxAutoNote": "Customer currencies (VND, IDR, THB, MYR, etc.) update daily from ExchangeRate-API. A rate more than 15% away from the previous one is not applied automatically; enter it by hand. CNY is manual only because it sets USD selling prices. Each order and quote locks its rate when created.",
+    "fxAutoNote": "Customer currencies (VND, IDR, THB, MYR, etc.) update daily from ExchangeRate-API; no manual entry is needed. If the feed's rate moves more than 15% from the previous day, it is held back (in case the feed is wrong) and applied automatically if it is still at that level after 3 days. CNY is manual only because it sets USD selling prices. Each order and quote locks its rate when created.",
     "fxSource": "Source",
     "fxManual": "Manual"
   },
@@ -1720,7 +1720,7 @@
     "newOrderTitle": "Order for a customer",
     "newOrderIntro": "Place an order for a registered customer. Totals are calculated by the system; the customer sees and pays it in their account.",
     "localEstimate": "About {amount} (today's rate 1 USD = {rate} {currency}, locked when the quote is created)",
-    "fxMissing": "There is no {currency} exchange rate yet, so a quote can't be created. Rates update daily, or an admin can enter one on the Pricing page."
+    "fxMissing": "There is no {currency} exchange rate yet, so a quote can't be created. Rates update automatically every day; please try again later."
   },
   "quotePage": {
     "title": "Quote {no}",
