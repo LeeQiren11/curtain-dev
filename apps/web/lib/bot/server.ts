@@ -10,6 +10,8 @@ import {
   type BotDecision,
   type FaqEntry,
 } from "./engine";
+import { formatChinaTime, nextOpenAt, weekdaysLabel } from "@/lib/chat/hours";
+import { loadBusinessHours } from "@/lib/chat/hours-server";
 
 type Admin = ReturnType<typeof createAdminClient>;
 type AiBinding = { run: (model: string, input: unknown) => Promise<unknown> };
@@ -36,6 +38,19 @@ const TEXT = {
     vi: "Vâng, tôi đã chuyển bạn đến nhân viên tư vấn. Chúng tôi sẽ trả lời sớm nhất. Nếu ngoài giờ, vui lòng để lại số điện thoại, WhatsApp hoặc email.",
     id: "Baik, Anda sudah kami teruskan ke tim kami. Agen akan membalas secepatnya. Jika kami offline, tinggalkan nomor telepon, WhatsApp, atau email Anda.",
   },
+  /** 非上班时间转人工时追加；{next} 为下次上班时间（中国时间） */
+  offline: {
+    zh: "现在是非工作时间（客服上班时间：北京时间{days} {open}–{close}，周末和法定节假日休息）。人工客服将在 {next}（北京时间）上班后回复您。请留下电话、WhatsApp 或邮箱，方便我们联系您。期间智能助手仍可为您解答问题。",
+    en: "We are currently outside business hours ({days} {open}–{close} China time, closed on weekends and Chinese public holidays). An agent will reply after we reopen at {next} (China time). Please leave your phone, WhatsApp or email so we can reach you. Meanwhile, the assistant can still answer your questions.",
+    vi: "Hiện đang ngoài giờ làm việc ({days}, {open}–{close} giờ Trung Quốc; nghỉ cuối tuần và ngày lễ Trung Quốc). Nhân viên sẽ trả lời sau khi làm việc trở lại lúc {next} (giờ Trung Quốc). Vui lòng để lại số điện thoại, WhatsApp hoặc email. Trong lúc chờ, trợ lý vẫn có thể giải đáp câu hỏi của bạn.",
+    id: "Saat ini di luar jam kerja ({days} {open}–{close} waktu Tiongkok; libur akhir pekan dan hari libur nasional Tiongkok). Agen akan membalas setelah kami buka kembali pada {next} (waktu Tiongkok). Tinggalkan nomor telepon, WhatsApp, atau email Anda. Sementara itu, asisten tetap dapat menjawab pertanyaan Anda.",
+  },
+  handoffShort: {
+    zh: "好的，已为您转接人工客服。",
+    en: "Sure — I have passed you to our team.",
+    vi: "Vâng, tôi đã chuyển bạn đến nhân viên tư vấn.",
+    id: "Baik, Anda sudah kami teruskan ke tim kami.",
+  },
   image: {
     zh: "已收到您的图片，已转给人工客服查看，请稍候。",
     en: "Thanks for the photo — I have passed it to our team to take a look.",
@@ -44,9 +59,28 @@ const TEXT = {
   },
 } as const;
 
+function lang(locale: string) {
+  return (["zh", "en", "vi", "id"].includes(locale) ? locale : "en") as "zh" | "en" | "vi" | "id";
+}
+
 function t(key: keyof typeof TEXT, locale: string): string {
-  const l = (["zh", "en", "vi", "id"].includes(locale) ? locale : "en") as "zh" | "en" | "vi" | "id";
-  return TEXT[key][l];
+  return TEXT[key][lang(locale)];
+}
+
+/** 转人工时的话术：上班时间照旧；下班时间说明何时上班 */
+async function handoffText(reason: "asked" | "unknown" | "image", locale: string): Promise<string> {
+  const base = t(reason === "image" ? "image" : "handoff", locale);
+  try {
+    const h = await loadBusinessHours();
+    const next = nextOpenAt(h);
+    if (!next) return base;
+    const l = lang(locale);
+    const loc = { zh: "zh-CN", en: "en-GB", vi: "vi-VN", id: "id-ID" }[l];
+    const offline = t("offline", l).replace("{days}", weekdaysLabel(h.weekdays, loc, l === "zh" ? "至" : "–")).replace("{open}", h.open).replace("{close}", h.close).replace("{next}", formatChinaTime(next.toISOString(), loc));
+    return `${reason === "image" ? base : t("handoffShort", l)}\n${offline}`;
+  } catch {
+    return base;
+  }
 }
 
 async function getAi(): Promise<AiBinding | null> {
@@ -151,7 +185,7 @@ export async function runBot(admin: Admin, conv: { id: string; bot_active: boole
   if (!conv.bot_active) return;
   try {
     const d = await decide(admin, conv.id, text, locale, hasImage);
-    const body = d.kind === "answer" ? d.text : t(d.reason === "image" ? "image" : "handoff", locale);
+    const body = d.kind === "answer" ? d.text : await handoffText(d.reason, locale);
     await admin.from("chat_messages").insert({ conversation_id: conv.id, sender: "bot", body });
     const now = new Date().toISOString();
     await admin

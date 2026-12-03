@@ -4,6 +4,8 @@ import { getItems } from "@/lib/cms/content";
 import { pick } from "@/lib/i18n/pick";
 import type { Locale } from "@/lib/i18n/config";
 import { ABOUT_LINKS } from "./SiteHeader";
+import { weekdaysLabel } from "@/lib/chat/hours";
+import { loadBusinessHours } from "@/lib/chat/hours-server";
 
 /**
  * 全站页尾：合作酒店 logo 墙 + 海外办公室 + 站内链接 + 后台登录入口。
@@ -14,7 +16,8 @@ export async function SiteFooter() {
   const l = (await getLocale()) as Locale;
   const ts = await getTranslations("site");
   const tp = await getTranslations("privacy");
-  const [partners, offices] = await Promise.all([getItems("partner"), getItems("office")]);
+  const th = await getTranslations("hours");
+  const [partners, offices, hours] = await Promise.all([getItems("partner"), getItems("office"), loadBusinessHours()]);
 
   return (
     <footer className="mt-24 bg-ink text-paper no-print">
@@ -52,6 +55,11 @@ export async function SiteFooter() {
         <div className="flex flex-col gap-3">
           <span className="font-display text-xl font-semibold tracking-[0.18em]">VELUNO</span>
           <p className="text-sm text-white/70">{ts("footer.tagline")}</p>
+          <div className="mt-2 flex flex-col gap-0.5 text-sm">
+            <h3 className="mb-1 text-xs uppercase tracking-[0.22em] text-accent-soft">{th("title")}</h3>
+            <span className="text-white/80">{th("line", { days: weekdaysLabel(hours.weekdays, l, th("daysSep")), open: hours.open, close: hours.close })}</span>
+            <span className="text-white/60">{th("closed")}</span>
+          </div>
         </div>
 
         <nav className="flex flex-col gap-1 text-sm" aria-label={ts("footer.explore")}>

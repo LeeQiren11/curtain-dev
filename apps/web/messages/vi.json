@@ -579,7 +579,8 @@
     "consignee_invalid": "Thông tin nhận hàng chưa đủ.",
     "quote_not_found": "Không tìm thấy báo giá.",
     "quote_not_open": "Báo giá không còn hiệu lực.",
-    "range_too_long": "Khoảng ngày tối đa hai năm."
+    "range_too_long": "Khoảng ngày tối đa hai năm.",
+    "invalid_hours": "Chưa lưu: giờ không hợp lệ, giờ kết thúc sớm hơn giờ bắt đầu, hoặc có dòng ngày không đọc được (dùng 2027-02-05 hoặc 2027-02-05~2027-02-13)."
   },
   "finance": {
     "title": "Thanh toán chờ duyệt",
@@ -1188,6 +1189,21 @@
       "moq": "SL tối thiểu",
       "leadTime": "Thời gian (ngày)",
       "addImage": "Thêm ảnh"
+    },
+    "hours": {
+      "title": "Giờ làm việc của CSKH",
+      "intro": "Tính theo giờ Trung Quốc. Trong giờ làm, khung chat hiển thị nhân viên trực tuyến; ngoài giờ trợ lý vẫn trả lời và khách muốn gặp nhân viên sẽ được báo giờ làm việc trở lại. Chân trang cũng hiển thị giờ này.",
+      "open": "Giờ bắt đầu",
+      "close": "Giờ kết thúc",
+      "weekdays": "Ngày làm việc trong tuần",
+      "holidays": "Ngày lễ (nghỉ)",
+      "holidaysHint": "Mỗi dòng một ngày hoặc một khoảng, ví dụ 2027-06-09 hoặc 2027-02-05~2027-02-13.",
+      "workdays": "Ngày làm bù (làm cả cuối tuần)",
+      "workdaysHint": "Mỗi dòng một ngày, ví dụ 2027-01-31.",
+      "now": "Hiện tại (giờ Trung Quốc {time}): {status}",
+      "statusOnline": "đang làm việc",
+      "statusOffline": "đã nghỉ, làm lại {next}",
+      "statusOfflineNoNext": "đã nghỉ"
     }
   },
   "chatDesk": {
@@ -1746,5 +1762,14 @@
     "lastSeen": "Vị trí mới nhất {time} (bản đồ)",
     "noPosition": "Vị trí GPS hiển thị sau khi xuất kho",
     "hint": "Vị trí lấy từ thẻ GPS đi kèm hàng, cập nhật khoảng 30 phút một lần."
+  },
+  "hours": {
+    "title": "Giờ hỗ trợ",
+    "line": "{days} {open}–{close} (giờ Trung Quốc)",
+    "closed": "Nghỉ cuối tuần và các ngày lễ của Trung Quốc",
+    "daysSep": "–",
+    "online": "Nhân viên đang trực tuyến",
+    "offline": "Nhân viên đã hết giờ làm, sẽ quay lại lúc {next} (giờ Trung Quốc). Trợ lý vẫn có thể giải đáp, và chúng tôi sẽ trả lời tin nhắn khi quay lại.",
+    "offlineNoNext": "Nhân viên đã hết giờ làm. Trợ lý vẫn có thể giải đáp, và chúng tôi sẽ trả lời tin nhắn khi quay lại."
   }
 }

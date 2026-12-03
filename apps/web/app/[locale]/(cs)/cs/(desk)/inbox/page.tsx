@@ -5,7 +5,7 @@ import { ChatRealtime } from "@/components/chat/ChatRealtime";
 import { AgentReply } from "@/components/chat/AgentReply";
 import { MessageTranslate } from "@/components/chat/MessageTranslate";
 import { CustomerPanel } from "@/components/cs/CustomerPanel";
-import { asTrLang } from "@/lib/chat/translate-client";
+import { asTrLang } from "@/lib/chat/tr-lang";
 import { getSession } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { callRpc } from "@/lib/rpc";

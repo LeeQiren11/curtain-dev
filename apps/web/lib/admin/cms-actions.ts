@@ -7,6 +7,8 @@ import { publicEnv } from "@/lib/env.public";
 import { LOCALES } from "@/lib/i18n/config";
 import { CMS_META_FIELDS, isCmsKind, isSiteSlug } from "@/lib/cms/types";
 import type { Json } from "@/lib/supabase/database.types";
+import { HOURS_SETTING_KEY, normalizeRange } from "@/lib/chat/hours";
+import { loadBusinessHours } from "@/lib/chat/hours-server";
 
 /**
  * 后台内容管理（admin 专用）：网站页面、轮播/办公室/展会/展厅/图册/合作酒店/客服条目、
@@ -283,6 +285,32 @@ export async function saveAgentCountriesAction(_prev: AdminResult, fd: FormData)
     const { error } = await db.from("profiles").update({ agent_countries: countries }).eq("id", id).in("role", ["cs", "cs_lead"]);
     if (error) return { ok: false, code: "save_failed" };
     revalidatePath("/[locale]/admin/users", "page");
+    return OK;
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+/** 客服上班时间（中国时间）：存 app_settings.cs_business_hours，网页对话、机器人转人工话术和页尾都读它 */
+export async function saveBusinessHoursAction(_prev: AdminResult, fd: FormData): Promise<AdminResult> {
+  try {
+    const { session, db } = await requireAdmin();
+    const open = str(fd, "open").slice(0, 5);
+    const close = str(fd, "close").slice(0, 5);
+    const time = /^([01]\d|2[0-3]):[0-5]\d$/;
+    if (!time.test(open) || !time.test(close) || close <= open) return { ok: false, code: "invalid_hours" };
+    const weekdays = fd.getAll("weekdays").map((v) => Number(v)).filter((n) => Number.isInteger(n) && n >= 1 && n <= 7);
+    const lines = (k: string) => str(fd, k).split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+    const holidays = lines("holidays").map(normalizeRange);
+    const workdays = lines("workdays").map(normalizeRange);
+    if (holidays.includes(null) || workdays.includes(null)) return { ok: false, code: "invalid_hours" };
+    const value = { open, close, weekdays: [...new Set(weekdays)].sort(), holidays, workdays } as Json;
+    const { error } = await db
+      .from("app_settings")
+      .upsert({ key: HOURS_SETTING_KEY, value, description: "客服上班时间（中国时间）", updated_by: session.userId, updated_at: new Date().toISOString() });
+    if (error) return { ok: false, code: "save_failed" };
+    await loadBusinessHours(true);
+    refreshSite();
     return OK;
   } catch (e) {
     return fail(e);
