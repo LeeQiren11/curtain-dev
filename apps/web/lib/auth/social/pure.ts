@@ -1,6 +1,6 @@
 /**
  * 社交登录的纯函数（不读环境变量、不访问网络），便于单元测试。
- * 见 docs/SOCIAL-LOGIN.md 与迁移 0019。
+ * 见 docs/SOCIAL-LOGIN.md 与迁移 0020。
  */
 
 export const NATIVE_PROVIDERS = ["facebook", "google", "apple"] as const;

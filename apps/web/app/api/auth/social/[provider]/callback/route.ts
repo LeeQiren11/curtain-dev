@@ -14,7 +14,7 @@ import { appBaseUrl } from "@/lib/env.server";
 import { FLOW_COOKIE, decodeFlow } from "@/lib/auth/social/pure";
 
 /**
- * 微信 / Zalo 授权回调：校验 state → 用 code 换取用户 → 登录或关联（迁移 0019）。
+ * 微信 / Zalo 授权回调：校验 state → 用 code 换取用户 → 登录或关联（迁移 0020）。
  * 第三方接口的密钥只在服务端使用，不出现在浏览器里。
  */
 export const dynamic = "force-dynamic";

@@ -13,7 +13,7 @@
 | WhatsApp | WhatsApp Cloud API 发送“身份验证”模板 6 位验证码 | 以手机号识别；已登录时点关联即绑定 |
 
 - 微信/Zalo/WhatsApp 新用户：服务端用 service_role 建一个客户账号，邮箱为不收信的内部地址 `…@social.velunofabrics.com`（付款通知邮件会跳过这类地址），再在本次请求里换成登录会话，不发任何邮件。
-- 关联记录：`social_identities`（迁移 0019），一个第三方账号只能挂在一个网站账号下，一个网站账号每个平台只挂一个。
+- 关联记录：`social_identities`（迁移 0020），一个第三方账号只能挂在一个网站账号下，一个网站账号每个平台只挂一个。
 - WhatsApp 验证码：`whatsapp_otps` 只存哈希；10 分钟有效、最多试 5 次、60 秒内不重发、每小时最多 5 次（数据库函数原子计数）。
 - 阶段 A 入口锁定（`NEXT_PUBLIC_STAGE_B_OPEN` 不为 true）时，微信/Zalo/WhatsApp 不会新建账号，只允许已关联的人登录。
 
@@ -37,4 +37,4 @@
 
 ## 回退
 
-删掉 Cloudflare 里的对应密钥、关掉 Supabase 里的开关，按钮即消失。数据库回退见 `supabase/migrations/0019_social_login.sql` 文件头。
+删掉 Cloudflare 里的对应密钥、关掉 Supabase 里的开关，按钮即消失。数据库回退见 `supabase/migrations/0020_social_login.sql` 文件头。

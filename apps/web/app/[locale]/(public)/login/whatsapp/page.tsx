@@ -5,7 +5,7 @@ import { whatsappConfig } from "@/lib/auth/social/server";
 import { safeNext } from "@/lib/auth/social/pure";
 import { redirect } from "@/lib/i18n/navigation";
 
-// WhatsApp 验证码登录（迁移 0019）。未配置 WhatsApp 时回到登录页。
+// WhatsApp 验证码登录（迁移 0020）。未配置 WhatsApp 时回到登录页。
 export default async function Page({
   params,
   searchParams,

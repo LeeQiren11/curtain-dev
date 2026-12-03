@@ -18,7 +18,7 @@ import {
 } from "./pure";
 
 /**
- * 社交登录服务端逻辑（迁移 0019，docs/SOCIAL-LOGIN.md）。
+ * 社交登录服务端逻辑（迁移 0020，docs/SOCIAL-LOGIN.md）。
  * 按钮只在对应账号已配置时出现：
  *   - Facebook/Google/Apple：读取 Supabase 的 /auth/v1/settings，后台打开开关就自动出现；
  *   - 微信/Zalo/WhatsApp：网站的环境变量（密钥）填好就出现。

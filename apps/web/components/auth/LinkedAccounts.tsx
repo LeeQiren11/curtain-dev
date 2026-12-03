@@ -5,7 +5,7 @@ import { enabledProviders, linkedProviders } from "@/lib/auth/social/server";
 import { isSocialError, isSocialProvider } from "@/lib/auth/social/pure";
 import { ProviderIcon } from "./ProviderIcon";
 
-/** “我的账户”里的登录方式：已关联的显示“已关联”，未关联的可点“关联”（迁移 0019）。 */
+/** “我的账户”里的登录方式：已关联的显示“已关联”，未关联的可点“关联”（迁移 0020）。 */
 export async function LinkedAccounts({ locale, error, linked }: { locale: string; error?: string | null; linked?: string | null }) {
   const t = await getTranslations("social");
   const providers = await enabledProviders((await headers()).get("user-agent"));

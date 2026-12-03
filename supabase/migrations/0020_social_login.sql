@@ -1,5 +1,5 @@
 -- =====================================================================
--- 0019_social_login.sql  社交账号登录：微信、Zalo、WhatsApp（自建流程）
+-- 0020_social_login.sql  社交账号登录：微信、Zalo、WhatsApp（自建流程）
 --
 -- 负责人 2026-12-03 需求：注册/登录页可用微信、WhatsApp、Zalo、Facebook 等登录，并自动关联账号。
 --   - Facebook / Google / Apple 走 Supabase 自带的第三方登录，身份记在 auth.identities，
@@ -28,7 +28,7 @@ create table public.social_identities (
   unique (user_id, provider)
 );
 
-comment on table public.social_identities is '微信/Zalo/WhatsApp 登录身份与网站账号的对应关系（0019）';
+comment on table public.social_identities is '微信/Zalo/WhatsApp 登录身份与网站账号的对应关系（0020）';
 
 alter table public.social_identities enable row level security;
 

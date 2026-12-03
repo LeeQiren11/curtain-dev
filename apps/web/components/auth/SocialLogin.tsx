@@ -6,7 +6,7 @@ import { isSocialError } from "@/lib/auth/social/pure";
 import { ProviderIcon } from "./ProviderIcon";
 
 /**
- * 登录/注册页的第三方登录按钮（迁移 0019，docs/SOCIAL-LOGIN.md）。
+ * 登录/注册页的第三方登录按钮（迁移 0020，docs/SOCIAL-LOGIN.md）。
  * 只显示已配置好的方式；一个都没配置时整块不显示。
  */
 export async function SocialLogin({ locale, next, error }: { locale: string; next?: string | null; error?: string | null }) {

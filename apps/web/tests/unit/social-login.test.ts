@@ -13,7 +13,7 @@ import {
   zaloAuthorizeUrl,
 } from "@/lib/auth/social/pure";
 
-describe("社交登录纯函数（0019）", () => {
+describe("社交登录纯函数（0020）", () => {
   it("safeNext 只接受站内相对路径", () => {
     expect(safeNext("/orders")).toBe("/orders");
     expect(safeNext("//evil.com")).toBeNull();

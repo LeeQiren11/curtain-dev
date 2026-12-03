@@ -45,7 +45,7 @@ export async function dispatchPaymentNotification(payment: Payment, order: Order
   for (const [id, language] of recipients) {
     const { data, error } = await admin.auth.admin.getUserById(id);
     if (error) throw error;
-    // 微信/Zalo/WhatsApp 注册的账号用内部占位邮箱，不发信（0019）
+    // 微信/Zalo/WhatsApp 注册的账号用内部占位邮箱，不发信（0020）
     if (!data.user.email || !data.user.email_confirmed_at || isPlaceholderEmail(data.user.email)) continue;
     const locale = isLocale(language) ? language : DEFAULT_LOCALE;
     const finance = event === "payment_submitted";

@@ -8,7 +8,7 @@ import { completeSocialLogin, landingForCurrentUser, localeOf, siteUrl, whatsapp
 import { normalizePhone, otpCode, safeNext, sha256Hex } from "./pure";
 
 /**
- * WhatsApp 验证码登录（迁移 0019）：
+ * WhatsApp 验证码登录（迁移 0020）：
  *   1. 输入带区号的手机号 → 通过 WhatsApp Cloud API 发送 Meta 审核过的“身份验证”模板，内含 6 位验证码；
  *   2. 输入验证码 → 数据库函数校验（10 分钟有效、最多 5 次、60 秒内不重发）→ 登录或关联账号。
  * 验证码只存哈希。
