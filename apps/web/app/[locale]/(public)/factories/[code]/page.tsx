@@ -10,6 +10,7 @@ import { Card } from "@/components/ui/Card";
 import { PriceTag } from "@/components/ui/PriceTag";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { localeAlternates } from "@/lib/seo/alternates";
+import { AlbumCards, type PublicAlbum } from "@/components/albums/AlbumCards";
 import type { Locale } from "@/lib/i18n/config";
 
 // canonical 与 hreflang（A7）
@@ -41,6 +42,13 @@ export default async function FactoryPage({ params }: { params: Promise<{ locale
     .from("v_public_skus")
     .select("id, product_id, sku_code, images, sell_price_usd, category, product_name, unit")
     .eq("factory_code", code);
+  const { data: albums } = await db
+    .from("v_public_albums")
+    .select("id, title, cover_url, page_count, factory_code, source, category")
+    .eq("factory_code", code)
+    .order("sort")
+    .order("published_at", { ascending: false });
+  const talbum = await getTranslations("albums");
 
   return (
     <div className="flex flex-col gap-8">
@@ -65,6 +73,13 @@ export default async function FactoryPage({ params }: { params: Promise<{ locale
               <p className="text-base">{pick(asI18n(factory.certifications), l)}</p>
             </div>
           )}
+        </section>
+      )}
+
+      {(albums ?? []).length > 0 && (
+        <section className="flex flex-col gap-4">
+          <h2 className="border-b border-ink pb-2 text-lg font-medium">{talbum("publicTitle")}</h2>
+          <AlbumCards albums={(albums ?? []) as PublicAlbum[]} locale={l} />
         </section>
       )}
 

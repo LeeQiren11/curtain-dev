@@ -18,3 +18,4 @@ backups/
 .open-next/
 .wrangler/
 dist/
+apps/web/public/pdfjs/

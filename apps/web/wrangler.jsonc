@@ -4,7 +4,7 @@
   // 密钥（SUPABASE_SERVICE_ROLE_KEY 等）用 wrangler secret 设置，不写在这里。
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "velunofabrics-web",
-  "main": ".open-next/worker.js",
+  "main": "cloudflare-worker.ts",
   "compatibility_date": "2026-11-30",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
@@ -16,6 +16,8 @@
   "observability": { "enabled": true },
   // 在线咨询机器人：Workers AI 免费额度（代码里限制每日调用次数，见 lib/bot/server.ts）
   "ai": { "binding": "AI" },
+  // 定时任务：每 30 分钟（付款超时取消、凭证超时提醒、送达自动完成），见 cloudflare-worker.ts
+  "triggers": { "crons": ["*/30 * * * *"] },
   "vars": {
     "APP_BASE_URL": "https://velunofabrics.com",
     "GPS_PROVIDER": "mock"

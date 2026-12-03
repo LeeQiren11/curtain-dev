@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { formatDate } from "@/lib/i18n/format";
 import { dispatchTone } from "@/lib/order/tone";
+import { Link } from "@/lib/i18n/navigation";
 import type { Locale } from "@/lib/i18n/config";
 
 type Row = {
@@ -43,7 +44,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       ) : (
         <ul className="flex flex-col divide-y divide-gray-100 border border-gray-200">
           {rows.map((row) => (
-            <li key={row.id} className="flex items-center justify-between gap-3 p-4">
+            <li key={row.id}>
+              <Link href={`/factory/dispatches/${row.id}`} className="flex items-center justify-between gap-3 p-4 hover:bg-sand">
               <div className="flex flex-col gap-1">
                 <span className="text-base">{row.ref_no}</span>
                 <span className="text-xs text-gray-500 tabular-nums">
@@ -51,6 +53,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 </span>
               </div>
               <Badge tone={dispatchTone(row.status)}>{ts(`status.${row.status}`)}</Badge>
+              </Link>
             </li>
           ))}
         </ul>

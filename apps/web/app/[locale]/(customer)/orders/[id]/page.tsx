@@ -13,8 +13,11 @@ import { OrderProgress } from "@/components/order/OrderProgress";
 import { OrderTotals } from "@/components/order/OrderTotals";
 import { availableMethods, loadGatewayConfigs } from "@/lib/payments/gateways";
 import type { MethodOption } from "./PaymentSection";
+import { ParcelTracking } from "@/components/order/ParcelTracking";
+import { AdminForm } from "@/components/backoffice/AdminForm";
+import { confirmReceivedAction } from "@/lib/order/complete-actions";
 
-// 订单详情 — 任务 T10（付款与凭证）+ T15（追踪）。本页先实现付款部分，追踪在 T15 补。
+// 订单详情 — 任务 T10（付款与凭证）+ T15（物流节点、包裹 GPS 位置、确认收货）。
 export default async function Page({ params, searchParams }: {
   params: Promise<{ locale: string; id: string }>;
   searchParams: Promise<{ pay?: string }>;
@@ -138,6 +141,17 @@ export default async function Page({ params, searchParams }: {
               </li>
             ))}
           </ol>
+        </section>
+      )}
+
+      <ParcelTracking orderId={order.id} locale={locale} />
+
+      {order.status === "delivered" && (
+        <section className="flex flex-col gap-2 border border-gray-100 bg-sand p-4">
+          <p className="text-sm">{t("confirmHint")}</p>
+          <AdminForm action={confirmReceivedAction} submitLabel={t("confirmReceived")} confirmText={t("confirmReceivedText")}>
+            <input type="hidden" name="orderId" value={order.id} />
+          </AdminForm>
         </section>
       )}
 

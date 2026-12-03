@@ -5,7 +5,7 @@ const config = [
   ...nextVitals,
   ...nextTs,
   {
-    ignores: [".next/**", ".open-next/**", "node_modules/**", "playwright-report/**", "next-env.d.ts", "lib/supabase/database.types.ts"],
+    ignores: [".next/**", ".open-next/**", "public/pdfjs/**", "cloudflare-worker.ts", "node_modules/**", "playwright-report/**", "next-env.d.ts", "lib/supabase/database.types.ts"],
   },
   {
     rules: {

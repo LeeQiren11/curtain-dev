@@ -18,10 +18,15 @@ const MAGIC: { mime: (typeof UPLOAD_MIME_WHITELIST)[number]; ext: string; test: 
   { mime: "application/pdf", ext: "pdf", test: (b) => String.fromCharCode(...b.slice(0, 5)) === "%PDF-" },
 ];
 
-export function checkUpload(bytes: Uint8Array, declaredMime: string): UploadCheck {
+export function checkUpload(
+  bytes: Uint8Array,
+  declaredMime: string,
+  opts: { maxBytes?: number; pdfMaxBytes?: number } = {},
+): UploadCheck {
   if (bytes.byteLength === 0) return { ok: false, code: "upload_empty" };
-  if (bytes.byteLength > UPLOAD_MAX_BYTES) return { ok: false, code: "upload_too_large" };
   const hit = MAGIC.find((m) => m.test(bytes));
+  const limit = hit?.mime === "application/pdf" && opts.pdfMaxBytes ? opts.pdfMaxBytes : opts.maxBytes ?? UPLOAD_MAX_BYTES;
+  if (bytes.byteLength > limit) return { ok: false, code: "upload_too_large" };
   if (!hit) return { ok: false, code: "upload_type_not_allowed" };
   if (declaredMime && declaredMime !== hit.mime) return { ok: false, code: "upload_type_mismatch" };
   return { ok: true, mime: hit.mime, ext: hit.ext };

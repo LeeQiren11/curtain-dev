@@ -66,11 +66,11 @@ export const PROVIDER_SPECS: Record<ProviderId, ProviderSpec> = {
   },
   antom: {
     id: "antom", name: "Antom (Alipay+)",
-    methods: ["card", "apple_pay", "google_pay", "alipay", "gopay", "dana", "momo", "zalopay"],
+    methods: ["card", "apple_pay", "google_pay", "alipay", "gopay", "dana", "shopeepay", "momo", "zalopay"],
     publicFields: ["client_id", "antom_public_key", "domain"],
     secretFields: ["private_key"],
     signupUrl: "https://www.antom.com/",
-    keysUrl: "https://dashboard.antom.com/",
+    keysUrl: "https://dashboard.alipay.com/global-payments/home",
   },
 };
 
