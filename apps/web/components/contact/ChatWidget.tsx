@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CHAT_IMAGE_MAX_BYTES, isChatImageType, type ChatMessage, type ChatState } from "@/lib/chat/shared";
+import { formatChinaTime, weekdaysLabel, type HoursStatus } from "@/lib/chat/hours";
 
 const STARTED_KEY = "veluno_chat_started";
 const SEEN_KEY = "veluno_chat_seen";
@@ -43,6 +44,8 @@ function merge(prev: ChatMessage[], next: ChatMessage[]): ChatMessage[] {
  */
 export function ChatWidget({ country, countryLabel }: { country: string | null; countryLabel: string | null }) {
   const t = useTranslations("contact");
+  const th = useTranslations("hours");
+  const [hours, setHours] = useState<HoursStatus | null>(null);
   const locale = useLocale();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [hasConversation, setHasConversation] = useState(false);
@@ -63,6 +66,7 @@ export function ChatWidget({ country, countryLabel }: { country: string | null; 
       safeSet(STARTED_KEY, "1");
     }
     setClosed(s.status === "closed");
+    if (s.hours) setHours(s.hours);
     if (s.messages.length > 0) {
       setMessages((prev) => {
         const out = merge(prev, s.messages);
@@ -153,6 +157,17 @@ export function ChatWidget({ country, countryLabel }: { country: string | null; 
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
+      {hours && (
+        <div className="flex flex-col gap-0.5 border-b border-gray-100 bg-paper px-4 py-2 text-xs" role="status">
+          <span className="flex items-center gap-2 font-medium text-ink">
+            <span aria-hidden className={`h-2 w-2 rounded-full ${hours.online ? "bg-[#12b76a]" : "bg-gray-300"}`} />
+            {hours.online ? th("online") : hours.nextOpen ? th("offline", { next: formatChinaTime(hours.nextOpen, locale) }) : th("offlineNoNext")}
+          </span>
+          <span className="text-gray-500">
+            {th("title")}: {th("line", { days: weekdaysLabel(hours.weekdays, locale, th("daysSep")), open: hours.open, close: hours.close })} · {th("closed")}
+          </span>
+        </div>
+      )}
       <div ref={listRef} className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto bg-gray-50 px-4 py-4" aria-live="polite">
         <div className="max-w-[85%] self-start border border-gray-100 bg-paper px-3 py-2 text-sm">
           {countryLabel ? t("greetingCountry", { country: countryLabel }) : t("greeting")}

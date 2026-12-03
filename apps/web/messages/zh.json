@@ -579,7 +579,8 @@
     "consignee_invalid": "收货信息不完整。",
     "quote_not_found": "找不到该报价。",
     "quote_not_open": "报价已失效。",
-    "range_too_long": "日期范围最长两年。"
+    "range_too_long": "日期范围最长两年。",
+    "invalid_hours": "保存失败：时间格式不对、下班早于上班，或有日期无法识别（请用 2027-02-05 或 2027-02-05~2027-02-13 这种格式）。"
   },
   "finance": {
     "title": "待审核付款",
@@ -1188,6 +1189,21 @@
       "moq": "起订量",
       "leadTime": "交期（天）",
       "addImage": "新增图片"
+    },
+    "hours": {
+      "title": "客服上班时间",
+      "intro": "按中国时间（北京时间）计算。上班时间内网页对话显示“人工客服在线”；下班后智能助手照常回答，访客转人工时会被告知下次上班时间。网站页尾也会显示这里的时间。",
+      "open": "上班时间",
+      "close": "下班时间",
+      "weekdays": "每周上班的日子",
+      "holidays": "法定节假日（休息）",
+      "holidaysHint": "每行一天或一段，例如 2027-06-09 或 2027-02-05~2027-02-13。已预填 2026、2027 年国务院放假安排。",
+      "workdays": "调休上班日（周末也上班）",
+      "workdaysHint": "每行一天，例如 2027-01-31。",
+      "now": "现在（北京时间 {time}）：{status}",
+      "statusOnline": "在上班",
+      "statusOffline": "已下班，下次上班 {next}",
+      "statusOfflineNoNext": "已下班"
     }
   },
   "chatDesk": {
@@ -1746,5 +1762,14 @@
     "lastSeen": "最新位置 {time}（地图）",
     "noPosition": "出库后显示 GPS 位置",
     "hint": "位置来自随货 GPS 标签，约每 30 分钟更新一次。"
+  },
+  "hours": {
+    "title": "客服时间",
+    "line": "{days} {open}–{close}（北京时间）",
+    "closed": "周末及中国法定节假日休息",
+    "daysSep": "至",
+    "online": "人工客服在线",
+    "offline": "人工客服已下班，将于 {next}（北京时间）上班。智能助手照常为您解答，留言后我们上班会尽快回复。",
+    "offlineNoNext": "人工客服已下班。智能助手照常为您解答，留言后我们上班会尽快回复。"
   }
 }

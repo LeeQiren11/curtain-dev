@@ -13,6 +13,8 @@ import {
 } from "@/lib/chat/server";
 import { CHAT_BODY_MAX, CHAT_RATE_PER_MINUTE, type ChatState } from "@/lib/chat/shared";
 import { runBot } from "@/lib/bot/server";
+import { hoursStatus } from "@/lib/chat/hours";
+import { loadBusinessHours } from "@/lib/chat/hours-server";
 
 /**
  * 访客侧网页对话接口（不需要登录）。
@@ -40,7 +42,8 @@ async function findConversation(admin: NonNullable<ReturnType<typeof chatAdmin>>
 }
 
 async function stateFor(admin: NonNullable<ReturnType<typeof chatAdmin>>, conv: { id: string; status: string } | null, after: number): Promise<ChatState> {
-  if (!conv) return { conversationId: null, status: null, messages: [] };
+  const hours = hoursStatus(await loadBusinessHours());
+  if (!conv) return { conversationId: null, status: null, messages: [], hours };
   const { data } = await admin
     .from("chat_messages")
     .select(MSG_COLS)
@@ -52,6 +55,7 @@ async function stateFor(admin: NonNullable<ReturnType<typeof chatAdmin>>, conv: 
     conversationId: conv.id,
     status: conv.status === "closed" ? "closed" : "open",
     messages: await withSignedImages(admin, data ?? []),
+    hours,
   };
 }
 

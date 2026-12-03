@@ -1,4 +1,5 @@
 /** 网页对话前后端共用的类型与限制（纯数据，可在客户端引用） */
+import type { HoursStatus } from "./hours";
 export type ChatSender = "visitor" | "agent" | "system" | "bot";
 
 export type ChatMessage = {
@@ -13,6 +14,8 @@ export type ChatState = {
   conversationId: string | null;
   status: "open" | "closed" | null;
   messages: ChatMessage[];
+  /** 人工客服是否在上班（中国时间），以及下次上班时间 */
+  hours?: HoursStatus;
 };
 
 export const CHAT_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"] as const;

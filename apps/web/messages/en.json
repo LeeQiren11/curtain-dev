@@ -579,7 +579,8 @@
     "consignee_invalid": "Shipping details are incomplete.",
     "quote_not_found": "Quote not found.",
     "quote_not_open": "This quote is no longer open.",
-    "range_too_long": "Date range can be at most two years."
+    "range_too_long": "Date range can be at most two years.",
+    "invalid_hours": "Not saved: invalid time, closing before opening, or a date line could not be read (use 2027-02-05 or 2027-02-05~2027-02-13)."
   },
   "finance": {
     "title": "Pending payment review",
@@ -1188,6 +1189,21 @@
       "moq": "MOQ",
       "leadTime": "Lead time (days)",
       "addImage": "Add image"
+    },
+    "hours": {
+      "title": "Support business hours",
+      "intro": "Calculated in China time. During hours the web chat shows the team as online; outside hours the assistant keeps answering and visitors asking for a person are told when staff return. The site footer shows these hours too.",
+      "open": "Opens at",
+      "close": "Closes at",
+      "weekdays": "Working days",
+      "holidays": "Public holidays (closed)",
+      "holidaysHint": "One day or range per line, e.g. 2027-06-09 or 2027-02-05~2027-02-13. Pre-filled with the 2026 and 2027 official schedules.",
+      "workdays": "Make-up working days (open even on weekends)",
+      "workdaysHint": "One day per line, e.g. 2027-01-31.",
+      "now": "Now (China time {time}): {status}",
+      "statusOnline": "open",
+      "statusOffline": "closed, opens {next}",
+      "statusOfflineNoNext": "closed"
     }
   },
   "chatDesk": {
@@ -1746,5 +1762,14 @@
     "lastSeen": "Last position {time} (map)",
     "noPosition": "GPS position shows after departure",
     "hint": "Positions come from GPS tags packed with your goods and update about every 30 minutes."
+  },
+  "hours": {
+    "title": "Support hours",
+    "line": "{days} {open}–{close} (China time)",
+    "closed": "Closed on weekends and Chinese public holidays",
+    "daysSep": "–",
+    "online": "Our team is online",
+    "offline": "Our team is offline and back at {next} (China time). The assistant can still help, and we will reply to your message when we are back.",
+    "offlineNoNext": "Our team is offline. The assistant can still help, and we will reply to your message when we are back."
   }
 }

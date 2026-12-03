@@ -579,7 +579,8 @@
     "consignee_invalid": "Data penerima belum lengkap.",
     "quote_not_found": "Penawaran tidak ditemukan.",
     "quote_not_open": "Penawaran tidak berlaku lagi.",
-    "range_too_long": "Rentang tanggal maksimal dua tahun."
+    "range_too_long": "Rentang tanggal maksimal dua tahun.",
+    "invalid_hours": "Tidak tersimpan: jam tidak valid, jam tutup sebelum jam buka, atau ada baris tanggal yang tidak terbaca (gunakan 2027-02-05 atau 2027-02-05~2027-02-13)."
   },
   "finance": {
     "title": "Pembayaran menunggu peninjauan",
@@ -1188,6 +1189,21 @@
       "moq": "MOQ",
       "leadTime": "Waktu (hari)",
       "addImage": "Tambah gambar"
+    },
+    "hours": {
+      "title": "Jam kerja layanan pelanggan",
+      "intro": "Dihitung dalam waktu Tiongkok. Selama jam kerja, obrolan web menampilkan tim online; di luar jam kerja asisten tetap menjawab dan pengunjung yang meminta agen diberi tahu kapan tim kembali. Footer situs juga menampilkan jam ini.",
+      "open": "Jam buka",
+      "close": "Jam tutup",
+      "weekdays": "Hari kerja",
+      "holidays": "Hari libur nasional (tutup)",
+      "holidaysHint": "Satu tanggal atau rentang per baris, mis. 2027-06-09 atau 2027-02-05~2027-02-13.",
+      "workdays": "Hari kerja pengganti (buka meski akhir pekan)",
+      "workdaysHint": "Satu tanggal per baris, mis. 2027-01-31.",
+      "now": "Sekarang (waktu Tiongkok {time}): {status}",
+      "statusOnline": "buka",
+      "statusOffline": "tutup, buka {next}",
+      "statusOfflineNoNext": "tutup"
     }
   },
   "chatDesk": {
@@ -1746,5 +1762,14 @@
     "lastSeen": "Posisi terakhir {time} (peta)",
     "noPosition": "Posisi GPS tampil setelah berangkat",
     "hint": "Posisi dari tag GPS di dalam kiriman, diperbarui sekitar setiap 30 menit."
+  },
+  "hours": {
+    "title": "Jam layanan",
+    "line": "{days} {open}–{close} (waktu Tiongkok)",
+    "closed": "Libur akhir pekan dan hari libur nasional Tiongkok",
+    "daysSep": "–",
+    "online": "Tim kami sedang online",
+    "offline": "Tim kami sedang offline dan kembali pada {next} (waktu Tiongkok). Asisten tetap bisa membantu, dan kami akan membalas pesan Anda saat kembali.",
+    "offlineNoNext": "Tim kami sedang offline. Asisten tetap bisa membantu, dan kami akan membalas pesan Anda saat kembali."
   }
 }
