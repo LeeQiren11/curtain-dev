@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { navFor } from "@/lib/backoffice/nav";
+import { BackofficeBack } from "./BackofficeBack";
 import { signOutAction } from "@/lib/auth/actions";
 import type { Role } from "@/lib/auth/roles";
 
@@ -22,7 +23,10 @@ export async function InternalShell({ role, email, children }: {
   const tb = await getTranslations("backoffice");
   const ta = await getTranslations("area");
   const tp = await getTranslations("page");
+  const ts = await getTranslations("site");
   const sections = navFor(role);
+  const label = (key: string) => (tb.has(`nav.${key}`) ? tb(`nav.${key}`) : tp(key));
+  const backItems = sections.flatMap((s) => s.items.map((n) => ({ href: n.href, label: label(n.key) })));
 
   const navList = (
     <nav className="flex flex-col gap-5 px-3 pb-6">
@@ -33,7 +37,7 @@ export async function InternalShell({ role, email, children }: {
           )}
           {s.items.map((n) => (
             <Link key={n.href} href={n.href} className="inline-flex min-h-[40px] items-center px-2 text-sm text-gray-700 hover:bg-sand hover:text-ink">
-              {tb.has(`nav.${n.key}`) ? tb(`nav.${n.key}`) : tp(n.key)}
+              {label(n.key)}
             </Link>
           ))}
         </div>
@@ -70,7 +74,10 @@ export async function InternalShell({ role, email, children }: {
           </form>
         </div>
       </aside>
-      <main className="mx-auto w-full max-w-6xl px-4 py-6 tablet:px-8 tablet:py-8">{children}</main>
+      <main className="mx-auto w-full max-w-6xl px-4 py-6 tablet:px-8 tablet:py-8">
+        <BackofficeBack items={backItems} dashboardLabel={tb("nav.dashboard")} backLabel={ts("backTo", { page: "{page}" })} />
+        {children}
+      </main>
     </div>
   );
 }

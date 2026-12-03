@@ -376,7 +376,68 @@
     "messenger": "Messenger",
     "zalo": "Zalo",
     "wechat": "WeChat",
-    "wechatScan": "Pindai kode QR dengan WeChat"
+    "wechatScan": "Pindai kode QR dengan WeChat",
+    "button": "Hubungi kami",
+    "title": "Hubungi layanan pelanggan",
+    "servedBy": "Tim {country} siap membantu",
+    "pickCountry": "Pilih negara Anda",
+    "pickCountryHint": "Pilih negara untuk melihat kontak tim lokal.",
+    "yourCountry": "Negara",
+    "webchatDesc": "Chat langsung di web, kirim teks dan foto",
+    "email": "Email",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "line": "LINE",
+    "telegram": "Telegram",
+    "desc": {
+      "whatsapp": "Chat lewat WhatsApp",
+      "zalo": "Chat lewat Zalo",
+      "wechat": "Pindai kode atau tambahkan WeChat",
+      "email": "Kirim email kepada kami",
+      "facebook": "Kunjungi halaman Facebook kami",
+      "instagram": "Kunjungi Instagram kami",
+      "messenger": "Kirim pesan lewat Messenger",
+      "line": "Chat lewat LINE",
+      "telegram": "Chat lewat Telegram"
+    },
+    "wechatId": "Tambahkan ID WeChat ini",
+    "copy": "Salin",
+    "copied": "Tersalin",
+    "back": "Kembali",
+    "close": "Tutup",
+    "greeting": "Halo, selamat datang di Veluno! Ada yang bisa kami bantu?",
+    "greetingCountry": "Halo, ini tim Veluno {country}. Ada yang bisa kami bantu?",
+    "offlineHint": "Anda bisa kirim teks atau foto. Jika kami offline, kami balas secepatnya — tinggalkan kontak Anda.",
+    "placeholder": "Tulis pesan…",
+    "send": "Kirim",
+    "sending": "Mengirim…",
+    "attach": "Kirim foto",
+    "removeImage": "Hapus foto",
+    "name": "Nama (opsional)",
+    "contactField": "Telepon / WhatsApp / email (opsional)",
+    "you": "Anda",
+    "agent": "CS",
+    "imageAlt": "Gambar obrolan",
+    "closedNote": "Obrolan sudah ditutup. Kirim pesan baru untuk menghubungi kami lagi.",
+    "noChannels": "Kontak lain untuk negara ini segera hadir. Silakan gunakan chat langsung.",
+    "agentCountries": "Negara yang dilayani",
+    "countries": {
+      "VN": "Vietnam",
+      "MY": "Malaysia",
+      "ID": "Indonesia",
+      "TH": "Thailand"
+    },
+    "errors": {
+      "too_many_messages": "Terlalu cepat, mohon tunggu sebentar.",
+      "file_too_large": "Foto maksimal 5 MB.",
+      "file_type_invalid": "Hanya foto JPG, PNG, WEBP, atau GIF.",
+      "send_failed": "Gagal mengirim, coba lagi.",
+      "chat_unavailable": "Chat sedang tidak tersedia, gunakan kontak lain.",
+      "message_empty": "Tulis pesan atau pilih foto.",
+      "upload_failed": "Gagal mengunggah foto, coba lagi.",
+      "conversation_not_found": "Obrolan tidak ditemukan.",
+      "forbidden_role": "Akun Anda tidak berwenang."
+    }
   },
   "forbidden": {
     "title": "Tidak ada akses",
@@ -729,7 +790,8 @@
       "ID": "Indonesia",
       "TH": "Thailand"
     },
-    "account": "Akun saya"
+    "account": "Akun saya",
+    "contactUs": "Hubungi kami"
   },
   "backoffice": {
     "title": "BACK OFFICE",
@@ -758,7 +820,8 @@
       "adminCatalog": "Produk & harga",
       "adminPaymentAccounts": "Rekening penerima (XTransfer)",
       "adminSupport": "Kanal layanan",
-      "adminPricing": "Aturan markup"
+      "adminPricing": "Aturan markup",
+      "csInbox": "Chat langsung"
     },
     "dashboard": {
       "title": "Dasbor",
@@ -1019,10 +1082,10 @@
     },
     "support": {
       "channel": "Kanal",
-      "value": "Tautan",
-      "valueHint": "mis. https://wa.me/62...",
+      "value": "Tautan / nomor / email",
+      "valueHint": "WhatsApp/Zalo: tautan atau nomor; email: alamat; Facebook/Instagram: tautan; WeChat: unggah QR atau ID",
       "wechatQr": "QR WeChat",
-      "intro": "Kanal pada tombol kontak mengambang."
+      "intro": "Kontak eksternal ditampilkan sesuai negara pengunjung (otomatis dari IP). Chat langsung selalu pertama. Profil tim ada di"
     },
     "catalog": {
       "intro": "Ubah gambar, nama, deskripsi; harga jual dihitung ulang.",
@@ -1044,5 +1107,33 @@
       "leadTime": "Waktu (hari)",
       "addImage": "Tambah gambar"
     }
+  },
+  "chatDesk": {
+    "title": "Chat langsung",
+    "intro": "Chat dari situs dibagi per negara dan muncul secara langsung.",
+    "tabs": {
+      "open": "Terbuka",
+      "closed": "Ditutup"
+    },
+    "empty": "Belum ada obrolan.",
+    "pick": "Pilih obrolan di sebelah kiri.",
+    "unread": "Belum dibaca",
+    "anonymous": "Pengunjung",
+    "unknownCountry": "Negara tidak diketahui",
+    "unassigned": "Belum ditugaskan",
+    "assignedToMe": "Untuk saya",
+    "assignedToOther": "Agen lain",
+    "backToList": "Kembali ke daftar",
+    "fromPage": "Dari halaman",
+    "claim": "Saya tangani",
+    "close": "Tutup obrolan",
+    "reopen": "Buka lagi",
+    "agent": "Agen",
+    "placeholder": "Tulis balasan — Enter untuk kirim",
+    "send": "Kirim",
+    "sending": "Mengirim…",
+    "attach": "Kirim foto",
+    "attached": "Foto dipilih: {name}",
+    "sendFailed": "Gagal mengirim."
   }
 }

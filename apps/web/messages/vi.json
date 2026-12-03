@@ -371,12 +371,73 @@
   },
   "contact": {
     "open": "Liên hệ",
-    "webchat": "Trò chuyện trực tuyến",
+    "webchat": "Chat trực tuyến",
     "whatsapp": "WhatsApp",
     "messenger": "Messenger",
     "zalo": "Zalo",
     "wechat": "WeChat",
-    "wechatScan": "Quét mã QR bằng WeChat"
+    "wechatScan": "Quét mã QR bằng WeChat",
+    "button": "Liên hệ",
+    "title": "Liên hệ chăm sóc khách hàng",
+    "servedBy": "Đội ngũ {country} sẵn sàng hỗ trợ",
+    "pickCountry": "Chọn quốc gia của bạn",
+    "pickCountryHint": "Chọn quốc gia để xem liên hệ của đội ngũ địa phương.",
+    "yourCountry": "Quốc gia",
+    "webchatDesc": "Chat ngay trên web, gửi chữ và hình ảnh",
+    "email": "Email",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "line": "LINE",
+    "telegram": "Telegram",
+    "desc": {
+      "whatsapp": "Nhắn tin qua WhatsApp",
+      "zalo": "Nhắn tin qua Zalo",
+      "wechat": "Quét mã hoặc thêm WeChat",
+      "email": "Gửi email cho chúng tôi",
+      "facebook": "Truy cập trang Facebook",
+      "instagram": "Truy cập Instagram",
+      "messenger": "Nhắn tin qua Messenger",
+      "line": "Nhắn tin qua LINE",
+      "telegram": "Nhắn tin qua Telegram"
+    },
+    "wechatId": "Thêm ID WeChat này",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "back": "Quay lại",
+    "close": "Đóng",
+    "greeting": "Xin chào, chào mừng đến với Veluno! Chúng tôi có thể giúp gì?",
+    "greetingCountry": "Xin chào, đây là đội ngũ Veluno {country}. Chúng tôi có thể giúp gì?",
+    "offlineHint": "Bạn có thể gửi chữ hoặc ảnh. Nếu chúng tôi ngoại tuyến, sẽ trả lời sớm nhất — hãy để lại liên hệ.",
+    "placeholder": "Nhập tin nhắn…",
+    "send": "Gửi",
+    "sending": "Đang gửi…",
+    "attach": "Gửi ảnh",
+    "removeImage": "Bỏ ảnh",
+    "name": "Tên (không bắt buộc)",
+    "contactField": "SĐT / WhatsApp / email (tùy chọn)",
+    "you": "Bạn",
+    "agent": "CSKH",
+    "imageAlt": "Ảnh trò chuyện",
+    "closedNote": "Cuộc trò chuyện đã kết thúc. Gửi tin mới để liên hệ lại.",
+    "noChannels": "Các kênh khác cho quốc gia này sắp có. Vui lòng dùng chat trực tuyến.",
+    "agentCountries": "Quốc gia phụ trách",
+    "countries": {
+      "VN": "Việt Nam",
+      "MY": "Malaysia",
+      "ID": "Indonesia",
+      "TH": "Thái Lan"
+    },
+    "errors": {
+      "too_many_messages": "Bạn gửi quá nhanh, vui lòng đợi.",
+      "file_too_large": "Ảnh tối đa 5MB.",
+      "file_type_invalid": "Chỉ hỗ trợ ảnh JPG, PNG, WEBP, GIF.",
+      "send_failed": "Gửi thất bại, vui lòng thử lại.",
+      "chat_unavailable": "Chat tạm thời không khả dụng, vui lòng dùng kênh khác.",
+      "message_empty": "Nhập tin nhắn hoặc chọn ảnh.",
+      "upload_failed": "Tải ảnh thất bại, vui lòng thử lại.",
+      "conversation_not_found": "Không tìm thấy cuộc trò chuyện.",
+      "forbidden_role": "Tài khoản không có quyền."
+    }
   },
   "forbidden": {
     "title": "Không có quyền truy cập",
@@ -729,7 +790,8 @@
       "ID": "Indonesia",
       "TH": "Thái Lan"
     },
-    "account": "Tài khoản của tôi"
+    "account": "Tài khoản của tôi",
+    "contactUs": "Liên hệ"
   },
   "backoffice": {
     "title": "QUẢN TRỊ",
@@ -758,7 +820,8 @@
       "adminCatalog": "Sản phẩm & giá",
       "adminPaymentAccounts": "Tài khoản nhận tiền (XTransfer)",
       "adminSupport": "Kênh CSKH",
-      "adminPricing": "Quy tắc lợi nhuận"
+      "adminPricing": "Quy tắc lợi nhuận",
+      "csInbox": "Chat trực tuyến"
     },
     "dashboard": {
       "title": "Bảng điều khiển",
@@ -1019,10 +1082,10 @@
     },
     "support": {
       "channel": "Kênh",
-      "value": "Liên kết",
-      "valueHint": "vd. https://wa.me/84...",
+      "value": "Liên kết / số / email",
+      "valueHint": "WhatsApp/Zalo: link hoặc SĐT; email: địa chỉ; Facebook/Instagram: link trang; WeChat: tải QR hoặc ID",
       "wechatQr": "Mã QR WeChat",
-      "intro": "Các kênh của nút liên hệ nổi."
+      "intro": "Các kênh liên hệ hiển thị theo quốc gia khách (tự nhận theo IP). Chat trực tuyến luôn ở đầu. Giới thiệu đội ngũ ở"
     },
     "catalog": {
       "intro": "Sửa ảnh, tên, mô tả; giá bán tự tính lại.",
@@ -1044,5 +1107,33 @@
       "leadTime": "Thời gian (ngày)",
       "addImage": "Thêm ảnh"
     }
+  },
+  "chatDesk": {
+    "title": "Chat trực tuyến",
+    "intro": "Tin nhắn từ website được chia theo quốc gia và hiện theo thời gian thực.",
+    "tabs": {
+      "open": "Đang mở",
+      "closed": "Đã đóng"
+    },
+    "empty": "Chưa có cuộc trò chuyện.",
+    "pick": "Chọn một cuộc trò chuyện bên trái.",
+    "unread": "Chưa đọc",
+    "anonymous": "Khách",
+    "unknownCountry": "Không rõ quốc gia",
+    "unassigned": "Chưa phân công",
+    "assignedToMe": "Giao cho tôi",
+    "assignedToOther": "CSKH khác",
+    "backToList": "Quay lại danh sách",
+    "fromPage": "Từ trang",
+    "claim": "Tôi tiếp nhận",
+    "close": "Kết thúc",
+    "reopen": "Mở lại",
+    "agent": "CSKH",
+    "placeholder": "Nhập trả lời — Enter để gửi",
+    "send": "Gửi",
+    "sending": "Đang gửi…",
+    "attach": "Gửi ảnh",
+    "attached": "Đã chọn ảnh: {name}",
+    "sendFailed": "Gửi thất bại."
   }
 }

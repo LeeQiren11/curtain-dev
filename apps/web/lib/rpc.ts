@@ -13,6 +13,9 @@ export const RPC = [
   "fn_cancel_order",
   // 客服审核订单并生成收款信息（2026-12-02 负责人新增流程，0016）
   "fn_cs_review_order",
+  // 网页实时对话（2026-12-03 负责人新增，0017）
+  "fn_chat_agent_send",
+  "fn_chat_agent_update",
   // fn_dispatch_order 只在 fn_review_payment 内部调用，不对任何客户端角色开放，因此不在白名单内
   "fn_expire_unpaid_orders", // 定时任务以 service_role 调用（9.3 第 6 条）
   // 工厂（8.2、7.4）
