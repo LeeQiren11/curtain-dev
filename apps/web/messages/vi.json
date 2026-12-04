@@ -491,7 +491,14 @@
     "customerLoginLink": "Đăng nhập khách hàng",
     "staffHint": "Nhân viên nội bộ?",
     "staffLoginLink": "Đăng nhập quản trị",
-    "pending": "Vui lòng chờ…"
+    "pending": "Vui lòng chờ…",
+    "confirmSent": "Đăng ký thành công. Chúng tôi đã gửi email xác nhận — hãy bấm vào liên kết trong email rồi đăng nhập.",
+    "resetTitle": "Đặt mật khẩu mới",
+    "resetSubtitle": "Nhập mật khẩu mới. Bạn sẽ được đăng nhập sau khi lưu.",
+    "newPassword": "Mật khẩu mới",
+    "confirmPassword": "Nhập lại mật khẩu mới",
+    "savePassword": "Lưu mật khẩu mới",
+    "requestNewLink": "Yêu cầu liên kết đặt lại mới"
   },
   "errors": {
     "unknown_error": "Đã xảy ra lỗi. Vui lòng thử lại.",
@@ -589,7 +596,11 @@
     "quote_not_found": "Không tìm thấy báo giá.",
     "quote_not_open": "Báo giá không còn hiệu lực.",
     "range_too_long": "Khoảng ngày tối đa hai năm.",
-    "invalid_hours": "Chưa lưu: giờ không hợp lệ, giờ kết thúc sớm hơn giờ bắt đầu, hoặc có dòng ngày không đọc được (dùng 2027-02-05 hoặc 2027-02-05~2027-02-13)."
+    "invalid_hours": "Chưa lưu: giờ không hợp lệ, giờ kết thúc sớm hơn giờ bắt đầu, hoặc có dòng ngày không đọc được (dùng 2027-02-05 hoặc 2027-02-05~2027-02-13).",
+    "password_mismatch": "Hai mật khẩu không khớp.",
+    "reset_link_expired": "Liên kết đặt lại không còn hiệu lực (đã dùng, hết hạn hoặc mở trên trình duyệt khác). Vui lòng yêu cầu liên kết mới.",
+    "password_same_as_old": "Mật khẩu mới phải khác mật khẩu cũ.",
+    "password_weak": "Mật khẩu quá yếu hoặc đã bị lộ. Vui lòng chọn mật khẩu khác."
   },
   "finance": {
     "title": "Thanh toán chờ duyệt",
@@ -1786,5 +1797,18 @@
     "online": "Nhân viên đang trực tuyến",
     "offline": "Nhân viên đã hết giờ làm, sẽ quay lại lúc {next} (giờ Trung Quốc). Trợ lý vẫn có thể giải đáp, và chúng tôi sẽ trả lời tin nhắn khi quay lại.",
     "offlineNoNext": "Nhân viên đã hết giờ làm. Trợ lý vẫn có thể giải đáp, và chúng tôi sẽ trả lời tin nhắn khi quay lại."
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "body": "Trang bạn tìm không tồn tại hoặc đã bị gỡ.",
+    "home": "Về trang chủ",
+    "browse": "Xem nhà máy và vải"
+  },
+  "errorPage": {
+    "title": "Đã xảy ra lỗi",
+    "body": "Vui lòng thử lại. Nếu lỗi vẫn tiếp diễn, hãy liên hệ chăm sóc khách hàng.",
+    "ref": "Mã lỗi: {ref}",
+    "retry": "Thử lại",
+    "home": "Về trang chủ"
   }
 }

@@ -491,7 +491,14 @@
     "customerLoginLink": "Login pelanggan",
     "staffHint": "Staf internal?",
     "staffLoginLink": "Masuk back office",
-    "pending": "Mohon tunggu…"
+    "pending": "Mohon tunggu…",
+    "confirmSent": "Akun berhasil dibuat. Kami telah mengirim email konfirmasi — klik tautan di dalamnya, lalu masuk.",
+    "resetTitle": "Atur kata sandi baru",
+    "resetSubtitle": "Masukkan kata sandi baru. Anda akan langsung masuk setelah menyimpan.",
+    "newPassword": "Kata sandi baru",
+    "confirmPassword": "Ulangi kata sandi baru",
+    "savePassword": "Simpan kata sandi baru",
+    "requestNewLink": "Minta tautan reset baru"
   },
   "errors": {
     "unknown_error": "Terjadi kesalahan. Silakan coba lagi.",
@@ -589,7 +596,11 @@
     "quote_not_found": "Penawaran tidak ditemukan.",
     "quote_not_open": "Penawaran tidak berlaku lagi.",
     "range_too_long": "Rentang tanggal maksimal dua tahun.",
-    "invalid_hours": "Tidak tersimpan: jam tidak valid, jam tutup sebelum jam buka, atau ada baris tanggal yang tidak terbaca (gunakan 2027-02-05 atau 2027-02-05~2027-02-13)."
+    "invalid_hours": "Tidak tersimpan: jam tidak valid, jam tutup sebelum jam buka, atau ada baris tanggal yang tidak terbaca (gunakan 2027-02-05 atau 2027-02-05~2027-02-13).",
+    "password_mismatch": "Kedua kata sandi tidak sama.",
+    "reset_link_expired": "Tautan reset sudah tidak berlaku (sudah dipakai, kedaluwarsa, atau dibuka di browser lain). Silakan minta tautan baru.",
+    "password_same_as_old": "Kata sandi baru harus berbeda dari yang lama.",
+    "password_weak": "Kata sandi terlalu lemah atau pernah bocor. Silakan pilih yang lain."
   },
   "finance": {
     "title": "Pembayaran menunggu peninjauan",
@@ -1786,5 +1797,18 @@
     "online": "Tim kami sedang online",
     "offline": "Tim kami sedang offline dan kembali pada {next} (waktu Tiongkok). Asisten tetap bisa membantu, dan kami akan membalas pesan Anda saat kembali.",
     "offlineNoNext": "Tim kami sedang offline. Asisten tetap bisa membantu, dan kami akan membalas pesan Anda saat kembali."
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "body": "Halaman yang Anda cari tidak ada atau sudah dihapus.",
+    "home": "Kembali ke beranda",
+    "browse": "Lihat pabrik dan kain"
+  },
+  "errorPage": {
+    "title": "Terjadi kesalahan",
+    "body": "Silakan coba lagi. Jika terus terjadi, hubungi layanan pelanggan.",
+    "ref": "Kode kesalahan: {ref}",
+    "retry": "Coba lagi",
+    "home": "Kembali ke beranda"
   }
 }
