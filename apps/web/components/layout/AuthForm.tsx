@@ -67,6 +67,9 @@ export function AuthForm({
         {"success" in state && state.success && mode === "forgot" ? (
           <p role="status" className="text-sm text-gray-700">■ {t("resetSent")}</p>
         ) : null}
+        {"success" in state && state.success && mode === "signUp" ? (
+          <p role="status" className="text-sm text-gray-700">■ {t("confirmSent")}</p>
+        ) : null}
 
         <Button type="submit" disabled={pending}>
           {pending ? t("pending") : submit}

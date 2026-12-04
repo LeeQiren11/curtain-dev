@@ -15,6 +15,8 @@ import { CHAT_BODY_MAX, CHAT_RATE_PER_MINUTE, type ChatState } from "@/lib/chat/
 import { runBot } from "@/lib/bot/server";
 import { hoursStatus } from "@/lib/chat/hours";
 import { loadBusinessHours } from "@/lib/chat/hours-server";
+import { clientIpFromHeaders } from "@/lib/security/client-ip";
+import { serverEnv } from "@/lib/env.server";
 
 /**
  * 访客侧网页对话接口（不需要登录）。
@@ -26,6 +28,16 @@ import { loadBusinessHours } from "@/lib/chat/hours-server";
 export const dynamic = "force-dynamic";
 
 const MSG_COLS = "id, sender, body, image_path, created_at";
+
+/** 同一 IP 一小时内最多新开几个对话（防止脚本刷客服收件箱，迁移 0025） */
+const NEW_CONVERSATIONS_PER_IP_HOUR = 8;
+
+/** 访客 IP 的加盐哈希：只用于限流计数，数据库不存明文 IP */
+async function ipHash(req: NextRequest): Promise<string | null> {
+  const ip = clientIpFromHeaders((n) => req.headers.get(n));
+  if (ip === "unknown") return null;
+  return hashToken(`chat-ip:${ip}:${(serverEnv().SUPABASE_SERVICE_ROLE_KEY ?? "").slice(-16)}`);
+}
 
 function json(data: unknown, status = 200) {
   return NextResponse.json(data, { status, headers: { "cache-control": "no-store" } });
@@ -98,26 +110,37 @@ export async function POST(req: NextRequest) {
     const name = String(fd.get("name") ?? "").trim().slice(0, 80) || (session?.email ?? null);
     const contact = String(fd.get("contact") ?? "").trim().slice(0, 120) || null;
     const page = String(fd.get("page") ?? "").slice(0, 500) || null;
+    const ipKey = await ipHash(req);
+    if (ipKey) {
+      const { count, error: countError } = await admin
+        .from("chat_conversations")
+        .select("id", { count: "exact", head: true })
+        .eq("visitor_ip_hash", ipKey)
+        .gte("created_at", new Date(Date.now() - 3600_000).toISOString());
+      // 0025 未执行时该列不存在，查询报错就跳过限流，不影响聊天
+      if (!countError && (count ?? 0) >= NEW_CONVERSATIONS_PER_IP_HOUR) return json({ error: "too_many_messages" }, 429);
+    }
     let assigned: string | null = null;
     if (country) {
       const { data } = await admin.rpc("fn_chat_pick_agent", { p_country: country });
       assigned = typeof data === "string" ? data : null;
     }
     token = newVisitorToken();
-    const { data, error } = await admin
-      .from("chat_conversations")
-      .insert({
-        visitor_token_hash: await hashToken(token),
-        customer_id: session?.role === "customer" ? session.userId : null,
-        visitor_name: name,
-        visitor_contact: contact,
-        country_code: country,
-        locale: isLocale(locale) ? locale : null,
-        page_url: page,
-        assigned_to: assigned,
-      })
-      .select("id, status, bot_active, locale")
-      .single();
+    const row = {
+      visitor_token_hash: await hashToken(token),
+      customer_id: session?.role === "customer" ? session.userId : null,
+      visitor_name: name,
+      visitor_contact: contact,
+      country_code: country,
+      locale: isLocale(locale) ? locale : null,
+      page_url: page,
+      assigned_to: assigned,
+    };
+    const insert = (values: typeof row & { visitor_ip_hash?: string | null }) =>
+      admin.from("chat_conversations").insert(values).select("id, status, bot_active, locale").single();
+    let { data, error } = await insert(ipKey ? { ...row, visitor_ip_hash: ipKey } : row);
+    // 0025 未执行（没有 visitor_ip_hash 列）时不带该列重试
+    if (error && ipKey && /visitor_ip_hash/.test(error.message)) ({ data, error } = await insert(row));
     if (error || !data) return json({ error: "send_failed" }, 500);
     conv = data;
     setCookie = true;

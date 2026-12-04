@@ -491,7 +491,14 @@
     "customerLoginLink": "前往客户登录",
     "staffHint": "内部员工？",
     "staffLoginLink": "从后台登录",
-    "pending": "请稍候…"
+    "pending": "请稍候…",
+    "confirmSent": "注册成功。确认邮件已发送，请点邮件里的链接完成验证后登录。",
+    "resetTitle": "设置新密码",
+    "resetSubtitle": "请输入新密码，保存后自动登录。",
+    "newPassword": "新密码",
+    "confirmPassword": "再次输入新密码",
+    "savePassword": "保存新密码",
+    "requestNewLink": "重新申请重置链接"
   },
   "errors": {
     "unknown_error": "操作失败，请重试。",
@@ -589,7 +596,11 @@
     "quote_not_found": "找不到该报价。",
     "quote_not_open": "报价已失效。",
     "range_too_long": "日期范围最长两年。",
-    "invalid_hours": "保存失败：时间格式不对、下班早于上班，或有日期无法识别（请用 2027-02-05 或 2027-02-05~2027-02-13 这种格式）。"
+    "invalid_hours": "保存失败：时间格式不对、下班早于上班，或有日期无法识别（请用 2027-02-05 或 2027-02-05~2027-02-13 这种格式）。",
+    "password_mismatch": "两次输入的密码不一致。",
+    "reset_link_expired": "重置链接已失效（已用过、已过期或在另一个浏览器打开）。请重新申请。",
+    "password_same_as_old": "新密码不能与旧密码相同。",
+    "password_weak": "密码太简单或已在泄露库中出现，请换一个。"
   },
   "finance": {
     "title": "待审核付款",
@@ -1786,5 +1797,18 @@
     "online": "人工客服在线",
     "offline": "人工客服已下班，将于 {next}（北京时间）上班。智能助手照常为您解答，留言后我们上班会尽快回复。",
     "offlineNoNext": "人工客服已下班。智能助手照常为您解答，留言后我们上班会尽快回复。"
+  },
+  "notFound": {
+    "title": "页面不存在",
+    "body": "您访问的页面不存在或已下架。",
+    "home": "返回首页",
+    "browse": "浏览厂家与面料"
+  },
+  "errorPage": {
+    "title": "页面出了点问题",
+    "body": "请稍后重试。如果一直出现，请联系客服。",
+    "ref": "错误编号：{ref}",
+    "retry": "重试",
+    "home": "返回首页"
   }
 }

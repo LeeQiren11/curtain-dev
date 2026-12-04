@@ -491,7 +491,14 @@
     "customerLoginLink": "Customer sign in",
     "staffHint": "Staff member?",
     "staffLoginLink": "Sign in to back office",
-    "pending": "Please wait…"
+    "pending": "Please wait…",
+    "confirmSent": "Account created. We've sent a confirmation email — click the link in it, then sign in.",
+    "resetTitle": "Set a new password",
+    "resetSubtitle": "Enter a new password. You'll be signed in after saving.",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm new password",
+    "savePassword": "Save new password",
+    "requestNewLink": "Request a new reset link"
   },
   "errors": {
     "unknown_error": "Something went wrong. Please try again.",
@@ -589,7 +596,11 @@
     "quote_not_found": "Quote not found.",
     "quote_not_open": "This quote is no longer open.",
     "range_too_long": "Date range can be at most two years.",
-    "invalid_hours": "Not saved: invalid time, closing before opening, or a date line could not be read (use 2027-02-05 or 2027-02-05~2027-02-13)."
+    "invalid_hours": "Not saved: invalid time, closing before opening, or a date line could not be read (use 2027-02-05 or 2027-02-05~2027-02-13).",
+    "password_mismatch": "The passwords don't match.",
+    "reset_link_expired": "This reset link is no longer valid (already used, expired, or opened in another browser). Please request a new one.",
+    "password_same_as_old": "The new password must be different from the old one.",
+    "password_weak": "This password is too weak or has appeared in a data breach. Please choose another."
   },
   "finance": {
     "title": "Pending payment review",
@@ -1786,5 +1797,18 @@
     "online": "Our team is online",
     "offline": "Our team is offline and back at {next} (China time). The assistant can still help, and we will reply to your message when we are back.",
     "offlineNoNext": "Our team is offline. The assistant can still help, and we will reply to your message when we are back."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you're looking for doesn't exist or has been removed.",
+    "home": "Back to home",
+    "browse": "Browse factories and fabrics"
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "body": "Please try again. If it keeps happening, contact customer service.",
+    "ref": "Error ref: {ref}",
+    "retry": "Try again",
+    "home": "Back to home"
   }
 }

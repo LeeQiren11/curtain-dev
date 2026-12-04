@@ -244,6 +244,7 @@ export type Database = {
           visitor_contact: string | null
           visitor_name: string | null
           visitor_read_at: string | null
+          visitor_ip_hash: string | null
           visitor_token_hash: string
         }
         Insert: {
@@ -262,6 +263,7 @@ export type Database = {
           visitor_contact?: string | null
           visitor_name?: string | null
           visitor_read_at?: string | null
+          visitor_ip_hash?: string | null
           visitor_token_hash: string
         }
         Update: {
@@ -280,6 +282,7 @@ export type Database = {
           visitor_contact?: string | null
           visitor_name?: string | null
           visitor_read_at?: string | null
+          visitor_ip_hash?: string | null
           visitor_token_hash?: string
         }
         Relationships: []
